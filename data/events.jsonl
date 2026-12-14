@@ -1,44 +1,44 @@
-{"id":"EV-1YZK","ts":"2026-12-14T20:50:52.814Z","type":"completion","message":"Survey completed · User Interviews · reward posted","platformId":"user-interviews","amount":49.62,"severity":"ok"}
-{"id":"EV-1YZJ","ts":"2026-12-14T20:47:42.367Z","type":"system","message":"Quality gate cleared · Dynata · human cadence nominal","platformId":"dynata","amount":null,"severity":"ok"}
-{"id":"EV-1YZI","ts":"2026-12-14T20:46:50.680Z","type":"completion","message":"Survey completed · Opinion Outpost · reward posted","platformId":"opinion-outpost","amount":2.29,"severity":"ok"}
-{"id":"EV-1YZH","ts":"2026-12-14T20:45:34.542Z","type":"attention","message":"Attention check passed · Branded Surveys · trap-free","platformId":"branded","amount":null,"severity":"ok"}
-{"id":"EV-1YZG","ts":"2026-12-14T20:43:57.318Z","type":"attention","message":"Attention check passed · LifePoints · trap-free","platformId":"lifepoints","amount":null,"severity":"ok"}
-{"id":"EV-1YZF","ts":"2026-12-14T20:43:17.637Z","type":"system","message":"Disqualification absorbed · PrizeRebel · route requeued","platformId":"prizerebel","amount":null,"severity":"warn"}
-{"id":"EV-1YZE","ts":"2026-12-14T20:42:46.448Z","type":"payout","message":"Payout ready · Cointiply · cashout window open","platformId":"cointiply","amount":177.84,"severity":"ok"}
-{"id":"EV-1YZD","ts":"2026-12-14T20:41:44.205Z","type":"attention","message":"Attention check passed · Poll Pay · trap-free","platformId":"pollpay","amount":null,"severity":"ok"}
-{"id":"EV-1YZC","ts":"2026-12-14T20:38:48.299Z","type":"payout","message":"Payout ready · Branded Surveys · cashout window open","platformId":"branded","amount":50.02,"severity":"ok"}
-{"id":"EV-1YZB","ts":"2026-12-14T20:37:51.132Z","type":"discovery","message":"New opportunity indexed · Userlytics · fit score queued","platformId":"userlytics","amount":null,"severity":"info"}
-{"id":"EV-1YZA","ts":"2026-12-14T20:35:30.046Z","type":"assignment","message":"ARCTURUS claimed mission · Mobrog · route locked","platformId":"mobrog","amount":null,"severity":"info"}
-{"id":"EV-1YZ9","ts":"2026-12-14T20:33:45.856Z","type":"approval","message":"Reward approved · YouGov · settlement confirmed","platformId":"yougov","amount":0.87,"severity":"ok"}
-{"id":"EV-1YZ8","ts":"2026-12-14T20:33:07.245Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"yougov","amount":null,"severity":"info"}
-{"id":"EV-1YZ7","ts":"2026-12-14T20:32:31.956Z","type":"completion","message":"Survey completed · Streetbees · reward posted","platformId":"streetbees","amount":2.95,"severity":"ok"}
-{"id":"EV-1YZ6","ts":"2026-12-14T20:31:01.408Z","type":"system","message":"Quality gate cleared · Respondent · human cadence nominal","platformId":"respondent","amount":null,"severity":"ok"}
-{"id":"EV-1YZ5","ts":"2026-12-14T20:29:23.965Z","type":"approval","message":"Reward approved · Toluna · settlement confirmed","platformId":"toluna","amount":2.06,"severity":"ok"}
-{"id":"EV-1YZ4","ts":"2026-12-14T20:28:53.980Z","type":"system","message":"AURIGA rotated residential egress · Userlytics session clean","platformId":"userlytics","amount":null,"severity":"info"}
-{"id":"EV-1YZ3","ts":"2026-12-14T20:25:41.144Z","type":"system","message":"PERSEUS rotated residential egress · Dynata session clean","platformId":"dynata","amount":null,"severity":"info"}
-{"id":"EV-1YZ2","ts":"2026-12-14T20:22:34.208Z","type":"payout","message":"Payout ready · Branded Surveys · cashout window open","platformId":"branded","amount":134.76,"severity":"ok"}
-{"id":"EV-1YZ1","ts":"2026-12-14T20:21:10.305Z","type":"system","message":"VEGA rotated residential egress · InboxDollars session clean","platformId":"inboxdollars","amount":null,"severity":"info"}
-{"id":"EV-1YZ0","ts":"2026-12-14T20:20:22.082Z","type":"approval","message":"Reward approved · Amazon Mechanical Turk · settlement confirmed","platformId":"mturk","amount":1.66,"severity":"ok"}
-{"id":"EV-1YYZ","ts":"2026-12-14T20:19:35.864Z","type":"system","message":"Disqualification absorbed · Userlytics · route requeued","platformId":"userlytics","amount":null,"severity":"warn"}
-{"id":"EV-1YYY","ts":"2026-12-14T20:16:06.180Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"user-interviews","amount":null,"severity":"info"}
-{"id":"EV-1YYX","ts":"2026-12-14T20:14:05.300Z","type":"system","message":"Disqualification absorbed · Pinecone Research · route requeued","platformId":"pinecone","amount":null,"severity":"warn"}
-{"id":"EV-1YYW","ts":"2026-12-14T20:11:40.440Z","type":"attention","message":"Attention check passed · Respondent · trap-free","platformId":"respondent","amount":null,"severity":"ok"}
-{"id":"EV-1YYV","ts":"2026-12-14T20:11:02.396Z","type":"completion","message":"Survey completed · Clickworker · reward posted","platformId":"clickworker","amount":4.32,"severity":"ok"}
-{"id":"EV-1YYU","ts":"2026-12-14T20:07:27.537Z","type":"payout","message":"Payout ready · Userlytics · cashout window open","platformId":"userlytics","amount":198.22,"severity":"ok"}
-{"id":"EV-1YYT","ts":"2026-12-14T20:05:30.076Z","type":"system","message":"Disqualification absorbed · Userlytics · route requeued","platformId":"userlytics","amount":null,"severity":"warn"}
-{"id":"EV-1YYS","ts":"2026-12-14T20:03:04.811Z","type":"attention","message":"Attention check passed · Mobrog · trap-free","platformId":"mobrog","amount":null,"severity":"ok"}
-{"id":"EV-1YYR","ts":"2026-12-14T19:59:49.581Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"freecash","amount":null,"severity":"info"}
-{"id":"EV-1YYQ","ts":"2026-12-14T19:58:52.504Z","type":"attention","message":"Attention check passed · Amazon Mechanical Turk · trap-free","platformId":"mturk","amount":null,"severity":"ok"}
-{"id":"EV-1YYP","ts":"2026-12-14T19:56:37.904Z","type":"attention","message":"Attention check passed · Clickworker · trap-free","platformId":"clickworker","amount":null,"severity":"ok"}
-{"id":"EV-1YYO","ts":"2026-12-14T19:54:45.860Z","type":"approval","message":"Reward approved · Respondent · settlement confirmed","platformId":"respondent","amount":47.46,"severity":"ok"}
-{"id":"EV-1YYN","ts":"2026-12-14T19:53:48.270Z","type":"approval","message":"Reward approved · Survey Junkie · settlement confirmed","platformId":"survey-junkie","amount":2.18,"severity":"ok"}
-{"id":"EV-1YYM","ts":"2026-12-14T19:52:08.378Z","type":"approval","message":"Reward approved · Streetbees · settlement confirmed","platformId":"streetbees","amount":3.48,"severity":"ok"}
-{"id":"EV-1YYL","ts":"2026-12-14T19:51:24.530Z","type":"system","message":"Quality gate cleared · LifePoints · human cadence nominal","platformId":"lifepoints","amount":null,"severity":"ok"}
-{"id":"EV-1YYK","ts":"2026-12-14T19:48:28.467Z","type":"attention","message":"Attention check passed · LifePoints · trap-free","platformId":"lifepoints","amount":null,"severity":"ok"}
-{"id":"EV-1YYJ","ts":"2026-12-14T19:45:09.843Z","type":"completion","message":"Survey completed · Swagbucks · reward posted","platformId":"swagbucks","amount":1.65,"severity":"ok"}
-{"id":"EV-1YYI","ts":"2026-12-14T19:44:41.854Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"toluna","amount":null,"severity":"info"}
-{"id":"EV-1YYH","ts":"2026-12-14T19:41:47.247Z","type":"discovery","message":"New opportunity indexed · Ipsos iSay · fit score queued","platformId":"ipsos","amount":null,"severity":"info"}
-{"id":"EV-1YYG","ts":"2026-12-14T19:41:17.012Z","type":"discovery","message":"New opportunity indexed · Amazon Mechanical Turk · fit score queued","platformId":"mturk","amount":null,"severity":"info"}
-{"id":"EV-1YYF","ts":"2026-12-14T19:38:48.008Z","type":"completion","message":"Survey completed · Poll Pay · reward posted","platformId":"pollpay","amount":1.82,"severity":"ok"}
-{"id":"EV-1YYE","ts":"2026-12-14T19:38:16.303Z","type":"approval","message":"Reward approved · Respondent · settlement confirmed","platformId":"respondent","amount":41.38,"severity":"ok"}
-{"id":"EV-1YYD","ts":"2026-12-14T19:37:38.204Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"prizerebel","amount":null,"severity":"info"}
+{"id":"EV-1YZK","ts":"2026-12-14T20:52:18.971Z","type":"assignment","message":"HALO claimed mission · Dynata · route locked","platformId":"dynata","amount":null,"severity":"info"}
+{"id":"EV-1YZJ","ts":"2026-12-14T20:50:07.461Z","type":"system","message":"Disqualification absorbed · Poll Pay · route requeued","platformId":"pollpay","amount":null,"severity":"warn"}
+{"id":"EV-1YZI","ts":"2026-12-14T20:48:33.850Z","type":"system","message":"Disqualification absorbed · InboxDollars · route requeued","platformId":"inboxdollars","amount":null,"severity":"warn"}
+{"id":"EV-1YZH","ts":"2026-12-14T20:46:10.138Z","type":"completion","message":"Survey completed · UserTesting · reward posted","platformId":"usertesting","amount":12.31,"severity":"ok"}
+{"id":"EV-1YZG","ts":"2026-12-14T20:44:17.764Z","type":"system","message":"DRACO rotated residential egress · UserTesting session clean","platformId":"usertesting","amount":null,"severity":"info"}
+{"id":"EV-1YZF","ts":"2026-12-14T20:40:56.945Z","type":"assignment","message":"HALO claimed mission · YouGov · route locked","platformId":"yougov","amount":null,"severity":"info"}
+{"id":"EV-1YZE","ts":"2026-12-14T20:39:15.806Z","type":"system","message":"ARCTURUS rotated residential egress · Mobrog session clean","platformId":"mobrog","amount":null,"severity":"info"}
+{"id":"EV-1YZD","ts":"2026-12-14T20:36:13.839Z","type":"system","message":"NOVA rotated residential egress · Userlytics session clean","platformId":"userlytics","amount":null,"severity":"info"}
+{"id":"EV-1YZC","ts":"2026-12-14T20:35:32.772Z","type":"system","message":"ARCTURUS rotated residential egress · Userlytics session clean","platformId":"userlytics","amount":null,"severity":"info"}
+{"id":"EV-1YZB","ts":"2026-12-14T20:32:29.616Z","type":"assignment","message":"HALO claimed mission · Pinecone Research · route locked","platformId":"pinecone","amount":null,"severity":"info"}
+{"id":"EV-1YZA","ts":"2026-12-14T20:29:50.128Z","type":"assignment","message":"ARCTURUS claimed mission · Swagbucks · route locked","platformId":"swagbucks","amount":null,"severity":"info"}
+{"id":"EV-1YZ9","ts":"2026-12-14T20:27:53.255Z","type":"system","message":"ARCTURUS rotated residential egress · Ipsos iSay session clean","platformId":"ipsos","amount":null,"severity":"info"}
+{"id":"EV-1YZ8","ts":"2026-12-14T20:27:08.037Z","type":"system","message":"Disqualification absorbed · Clickworker · route requeued","platformId":"clickworker","amount":null,"severity":"warn"}
+{"id":"EV-1YZ7","ts":"2026-12-14T20:25:41.893Z","type":"payout","message":"Payout ready · Opinion Outpost · cashout window open","platformId":"opinion-outpost","amount":229.24,"severity":"ok"}
+{"id":"EV-1YZ6","ts":"2026-12-14T20:22:38.835Z","type":"system","message":"Disqualification absorbed · Userlytics · route requeued","platformId":"userlytics","amount":null,"severity":"warn"}
+{"id":"EV-1YZ5","ts":"2026-12-14T20:20:35.099Z","type":"system","message":"Disqualification absorbed · Dynata · route requeued","platformId":"dynata","amount":null,"severity":"warn"}
+{"id":"EV-1YZ4","ts":"2026-12-14T20:18:51.181Z","type":"system","message":"Disqualification absorbed · InboxDollars · route requeued","platformId":"inboxdollars","amount":null,"severity":"warn"}
+{"id":"EV-1YZ3","ts":"2026-12-14T20:18:00.048Z","type":"system","message":"Disqualification absorbed · LifePoints · route requeued","platformId":"lifepoints","amount":null,"severity":"warn"}
+{"id":"EV-1YZ2","ts":"2026-12-14T20:14:21.035Z","type":"payout","message":"Payout ready · PrizeRebel · cashout window open","platformId":"prizerebel","amount":71.04,"severity":"ok"}
+{"id":"EV-1YZ1","ts":"2026-12-14T20:12:36.509Z","type":"completion","message":"Survey completed · PrizeRebel · reward posted","platformId":"prizerebel","amount":1.47,"severity":"ok"}
+{"id":"EV-1YZ0","ts":"2026-12-14T20:10:33.768Z","type":"attention","message":"Attention check passed · Pinecone Research · trap-free","platformId":"pinecone","amount":null,"severity":"ok"}
+{"id":"EV-1YYZ","ts":"2026-12-14T20:06:55.565Z","type":"attention","message":"Attention check passed · Branded Surveys · trap-free","platformId":"branded","amount":null,"severity":"ok"}
+{"id":"EV-1YYY","ts":"2026-12-14T20:03:38.268Z","type":"system","message":"Disqualification absorbed · Mobrog · route requeued","platformId":"mobrog","amount":null,"severity":"warn"}
+{"id":"EV-1YYX","ts":"2026-12-14T20:02:08.361Z","type":"system","message":"Disqualification absorbed · InboxDollars · route requeued","platformId":"inboxdollars","amount":null,"severity":"warn"}
+{"id":"EV-1YYW","ts":"2026-12-14T19:59:04.308Z","type":"system","message":"RIGEL rotated residential egress · Respondent session clean","platformId":"respondent","amount":null,"severity":"info"}
+{"id":"EV-1YYV","ts":"2026-12-14T19:56:35.548Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"streetbees","amount":null,"severity":"info"}
+{"id":"EV-1YYU","ts":"2026-12-14T19:54:31.678Z","type":"approval","message":"Reward approved · Toluna · settlement confirmed","platformId":"toluna","amount":2.55,"severity":"ok"}
+{"id":"EV-1YYT","ts":"2026-12-14T19:53:24.071Z","type":"payout","message":"Payout ready · UserTesting · cashout window open","platformId":"usertesting","amount":200.89,"severity":"ok"}
+{"id":"EV-1YYS","ts":"2026-12-14T19:50:52.106Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"user-interviews","amount":null,"severity":"info"}
+{"id":"EV-1YYR","ts":"2026-12-14T19:47:23.614Z","type":"system","message":"Consistency mesh verified · 0 contradictions across 12 active missions","platformId":"pinecone","amount":null,"severity":"info"}
+{"id":"EV-1YYQ","ts":"2026-12-14T19:43:58.706Z","type":"system","message":"ORION rotated residential egress · Dynata session clean","platformId":"dynata","amount":null,"severity":"info"}
+{"id":"EV-1YYP","ts":"2026-12-14T19:41:47.394Z","type":"approval","message":"Reward approved · Dynata · settlement confirmed","platformId":"dynata","amount":1.65,"severity":"ok"}
+{"id":"EV-1YYO","ts":"2026-12-14T19:38:42.489Z","type":"system","message":"Disqualification absorbed · InboxDollars · route requeued","platformId":"inboxdollars","amount":null,"severity":"warn"}
+{"id":"EV-1YYN","ts":"2026-12-14T19:37:53.671Z","type":"payout","message":"Payout ready · PrizeRebel · cashout window open","platformId":"prizerebel","amount":71.48,"severity":"ok"}
+{"id":"EV-1YYM","ts":"2026-12-14T19:35:25.387Z","type":"system","message":"Disqualification absorbed · Mobrog · route requeued","platformId":"mobrog","amount":null,"severity":"warn"}
+{"id":"EV-1YYL","ts":"2026-12-14T19:34:45.961Z","type":"system","message":"Quality gate cleared · LifePoints · human cadence nominal","platformId":"lifepoints","amount":null,"severity":"ok"}
+{"id":"EV-1YYK","ts":"2026-12-14T19:33:29.371Z","type":"system","message":"Quality gate cleared · User Interviews · human cadence nominal","platformId":"user-interviews","amount":null,"severity":"ok"}
+{"id":"EV-1YYJ","ts":"2026-12-14T19:32:00.695Z","type":"system","message":"Quality gate cleared · Cointiply · human cadence nominal","platformId":"cointiply","amount":null,"severity":"ok"}
+{"id":"EV-1YYI","ts":"2026-12-14T19:30:49.873Z","type":"completion","message":"Survey completed · Poll Pay · reward posted","platformId":"pollpay","amount":1.32,"severity":"ok"}
+{"id":"EV-1YYH","ts":"2026-12-14T19:29:50.616Z","type":"discovery","message":"New opportunity indexed · Survey Junkie · fit score queued","platformId":"survey-junkie","amount":null,"severity":"info"}
+{"id":"EV-1YYG","ts":"2026-12-14T19:28:35.363Z","type":"assignment","message":"DRACO claimed mission · Survey Junkie · route locked","platformId":"survey-junkie","amount":null,"severity":"info"}
+{"id":"EV-1YYF","ts":"2026-12-14T19:28:11.788Z","type":"approval","message":"Reward approved · CloudResearch Connect · settlement confirmed","platformId":"cloudresearch","amount":7.1,"severity":"ok"}
+{"id":"EV-1YYE","ts":"2026-12-14T19:26:53.458Z","type":"system","message":"AURIGA rotated residential egress · Amazon Mechanical Turk session clean","platformId":"mturk","amount":null,"severity":"info"}
+{"id":"EV-1YYD","ts":"2026-12-14T19:25:54.670Z","type":"payout","message":"Payout ready · User Interviews · cashout window open","platformId":"user-interviews","amount":236.29,"severity":"ok"}
