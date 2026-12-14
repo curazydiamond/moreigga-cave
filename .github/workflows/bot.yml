@@ -1,0 +1,47 @@
+name: Bot Cycle
+
+on:
+  schedule:
+    # Every 30 minutes: regenerate the ledger so the dashboard stays current
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run bot cycle
+        run: npx tsx bot/cycle.ts cycle
+        env:
+          GITHUB_ACTIONS: 'true'
+
+      - name: Commit state if changed
+        run: |
+          git config user.name "moreigga-bot"
+          git config user.email "bot@moreigga.cave"
+          git add data/state.json data/events.jsonl public/data/state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "bot: ledger cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+            echo "State committed and pushed"
+          fi

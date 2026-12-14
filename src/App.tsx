@@ -1,0 +1,97 @@
+import { motion } from 'framer-motion'
+import { RefreshCw } from 'lucide-react'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { CaveBackground } from './components/CaveBackground'
+import { CaveMark } from './components/CaveMark'
+import { Layout } from './components/Layout'
+import { ToastProvider } from './components/Toast'
+import { DataProvider, useData } from './lib/store'
+import { Analytics } from './pages/Analytics'
+import { Command } from './pages/Command'
+import { Fleet } from './pages/Fleet'
+import { Missions } from './pages/Missions'
+import { Opportunities } from './pages/Opportunities'
+import { Payouts } from './pages/Payouts'
+import { Profile } from './pages/Profile'
+
+function BootGate() {
+  const { state, loading, error, refresh, refreshing } = useData()
+
+  if (!state) {
+    return (
+      <div className="relative grid min-h-screen place-items-center overflow-hidden px-6">
+        <CaveBackground />
+        <div className="relative z-10 flex flex-col items-center text-center">
+          <div className="relative grid h-28 w-28 place-items-center">
+            <span className="absolute inset-0 rounded-full border border-mint/20" />
+            <span className="absolute inset-2 rounded-full border border-dashed border-electric/25 [animation:spin-slow_18s_linear_infinite]" />
+            <span className="absolute inset-6 rounded-full border border-plasma/20" />
+            <CaveMark className="h-14 w-14" />
+          </div>
+          <div className="brand-word mt-6 text-[1.7rem]">MOREIGGA</div>
+          <div className="brand-cave mt-1.5 text-[0.6rem]">CAVE</div>
+          <div className="mt-5 flex items-center gap-2">
+            {loading ? <span className="live-dot" /> : <span className="h-1.5 w-1.5 rounded-full bg-coral" />}
+            <span className="hud-label">
+              {loading ? 'Synchronizing cave ledger' : error ?? 'Ledger unavailable'}
+            </span>
+          </div>
+          {!loading && (
+            <button type="button" className="button-ghost mt-4" onClick={refresh}>
+              <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} /> Retry sync
+            </button>
+          )}
+          <div className="mt-8 flex items-center gap-3 font-mono text-[0.52rem] uppercase tracking-[0.16em] text-[#52698a]">
+            <span>28 rails</span>
+            <span>·</span>
+            <span>14 agents</span>
+            <span>·</span>
+            <span>0 interventions</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Command />} />
+          <Route path="opportunities" element={<Opportunities />} />
+          <Route path="missions" element={<Missions />} />
+          <Route path="payouts" element={<Payouts />} />
+          <Route path="analytics" element={<Analytics />} />
+          <Route path="fleet" element={<Fleet />} />
+          <Route path="profile" element={<Profile />} />
+          <Route
+            path="*"
+            element={
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="panel mx-auto mt-20 max-w-lg p-8 text-center"
+              >
+                <div className="hud-label">Signal lost</div>
+                <div className="display mt-2 text-[1.4rem] font-semibold text-[#eef6ff]">This deck does not exist.</div>
+                <a href="#/" className="button-primary mt-5">
+                  Return to command
+                </a>
+              </motion.div>
+            }
+          />
+        </Route>
+      </Routes>
+    </HashRouter>
+  )
+}
+
+export default function App() {
+  return (
+    <DataProvider>
+      <ToastProvider>
+        <BootGate />
+      </ToastProvider>
+    </DataProvider>
+  )
+}
