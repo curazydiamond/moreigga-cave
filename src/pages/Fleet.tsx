@@ -29,7 +29,7 @@ import {
   SectionHeading,
   StatusDot,
 } from '../components/ui'
-import { cn, num, pct, timeAgo } from '../lib/format'
+import { cn, num, pct } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import type { Platform, Worker } from '../lib/types'
 
@@ -49,12 +49,10 @@ function AgentCard({
   worker,
   missionTitle,
   platform,
-  now,
 }: {
   worker: Worker
   missionTitle?: string
   platform?: Platform
-  now: number
 }) {
   return (
     <div className="group rounded-xl border border-white/6 bg-white/[0.018] p-3 transition-colors hover:border-mint/20 hover:bg-mint/[0.022]">
@@ -105,8 +103,8 @@ function AgentCard({
       <div className="mt-2.5 grid grid-cols-3 gap-1.5">
         {[
           { label: 'Today', value: num(worker.completedToday) },
-          { label: 'Accuracy', value: pct(worker.accuracy) },
-          { label: 'Latency', value: `${worker.latencyMs}ms` },
+          { label: 'Accuracy', value: worker.accuracy > 0 ? pct(worker.accuracy) : '—' },
+          { label: 'Latency', value: worker.latencyMs > 0 ? `${worker.latencyMs}ms` : '—' },
         ].map((m) => (
           <div key={m.label} className="rounded-md border border-white/5 bg-white/[0.015] px-1.5 py-1">
             <div className="text-[0.44rem] uppercase tracking-[0.1em] text-[#52698a]">{m.label}</div>
@@ -128,7 +126,7 @@ function AgentCard({
       <div className="mt-1.5">
         <Progress value={worker.accuracy} height={2} color={worker.status === 'running' ? '#5dffb2' : '#3db7ff'} />
       </div>
-      <div className="mt-1 text-right font-mono text-[0.44rem] text-[#4e6484]">seen {timeAgo(new Date(now - 2000).toISOString(), now)}</div>
+      <div className="mt-1 text-right font-mono text-[0.44rem] text-[#4e6484]">armed · awaiting route</div>
     </div>
   )
 }
@@ -202,8 +200,8 @@ export function Fleet() {
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
           { label: 'Agents online', value: `${state.stats.workersOnline}/${state.stats.workersTotal}`, hint: 'no idle threads', icon: Bot, accent: '#5dffb2' },
-          { label: 'Fleet utilization', value: '100%', hint: 'all threads routed', icon: Gauge, accent: '#3db7ff' },
-          { label: 'Avg response', value: `${state.stats.avgLatency}ms`, hint: 'provider round-trip', icon: Timer, accent: '#a06bff' },
+          { label: 'Fleet utilization', value: pct((state.stats.workersOnline / Math.max(1, state.stats.workersTotal)) * 100, 0), hint: 'all threads routed', icon: Gauge, accent: '#3db7ff' },
+          { label: 'Avg response', value: state.stats.avgLatency > 0 ? `${state.stats.avgLatency}ms` : '—', hint: 'provider round-trip', icon: Timer, accent: '#a06bff' },
           { label: 'Fleet uptime', value: pct(state.stats.uptime, 2), hint: 'since launch', icon: ShieldCheck, accent: '#ffd166' },
         ].map((item, i) => (
           <FadeIn key={item.label} delay={i * 0.03}>
@@ -252,7 +250,6 @@ export function Fleet() {
                   worker={worker}
                   missionTitle={worker.missionId ? missionMap.get(worker.missionId)?.title : undefined}
                   platform={worker.platformId ? platformMap.get(worker.platformId) : undefined}
-                  now={now}
                 />
               ))}
             </div>
@@ -264,31 +261,41 @@ export function Fleet() {
             <Panel className="p-4">
               <SectionHeading label="Anti-detection mesh" title="Human-grade posture" hint="Applied to every session" />
               <div className="mt-4 flex items-center justify-center">
-                <Ring value={99.2} size={124} stroke={6} color="#5dffb2">
+                <Ring value={state.stats.attentionPassRate} size={124} stroke={6} color="#5dffb2">
                   <div className="text-center">
-                    <div className="num text-[1.2rem] font-semibold text-[#f0fff9] text-glow-mint">99.2</div>
-                    <div className="text-[0.48rem] uppercase tracking-[0.14em] text-[#6f8f88]">stealth index</div>
+                    <div className="num text-[1.2rem] font-semibold text-[#f0fff9] text-glow-mint">
+                      {state.stats.attentionPassRate > 0 ? pct(state.stats.attentionPassRate) : '—'}
+                    </div>
+                    <div className="text-[0.48rem] uppercase tracking-[0.14em] text-[#6f8f88]">measured pass</div>
                   </div>
                 </Ring>
               </div>
-              <div className="mt-3 space-y-2.5">
+              <div className="mt-3 space-y-2">
                 {[
-                  { label: 'Fingerprint rotation', value: 100, icon: Fingerprint },
-                  { label: 'Mouse entropy', value: 98.7, icon: MousePointer2 },
-                  { label: 'Typing cadence', value: 99.1, icon: Keyboard },
-                  { label: 'Answer consistency', value: 99.2, icon: Network },
-                  { label: 'Trap resolution', value: 99.6, icon: ShieldCheck },
+                  { label: 'Fingerprint rotation', icon: Fingerprint, ready: true },
+                  { label: 'Mouse entropy', icon: MousePointer2, ready: true },
+                  { label: 'Typing cadence', icon: Keyboard, ready: true },
+                  { label: 'Answer consistency', icon: Network, ready: state.profile.consistency > 0 },
+                  { label: 'Trap resolution', icon: ShieldCheck, ready: state.profile.attentionAccuracy > 0 },
                 ].map((row) => (
-                  <div key={row.label}>
-                    <div className="flex items-center justify-between text-[0.6rem]">
-                      <span className="flex items-center gap-1.5 text-[#8ea3c2]">
-                        <row.icon size={10} className="text-[#6f86a8]" /> {row.label}
+                  <div key={row.label} className="flex items-center justify-between text-[0.6rem]">
+                    <span className="flex items-center gap-1.5 text-[#8ea3c2]">
+                      <row.icon size={10} className="text-[#6f86a8]" /> {row.label}
+                    </span>
+                    {row.ready ? (
+                      <span className="flex items-center gap-1 text-[0.55rem] font-semibold text-mint">
+                        <span className="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_6px_rgba(93,255,178,0.8)]" /> armed
                       </span>
-                      <span className="num text-[#cfe0f6]">{pct(row.value)}</span>
-                    </div>
-                    <Progress value={row.value} height={2.5} className="mt-1" />
+                    ) : (
+                      <span className="num text-[0.58rem] text-[#617a9c]">—</span>
+                    )}
                   </div>
                 ))}
+              </div>
+              <div className="mt-3 border-t border-white/5 pt-2.5 text-center text-[0.54rem] text-[#617a9c]">
+                {state.stats.completedToday > 0
+                  ? 'Measured from live sessions'
+                  : 'Modules armed · measured values appear after first session'}
               </div>
             </Panel>
           </FadeIn>
@@ -311,7 +318,7 @@ export function Fleet() {
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.56rem]">
                 <span className="text-[#617a9c]">Residential pool</span>
-                <span className="num text-mint">6 regions · 42 exit nodes</span>
+                <span className="num text-mint">6 regions · configured</span>
               </div>
             </Panel>
           </FadeIn>

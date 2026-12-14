@@ -206,11 +206,12 @@ export function Missions() {
               <span className="hud-label hud-label-mint">Mission control</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              Twelve surveys in motion.
+              {active.length > 0 ? `${active.length} surveys in motion.` : 'The fleet is standing by.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
-              Each mission runs the full protocol: fingerprint handshake, screener logic, consent, trap
-              resolution, adaptive answers, consistency scan, then reward confirmation. No human step.
+              Each mission will run the full protocol: fingerprint handshake, screener logic, consent,
+              trap resolution, adaptive answers, consistency scan, then reward confirmation. Connect
+              platform credentials to begin live execution.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -406,11 +407,16 @@ export function Missions() {
                   <div key={row.label}>
                     <div className="flex items-center justify-between text-[0.62rem]">
                       <span className="text-[#8ea3c2]">{row.label}</span>
-                      <span className="num text-[#d3e2f6]">{pct(row.value)}</span>
+                      <span className="num text-[#d3e2f6]">{row.value > 0 ? pct(row.value) : '—'}</span>
                     </div>
                     <Progress value={row.value} color={row.color} className="mt-1.5" />
                   </div>
                 ))}
+                {state.stats.completedLifetime === 0 && (
+                  <div className="text-[0.56rem] text-[#617a9c]">
+                    No sessions yet — quality values populate from real completions.
+                  </div>
+                )}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2">
                 {[

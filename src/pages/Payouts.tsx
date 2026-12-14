@@ -110,7 +110,7 @@ export function Payouts() {
               <span className="hud-label hud-label-mint">Payout vault</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              Rewards, ready when you are.
+              {stats.availableToClaim > 0 ? 'Rewards, ready when you are.' : 'The vault is open.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
               Every reward is tracked against its provider ledger. The cave surfaces the official cashout
@@ -198,16 +198,24 @@ export function Payouts() {
               </div>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
-              {claimable.slice(0, 8).map((platform) => (
-                <ClaimCard
-                  key={platform.id}
-                  platform={platform}
-                  onClaim={() => {
-                    window.open(platform.payoutUrl, '_blank', 'noopener,noreferrer')
-                    push('Cashout rail opened', `${platform.name} · ${money(platform.available)} available. Complete the official withdrawal there.`, 'info')
-                  }}
-                />
-              ))}
+              {claimable.length > 0 ? (
+                claimable.slice(0, 8).map((platform) => (
+                  <ClaimCard
+                    key={platform.id}
+                    platform={platform}
+                    onClaim={() => {
+                      window.open(platform.payoutUrl, '_blank', 'noopener,noreferrer')
+                      push('Cashout rail opened', `${platform.name} · ${money(platform.available)} available. Complete the official withdrawal there.`, 'info')
+                    }}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full rounded-xl border border-white/6 bg-white/[0.018] py-8 text-center">
+                  <Wallet size={20} className="mx-auto text-[#52698a]" />
+                  <div className="mt-2 text-[0.72rem] font-semibold text-[#a9bdd8]">No claimable balances yet</div>
+                  <div className="mt-1 text-[0.62rem] text-[#617a9c]">Rewards appear here as surveys are completed and approved.</div>
+                </div>
+              )}
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
               <span className="text-[0.6rem] text-[#617a9c]">
@@ -266,28 +274,37 @@ export function Payouts() {
           <FadeIn delay={0.19}>
             <Panel className="p-4">
               <SectionHeading label="Payout split" title="How rewards land" hint="By official method" />
-              <div className="mt-2 flex items-center gap-3">
-                <div className="h-[114px] w-[114px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie data={state.payoutShare} dataKey="value" nameKey="name" innerRadius={34} outerRadius={52} paddingAngle={3} stroke="none">
-                        {state.payoutShare.map((entry) => (
-                          <Cell key={entry.name} fill={entry.color} fillOpacity={0.85} />
-                        ))}
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
+              {state.payoutShare.length > 0 ? (
+                <div className="mt-2 flex items-center gap-3">
+                  <div className="h-[114px] w-[114px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie data={state.payoutShare} dataKey="value" nameKey="name" innerRadius={34} outerRadius={52} paddingAngle={3} stroke="none">
+                          {state.payoutShare.map((entry) => (
+                            <Cell key={entry.name} fill={entry.color} fillOpacity={0.85} />
+                          ))}
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex-1 space-y-1.5">
+                    {state.payoutShare.map((entry) => (
+                      <div key={entry.name} className="flex items-center gap-1.5 text-[0.58rem]">
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
+                        <span className="flex-1 text-[#8ea3c2]">{entry.name}</span>
+                        <span className="num text-[#cfe0f6]">{entry.value}%</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex-1 space-y-1.5">
-                  {state.payoutShare.map((entry) => (
-                    <div key={entry.name} className="flex items-center gap-1.5 text-[0.58rem]">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
-                      <span className="flex-1 text-[#8ea3c2]">{entry.name}</span>
-                      <span className="num text-[#cfe0f6]">{entry.value}%</span>
-                    </div>
-                  ))}
+              ) : (
+                <div className="mt-2 flex h-[114px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015]">
+                  <div className="text-center">
+                    <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No payout distribution yet</div>
+                    <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates after the first settlement.</div>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="mt-3 flex items-start gap-1.5 rounded-lg border border-electric/15 bg-electric/[0.04] p-2.5">
                 <ShieldCheck size={11} className="mt-0.5 shrink-0 text-electric" />
                 <p className="text-[0.56rem] leading-relaxed text-[#7e9ab8]">
@@ -301,24 +318,28 @@ export function Payouts() {
             <Panel className="p-4">
               <SectionHeading label="Recent settlements" title="Paid this cycle" hint="Last 30 days" />
               <div className="mt-3 space-y-2">
-                {state.payouts
-                  .filter((p) => p.status === 'paid')
-                  .slice(0, 4)
-                  .map((payout) => {
-                    const platform = platformMap.get(payout.platformId)
-                    return (
-                      <div key={payout.id} className="flex items-center gap-2.5">
-                        {platform && <PlatformGlyph short={platform.short} color={platform.color} size={24} />}
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-[0.64rem] font-semibold text-[#cdddf2]">{platform?.name}</div>
-                          <div className="text-[0.52rem] text-[#617a9c]">
-                            {payout.method} · {shortDate(payout.requestedAt)}
+                {state.payouts.filter((p) => p.status === 'paid').length > 0 ? (
+                  state.payouts
+                    .filter((p) => p.status === 'paid')
+                    .slice(0, 4)
+                    .map((payout) => {
+                      const platform = platformMap.get(payout.platformId)
+                      return (
+                        <div key={payout.id} className="flex items-center gap-2.5">
+                          {platform && <PlatformGlyph short={platform.short} color={platform.color} size={24} />}
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-[0.64rem] font-semibold text-[#cdddf2]">{platform?.name}</div>
+                            <div className="text-[0.52rem] text-[#617a9c]">
+                              {payout.method} · {shortDate(payout.requestedAt)}
+                            </div>
                           </div>
+                          <span className="num text-[0.68rem] font-semibold text-mint">+{money(payout.amount)}</span>
                         </div>
-                        <span className="num text-[0.68rem] font-semibold text-mint">+{money(payout.amount)}</span>
-                      </div>
-                    )
-                  })}
+                      )
+                    })
+                ) : (
+                  <div className="py-4 text-center text-[0.64rem] text-[#617a9c]">No settlements recorded yet.</div>
+                )}
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5">
                 <span className="text-[0.56rem] text-[#617a9c]">Recent paid total</span>
@@ -427,6 +448,7 @@ export function Payouts() {
             />
           </div>
           <div className="overflow-x-auto">
+            {payouts.length > 0 ? (
             <table className="w-full min-w-[880px]">
               <thead>
                 <tr className="border-b border-white/5 text-left">
@@ -466,6 +488,12 @@ export function Payouts() {
                 })}
               </tbody>
             </table>
+            ) : (
+              <div className="px-4 py-10 text-center">
+                <div className="text-[0.72rem] font-semibold text-[#a9bdd8]">No payout records yet</div>
+                <div className="mt-1 text-[0.62rem] text-[#617a9c]">Settlements appear here as rewards are withdrawn through official provider rails.</div>
+              </div>
+            )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
             <span className="text-[0.56rem] text-[#617a9c]">Official mechanisms only · no arbitrary destinations</span>

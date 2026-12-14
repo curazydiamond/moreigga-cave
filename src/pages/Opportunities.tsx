@@ -248,11 +248,11 @@ export function Opportunities() {
               <span className="hud-label hud-label-mint">Opportunity radar</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              Every open survey, already ranked.
+              {state.opportunities.length > 0 ? 'Every open survey, already ranked.' : 'The radar is live.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
-              The sweep mesh refreshes 28 provider rails continuously, deduplicates listings, scores reward
-              efficiency, and dispatches the best fit to an idle-free agent pool.
+              The sweep mesh is linked to 28 provider rails and ready to deduplicate, score, and dispatch.
+              Connect platform credentials to start indexing live opportunities.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -515,10 +515,10 @@ export function Opportunities() {
                 </Ring>
                 <div className="flex-1 space-y-2">
                   {[
-                    { label: 'Rails online', value: '28/28' },
+                    { label: 'Rails linked', value: `${state.platforms.length}/${state.platforms.length}` },
                     { label: 'Sweep interval', value: '90 sec' },
-                    { label: 'Dedupe rate', value: '99.4%' },
-                    { label: 'Listing lag', value: '12 sec' },
+                    { label: 'Dedupe mode', value: 'armed' },
+                    { label: 'Listing lag', value: state.opportunities.length > 0 ? 'live' : '—' },
                   ].map((row) => (
                     <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
                       <span className="text-[#7e93b5]">{row.label}</span>
@@ -542,36 +542,45 @@ export function Opportunities() {
           <FadeIn delay={0.18}>
             <Panel className="p-4">
               <SectionHeading label="Category mix" title="Where the volume is" hint="Last 30 days" />
-              <div className="mt-2 flex items-center gap-3">
-                <div className="h-[124px] w-[124px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={state.categoryShare}
-                        dataKey="value"
-                        nameKey="name"
-                        innerRadius={38}
-                        outerRadius={58}
-                        paddingAngle={2}
-                        stroke="none"
-                      >
-                        {state.categoryShare.map((entry) => (
-                          <Cell key={entry.name} fill={entry.color} fillOpacity={0.85} />
-                        ))}
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
+              {state.categoryShare.length > 0 ? (
+                <div className="mt-2 flex items-center gap-3">
+                  <div className="h-[124px] w-[124px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={state.categoryShare}
+                          dataKey="value"
+                          nameKey="name"
+                          innerRadius={38}
+                          outerRadius={58}
+                          paddingAngle={2}
+                          stroke="none"
+                        >
+                          {state.categoryShare.map((entry) => (
+                            <Cell key={entry.name} fill={entry.color} fillOpacity={0.85} />
+                          ))}
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex-1 space-y-1.5">
+                    {state.categoryShare.slice(0, 5).map((entry) => (
+                      <div key={entry.name} className="flex items-center gap-1.5 text-[0.58rem]">
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
+                        <span className="flex-1 text-[#8ea3c2]">{entry.name}</span>
+                        <span className="num text-[#cfe0f6]">{entry.value}%</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex-1 space-y-1.5">
-                  {state.categoryShare.slice(0, 5).map((entry) => (
-                    <div key={entry.name} className="flex items-center gap-1.5 text-[0.58rem]">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
-                      <span className="flex-1 text-[#8ea3c2]">{entry.name}</span>
-                      <span className="num text-[#cfe0f6]">{entry.value}%</span>
-                    </div>
-                  ))}
+              ) : (
+                <div className="mt-2 flex h-[124px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015] text-center">
+                  <div>
+                    <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No category data yet</div>
+                    <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates from discovered opportunities.</div>
+                  </div>
                 </div>
-              </div>
+              )}
             </Panel>
           </FadeIn>
 

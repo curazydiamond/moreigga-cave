@@ -133,7 +133,7 @@ export function Analytics() {
               <span className="hud-label hud-label-mint">Signal analytics</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              The numbers behind the noise.
+              {stats.completedLifetime > 0 ? 'The numbers behind the noise.' : 'Analytics, from real events.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
               Every metric below is derived from the cave ledger: discovered opportunities, completed
@@ -161,8 +161,8 @@ export function Analytics() {
         {[
           { label: 'Yield in range', value: money(totalEarnings), hint: `${num(totalCompleted)} surveys`, icon: CircleDollarSign, accent: '#5dffb2' },
           { label: 'Avg reward', value: money(stats.avgReward), hint: `${stats.avgMinutes}m avg session`, icon: Gauge, accent: '#3db7ff' },
-          { label: 'Approval rate', value: pct(stats.approvalRate), hint: 'provider confirmed', icon: CheckCircle2, accent: '#a06bff' },
-          { label: 'Attention pass', value: pct(stats.attentionPassRate), hint: 'trap-free completion', icon: ShieldCheck, accent: '#ffd166' },
+          { label: 'Approval rate', value: stats.approvalRate > 0 ? pct(stats.approvalRate) : '—', hint: 'provider confirmed', icon: CheckCircle2, accent: '#a06bff' },
+          { label: 'Attention pass', value: stats.attentionPassRate > 0 ? pct(stats.attentionPassRate) : '—', hint: 'trap-free completion', icon: ShieldCheck, accent: '#ffd166' },
         ].map((item, i) => (
           <FadeIn key={item.label} delay={i * 0.03}>
             <Panel className="p-4" interactive>
@@ -283,10 +283,12 @@ export function Analytics() {
             </div>
             <div className="mt-auto rounded-xl border border-mint/15 bg-mint/[0.04] p-3">
               <div className="flex items-center gap-1.5 text-[0.62rem] font-semibold text-[#c9ffe4]">
-                <Target size={12} /> Fleet is above the 30–50/hr floor
+                <Target size={12} /> {stats.throughputHour >= 30 ? 'Fleet is above the 30–50/hr floor' : stats.throughputHour > 0 ? 'Fleet is warming toward the floor' : 'Awaiting first completion'}
               </div>
               <p className="mt-1 text-[0.56rem] leading-relaxed text-[#7f9a92]">
-                Throughput is sustained by rotation, not by idling. Each agent move lands on a fresh rail.
+                {stats.completedLifetime > 0
+                  ? 'Throughput is sustained by rotation, not by idling. Each agent move lands on a fresh rail.'
+                  : 'The fleet is armed across 28 rails. Connect platform credentials to begin live completions.'}
               </p>
             </div>
           </Panel>
@@ -320,41 +322,52 @@ export function Analytics() {
         <FadeIn delay={0.21} className="xl:col-span-3">
           <Panel className="p-4">
             <SectionHeading label="Category mix" title="Survey gravity" hint="Share of completed volume" />
-            <div className="mt-2 h-[168px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={state.categoryShare}
-                    dataKey="value"
-                    nameKey="name"
-                    innerRadius={48}
-                    outerRadius={72}
-                    paddingAngle={2}
-                    stroke="none"
-                  >
-                    {state.categoryShare.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} fillOpacity={0.86} />
-                    ))}
-                  </Pie>
-                  <Tooltip content={<AnalyticsTip mode="count" />} />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="mt-1 flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2">
-              <span className="text-[0.56rem] text-[#7e93b5]">Leading category</span>
-              <span className="text-[0.62rem] font-semibold" style={{ color: topCategory?.color }}>
-                {topCategory?.name}
-              </span>
-            </div>
-            <div className="mt-2 grid grid-cols-2 gap-1.5">
-              {state.categoryShare.slice(0, 6).map((entry) => (
-                <div key={entry.name} className="flex items-center gap-1.5 text-[0.54rem]">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
-                  <span className="flex-1 truncate text-[#7e93b5]">{entry.name}</span>
-                  <span className="num text-[#b9cae3]">{entry.value}%</span>
+            {state.categoryShare.length > 0 ? (
+              <>
+                <div className="mt-2 h-[168px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={state.categoryShare}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={48}
+                        outerRadius={72}
+                        paddingAngle={2}
+                        stroke="none"
+                      >
+                        {state.categoryShare.map((entry) => (
+                          <Cell key={entry.name} fill={entry.color} fillOpacity={0.86} />
+                        ))}
+                      </Pie>
+                      <Tooltip content={<AnalyticsTip mode="count" />} />
+                    </PieChart>
+                  </ResponsiveContainer>
                 </div>
-              ))}
-            </div>
+                <div className="mt-1 flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2">
+                  <span className="text-[0.56rem] text-[#7e93b5]">Leading category</span>
+                  <span className="text-[0.62rem] font-semibold" style={{ color: topCategory?.color }}>
+                    {topCategory?.name}
+                  </span>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  {state.categoryShare.slice(0, 6).map((entry) => (
+                    <div key={entry.name} className="flex items-center gap-1.5 text-[0.54rem]">
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
+                      <span className="flex-1 truncate text-[#7e93b5]">{entry.name}</span>
+                      <span className="num text-[#b9cae3]">{entry.value}%</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="mt-2 flex h-[236px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015] text-center">
+                <div>
+                  <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No category data yet</div>
+                  <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates from completed surveys.</div>
+                </div>
+              </div>
+            )}
           </Panel>
         </FadeIn>
 
@@ -366,13 +379,13 @@ export function Analytics() {
                 { label: 'Attention', value: stats.attentionPassRate, color: '#5dffb2' },
                 { label: 'Approval', value: stats.approvalRate, color: '#3db7ff' },
                 { label: 'Completion trust', value: state.profile.completionTrust, color: '#a06bff' },
-                { label: 'Avg pass (range)', value: avgPass, color: '#ffd166' },
+                { label: 'Avg pass (range)', value: stats.completedLifetime > 0 ? avgPass : 0, color: '#ffd166' },
               ].map((item) => (
                 <div key={item.label} className="rounded-xl border border-white/6 bg-white/[0.018] p-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[0.52rem] uppercase tracking-[0.1em] text-[#617a9c]">{item.label}</span>
                     <span className="num text-[0.64rem] font-semibold" style={{ color: item.color }}>
-                      {item.value.toFixed(1)}%
+                      {item.value > 0 ? `${item.value.toFixed(1)}%` : '—'}
                     </span>
                   </div>
                   <Progress value={item.value} color={item.color} height={3} className="mt-2" />
@@ -381,8 +394,8 @@ export function Analytics() {
             </div>
             <div className="mt-3 space-y-2 border-t border-white/5 pt-3">
               {[
-                { label: 'Disqualification', value: pct(stats.disqualificationRate), icon: Percent },
-                { label: 'Avg latency', value: `${stats.avgLatency}ms`, icon: Clock3 },
+                { label: 'Disqualification', value: stats.completedToday > 0 ? pct(stats.disqualificationRate) : '—', icon: Percent },
+                { label: 'Avg latency', value: stats.avgLatency > 0 ? `${stats.avgLatency}ms` : '—', icon: Clock3 },
                 { label: 'Fleet uptime', value: pct(stats.uptime, 2), icon: ShieldCheck },
                 { label: 'Surveys / agent', value: num(Math.round(stats.completedToday / Math.max(1, stats.workersOnline))), icon: TrendingUp },
               ].map((row) => (
@@ -437,7 +450,7 @@ export function Analytics() {
                 { label: 'Yield in range', value: money(totalEarnings), icon: CircleDollarSign, accent: '#5dffb2' },
                 { label: 'Surveys in range', value: num(totalCompleted), icon: CheckCircle2, accent: '#3db7ff' },
                 { label: 'Avg reward', value: money(totalEarnings / Math.max(1, totalCompleted)), icon: Gauge, accent: '#a06bff' },
-                { label: 'Avg attention pass', value: pct(avgPass), icon: ShieldCheck, accent: '#ffd166' },
+                { label: 'Avg attention pass', value: stats.completedLifetime > 0 ? pct(avgPass) : '—', icon: ShieldCheck, accent: '#ffd166' },
               ].map((row) => (
                 <div key={row.label} className="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[0.018] p-3">
                   <span
@@ -500,8 +513,8 @@ export function Analytics() {
                     <td className="px-4 py-2.5 text-right num text-[0.66rem] text-mint">{money(platform.month)}</td>
                     <td className="px-4 py-2.5 text-right num text-[0.62rem] text-[#a9bdd8]">{num(platform.surveysToday)}</td>
                     <td className="px-4 py-2.5 text-right">
-                      <span className={cn('num text-[0.62rem]', platform.approvalRate > 92 ? 'text-mint' : 'text-amber')}>
-                        {pct(platform.approvalRate)}
+                      <span className={cn('num text-[0.62rem]', platform.surveysToday === 0 ? 'text-[#617a9c]' : platform.approvalRate > 92 ? 'text-mint' : 'text-amber')}>
+                        {platform.surveysToday > 0 ? pct(platform.approvalRate) : '—'}
                       </span>
                     </td>
                     <td className="px-4 py-2.5 text-right num text-[0.62rem] text-[#cfe0f6]">{money(platform.available)}</td>

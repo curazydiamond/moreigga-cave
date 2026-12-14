@@ -195,7 +195,7 @@ export function Profile() {
                   {[
                     { label: 'Surveys', value: num(profile.surveysAnswered) },
                     { label: 'Open text', value: num(profile.openTextBank) },
-                    { label: 'Trust', value: pct(profile.completionTrust) },
+                    { label: 'Trust', value: profile.completionTrust > 0 ? pct(profile.completionTrust) : '—' },
                   ].map((m) => (
                     <div key={m.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-1.5 text-center sm:text-right">
                       <div className="num text-[0.66rem] font-semibold text-[#d3e2f6]">{m.value}</div>
@@ -255,7 +255,7 @@ export function Profile() {
                   <div key={item.label} className="flex flex-col items-center">
                     <Ring value={item.value} size={78} stroke={5} color={item.color}>
                       <div className="text-center">
-                        <div className="num text-[0.78rem] font-semibold text-[#f0fff9]">{item.value.toFixed(1)}</div>
+                        <div className="num text-[0.78rem] font-semibold text-[#f0fff9]">{item.value > 0 ? item.value.toFixed(1) : '—'}</div>
                         <div className="text-[0.4rem] uppercase tracking-[0.12em] text-[#6f8f88]">pct</div>
                       </div>
                     </Ring>
@@ -263,6 +263,11 @@ export function Profile() {
                   </div>
                 ))}
               </div>
+              {profile.surveysAnswered === 0 && (
+                <div className="mt-2 text-center text-[0.54rem] text-[#617a9c]">
+                  No sessions yet — quality values populate after the first live completion.
+                </div>
+              )}
               <div className="mt-3 space-y-2 border-t border-white/5 pt-3">
                 {[
                   'No straight-lining across 12-question batteries',
@@ -400,7 +405,7 @@ export function Profile() {
             <SectionHeading
               label="Open-text bank"
               title="Answers that sound like a person"
-              hint={`${profile.openTextBank} vetted responses · tone-matched to the profile`}
+              hint={`${profile.openTextBank} vetted response templates · tone-matched to the profile`}
             />
             <Badge tone="electric">human cadence</Badge>
           </div>

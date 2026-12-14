@@ -1,46 +1,330 @@
 {
-  "generatedAt": "2026-12-14T20:56:09.881Z",
+  "generatedAt": "2026-12-14T22:05:04.422Z",
   "system": {
     "status": "operational",
     "version": "CAVE-OS 4.2.1",
-    "startedAt": "2026-10-30T20:56:09.881Z",
-    "lastSync": "2026-12-14T20:55:17.202Z",
-    "nextSweep": "2026-12-14T21:05:09.881Z",
+    "startedAt": "2026-12-14T00:00:00.000Z",
+    "lastSync": "2026-12-14T22:05:04.422Z",
+    "nextSweep": "2026-12-14T22:35:04.422Z",
     "region": "us-east-1 · Austin edge",
-    "note": "All 28 research rails nominal · 0 idle agents · 0 open interventions"
+    "note": "All 28 research rails linked · 0 idle agents · awaiting platform credentials for live completions"
   },
   "stats": {
-    "todayEarnings": 1668.96,
-    "yesterdayEarnings": 2059.6,
-    "weekEarnings": 14831.29,
-    "monthEarnings": 60395.88,
-    "lifetimeEarnings": 86276.03,
-    "availableToClaim": 1696.25,
-    "pendingApproval": 634.18,
-    "processingPayouts": 345.11,
-    "completedToday": 713,
-    "completedYesterday": 905,
-    "completedWeek": 6252,
-    "completedMonth": 25062,
-    "completedLifetime": 35840,
-    "activeMissions": 12,
-    "queuedOpportunities": 38,
+    "todayEarnings": 0,
+    "yesterdayEarnings": 0,
+    "weekEarnings": 0,
+    "monthEarnings": 0,
+    "lifetimeEarnings": 0,
+    "availableToClaim": 0,
+    "pendingApproval": 0,
+    "processingPayouts": 0,
+    "completedToday": 0,
+    "completedYesterday": 0,
+    "completedWeek": 0,
+    "completedMonth": 0,
+    "completedLifetime": 0,
+    "activeMissions": 0,
+    "queuedOpportunities": 0,
     "workersOnline": 14,
     "workersTotal": 14,
-    "throughputHour": 48.1,
-    "throughputPeak": 63,
+    "throughputHour": 0,
+    "throughputPeak": 0,
     "goalPerHour": 60,
-    "approvalRate": 92,
-    "avgReward": 2.34,
-    "avgMinutes": 9.1,
-    "attentionPassRate": 99.7,
-    "disqualificationRate": 8,
-    "uptime": 99.98,
-    "avgLatency": 167,
-    "todayTrendPct": 62.1,
-    "hourlyGoalPct": 80.2
+    "approvalRate": 0,
+    "avgReward": 0,
+    "avgMinutes": 0,
+    "attentionPassRate": 0,
+    "disqualificationRate": 0,
+    "uptime": 100,
+    "avgLatency": 0,
+    "todayTrendPct": 0,
+    "hourlyGoalPct": 0
   },
   "platforms": [
+    {
+      "id": "mturk",
+      "name": "Amazon Mechanical Turk",
+      "short": "MT",
+      "color": "#ff9900",
+      "url": "https://www.mturk.com/worker",
+      "payoutUrl": "https://www.mturk.com/worker/earnings",
+      "focus": "Microtasks & surveys",
+      "methods": [
+        "Amazon Payments",
+        "Bank"
+      ],
+      "minPayout": "$1.00",
+      "nativeCurrency": "USD",
+      "trust": 99,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:55.382Z",
+      "payoutWindow": "1 – 3 days"
+    },
+    {
+      "id": "prolific",
+      "name": "Prolific",
+      "short": "PR",
+      "color": "#6b5cff",
+      "url": "https://www.prolific.com",
+      "payoutUrl": "https://app.prolific.com/account",
+      "focus": "Academic & research studies",
+      "methods": [
+        "Bank transfer",
+        "PayPal"
+      ],
+      "minPayout": "£5.00",
+      "nativeCurrency": "GBP",
+      "trust": 98,
+      "supply": "high",
+      "avgMinutes": 13,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:31.449Z",
+      "payoutWindow": "Instant – 3 days"
+    },
+    {
+      "id": "cloudresearch",
+      "name": "CloudResearch Connect",
+      "short": "CR",
+      "color": "#2f9dff",
+      "url": "https://connect.cloudresearch.com",
+      "payoutUrl": "https://connect.cloudresearch.com/participant/account",
+      "focus": "Academic & behavioral research",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 97,
+      "supply": "high",
+      "avgMinutes": 11,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:22.058Z",
+      "payoutWindow": "2 – 5 days"
+    },
+    {
+      "id": "usertesting",
+      "name": "UserTesting",
+      "short": "UT",
+      "color": "#4f46e5",
+      "url": "https://www.usertesting.com",
+      "payoutUrl": "https://www.usertesting.com/get-paid",
+      "focus": "Website & product tests",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$10.00",
+      "nativeCurrency": "USD",
+      "trust": 97,
+      "supply": "medium",
+      "avgMinutes": 18,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:16.576Z",
+      "payoutWindow": "7 days"
+    },
+    {
+      "id": "yougov",
+      "name": "YouGov",
+      "short": "YG",
+      "color": "#7c3aed",
+      "url": "https://yougov.com",
+      "payoutUrl": "https://account.yougov.com",
+      "focus": "Public opinion & politics",
+      "methods": [
+        "Bank",
+        "Gift cards"
+      ],
+      "minPayout": "5,000 pts",
+      "nativeCurrency": "USD",
+      "trust": 97,
+      "supply": "medium",
+      "avgMinutes": 7,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:16.615Z",
+      "payoutWindow": "4 – 8 weeks"
+    },
+    {
+      "id": "respondent",
+      "name": "Respondent",
+      "short": "RS",
+      "color": "#22c55e",
+      "url": "https://www.respondent.io",
+      "payoutUrl": "https://app.respondent.io/participant/payouts",
+      "focus": "Premium B2B research",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 96,
+      "supply": "low",
+      "avgMinutes": 45,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:25.387Z",
+      "payoutWindow": "5 – 10 days"
+    },
+    {
+      "id": "user-interviews",
+      "name": "User Interviews",
+      "short": "UI",
+      "color": "#8b5cf6",
+      "url": "https://www.userinterviews.com",
+      "payoutUrl": "https://www.userinterviews.com/account/payouts",
+      "focus": "Research interviews & studies",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 96,
+      "supply": "low",
+      "avgMinutes": 40,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:58.579Z",
+      "payoutWindow": "3 – 7 days"
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone Research",
+      "short": "PC",
+      "color": "#7bd389",
+      "url": "https://www.pineconeresearch.com",
+      "payoutUrl": "https://www.pineconeresearch.com",
+      "focus": "Product testing & panels",
+      "methods": [
+        "PayPal",
+        "Check"
+      ],
+      "minPayout": "$3.00",
+      "nativeCurrency": "USD",
+      "trust": 95,
+      "supply": "medium",
+      "avgMinutes": 12,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:13.473Z",
+      "payoutWindow": "2 – 5 days"
+    },
+    {
+      "id": "field-agent",
+      "name": "Field Agent",
+      "short": "FA",
+      "color": "#4ade80",
+      "url": "https://www.fieldagent.net",
+      "payoutUrl": "https://www.fieldagent.net/earnings",
+      "focus": "Retail audit & field gigs",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$10.00",
+      "nativeCurrency": "USD",
+      "trust": 95,
+      "supply": "low",
+      "avgMinutes": 22,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:07.778Z",
+      "payoutWindow": "3 – 7 days"
+    },
     {
       "id": "survey-junkie",
       "name": "Survey Junkie",
@@ -62,17 +346,79 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 10247.39,
-      "pending": 98.3,
-      "available": 205.1,
-      "lifetime": 10247.39,
-      "today": 258.69,
-      "week": 1864.8,
-      "month": 7081.76,
-      "surveysToday": 113,
-      "approvalRate": 91.5,
-      "lastSync": "2026-12-14T20:52:22.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:01.751Z",
       "payoutWindow": "1 – 3 days"
+    },
+    {
+      "id": "userlytics",
+      "name": "Userlytics",
+      "short": "UL",
+      "color": "#00c2b2",
+      "url": "https://www.userlytics.com",
+      "payoutUrl": "https://www.userlytics.com/participants/",
+      "focus": "UX & usability tests",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 94,
+      "supply": "medium",
+      "avgMinutes": 16,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:26.954Z",
+      "payoutWindow": "3 – 7 days"
+    },
+    {
+      "id": "dynata",
+      "name": "Dynata",
+      "short": "DY",
+      "color": "#a78bfa",
+      "url": "https://www.dynata.com",
+      "payoutUrl": "https://www.dynata.com/panelists/",
+      "focus": "Global consumer panels",
+      "methods": [
+        "Partner rewards"
+      ],
+      "minPayout": "Varies",
+      "nativeCurrency": "USD",
+      "trust": 94,
+      "supply": "medium",
+      "avgMinutes": 12,
+      "status": "verifying",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:32.961Z",
+      "payoutWindow": "1 – 4 weeks"
     },
     {
       "id": "branded",
@@ -95,17 +441,81 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 7156.94,
-      "pending": 54.1,
-      "available": 140.95,
-      "lifetime": 7156.94,
-      "today": 142.37,
-      "week": 1224.99,
-      "month": 4950.12,
-      "surveysToday": 69,
-      "approvalRate": 91.8,
-      "lastSync": "2026-12-14T20:55:39.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:04.087Z",
       "payoutWindow": "1 – 3 days"
+    },
+    {
+      "id": "ipsos",
+      "name": "Ipsos iSay",
+      "short": "IP",
+      "color": "#ec4899",
+      "url": "https://www.ipsosisay.com",
+      "payoutUrl": "https://www.ipsosisay.com/rewards",
+      "focus": "Market & social research",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "500 pts",
+      "nativeCurrency": "USD",
+      "trust": 93,
+      "supply": "high",
+      "avgMinutes": 10,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:16.446Z",
+      "payoutWindow": "1 – 4 weeks"
+    },
+    {
+      "id": "clickworker",
+      "name": "Clickworker",
+      "short": "CW",
+      "color": "#f97316",
+      "url": "https://www.clickworker.com",
+      "payoutUrl": "https://www.clickworker.com/clickworker/",
+      "focus": "Microtasks & short surveys",
+      "methods": [
+        "PayPal",
+        "Bank"
+      ],
+      "minPayout": "€5.00",
+      "nativeCurrency": "EUR",
+      "trust": 93,
+      "supply": "high",
+      "avgMinutes": 11,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:57.515Z",
+      "payoutWindow": "7 – 14 days"
     },
     {
       "id": "swagbucks",
@@ -127,81 +537,81 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 6497.35,
-      "pending": 58.43,
-      "available": 129.43,
-      "lifetime": 6497.35,
-      "today": 153.77,
-      "week": 1186.32,
-      "month": 4544.65,
-      "surveysToday": 82,
-      "approvalRate": 92,
-      "lastSync": "2026-12-14T20:55:41.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:02.950Z",
       "payoutWindow": "2 – 10 days"
     },
     {
-      "id": "user-interviews",
-      "name": "User Interviews",
-      "short": "UI",
-      "color": "#8b5cf6",
-      "url": "https://www.userinterviews.com",
-      "payoutUrl": "https://www.userinterviews.com/account/payouts",
-      "focus": "Research interviews & studies",
+      "id": "attapoll",
+      "name": "AttaPoll",
+      "short": "AP",
+      "color": "#34d399",
+      "url": "https://attapoll.app",
+      "payoutUrl": "https://attapoll.app/withdraw",
+      "focus": "Mobile survey feed",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "£2.50",
+      "nativeCurrency": "GBP",
+      "trust": 92,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:05.361Z",
+      "payoutWindow": "Instant – 2 days"
+    },
+    {
+      "id": "opinion-outpost",
+      "name": "Opinion Outpost",
+      "short": "OO",
+      "color": "#38bdf8",
+      "url": "https://www.opinionoutpost.com",
+      "payoutUrl": "https://www.opinionoutpost.com/rewards",
+      "focus": "Consumer opinion surveys",
       "methods": [
         "PayPal",
         "Gift cards"
       ],
       "minPayout": "$5.00",
       "nativeCurrency": "USD",
-      "trust": 96,
-      "supply": "low",
-      "avgMinutes": 40,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 5764.91,
-      "pending": 37.52,
-      "available": 112.57,
-      "lifetime": 5764.91,
-      "today": 98.73,
-      "week": 847.69,
-      "month": 4014.27,
-      "surveysToday": 2,
-      "approvalRate": 89.8,
-      "lastSync": "2026-12-14T20:55:38.881Z",
-      "payoutWindow": "3 – 7 days"
-    },
-    {
-      "id": "prolific",
-      "name": "Prolific",
-      "short": "PR",
-      "color": "#6b5cff",
-      "url": "https://www.prolific.com",
-      "payoutUrl": "https://app.prolific.com/account",
-      "focus": "Academic & research studies",
-      "methods": [
-        "Bank transfer",
-        "PayPal"
-      ],
-      "minPayout": "£5.00",
-      "nativeCurrency": "GBP",
-      "trust": 98,
+      "trust": 92,
       "supply": "high",
-      "avgMinutes": 13,
+      "avgMinutes": 10,
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 5575.4,
-      "pending": 29.1,
-      "available": 107.74,
-      "lifetime": 5575.4,
-      "today": 76.58,
-      "week": 865.48,
-      "month": 3944.83,
-      "surveysToday": 9,
-      "approvalRate": 91.3,
-      "lastSync": "2026-12-14T20:54:16.881Z",
-      "payoutWindow": "Instant – 3 days"
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:14.087Z",
+      "payoutWindow": "1 – 5 days"
     },
     {
       "id": "inboxdollars",
@@ -224,49 +634,17 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 5052.26,
-      "pending": 32.55,
-      "available": 98.61,
-      "lifetime": 5052.26,
-      "today": 85.67,
-      "week": 884.4,
-      "month": 3483.15,
-      "surveysToday": 34,
-      "approvalRate": 91.6,
-      "lastSync": "2026-12-14T20:55:45.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:16.711Z",
       "payoutWindow": "5 – 10 days"
-    },
-    {
-      "id": "toluna",
-      "name": "Toluna",
-      "short": "TO",
-      "color": "#e11d48",
-      "url": "https://www.toluna.com",
-      "payoutUrl": "https://www.toluna.com/rewards",
-      "focus": "Consumer opinion polls",
-      "methods": [
-        "Gift cards",
-        "PayPal"
-      ],
-      "minPayout": "30,000 pts",
-      "nativeCurrency": "USD",
-      "trust": 89,
-      "supply": "high",
-      "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 4374.36,
-      "pending": 32.45,
-      "available": 86.05,
-      "lifetime": 4374.36,
-      "today": 85.39,
-      "week": 747.51,
-      "month": 3074.77,
-      "surveysToday": 32,
-      "approvalRate": 92.2,
-      "lastSync": "2026-12-14T20:52:51.881Z",
-      "payoutWindow": "2 – 6 weeks"
     },
     {
       "id": "prizerebel",
@@ -289,17 +667,176 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 3785.57,
-      "pending": 24.89,
-      "available": 73.96,
-      "lifetime": 3785.57,
-      "today": 65.51,
-      "week": 634.89,
-      "month": 2608.12,
-      "surveysToday": 41,
-      "approvalRate": 91.6,
-      "lastSync": "2026-12-14T20:55:40.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:59.436Z",
       "payoutWindow": "1 – 5 days"
+    },
+    {
+      "id": "streetbees",
+      "name": "Streetbees",
+      "short": "ST",
+      "color": "#fbbf24",
+      "url": "https://streetbees.com",
+      "payoutUrl": "https://streetbees.com/rewards",
+      "focus": "In-context consumer gigs",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$1.00",
+      "nativeCurrency": "USD",
+      "trust": 91,
+      "supply": "medium",
+      "avgMinutes": 14,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:19.347Z",
+      "payoutWindow": "3 – 10 days"
+    },
+    {
+      "id": "lifepoints",
+      "name": "LifePoints",
+      "short": "LP",
+      "color": "#14b8a6",
+      "url": "https://www.lifepointspanel.com",
+      "payoutUrl": "https://www.lifepointspanel.com/rewards",
+      "focus": "Consumer & health panels",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "500 pts",
+      "nativeCurrency": "USD",
+      "trust": 90,
+      "supply": "high",
+      "avgMinutes": 10,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:11.953Z",
+      "payoutWindow": "1 – 3 weeks"
+    },
+    {
+      "id": "mypoints",
+      "name": "MyPoints",
+      "short": "MP",
+      "color": "#f59e0b",
+      "url": "https://www.mypoints.com",
+      "payoutUrl": "https://www.mypoints.com/rewards",
+      "focus": "Rewards & consumer surveys",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 90,
+      "supply": "high",
+      "avgMinutes": 9,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:55.888Z",
+      "payoutWindow": "2 – 10 days"
+    },
+    {
+      "id": "toluna",
+      "name": "Toluna",
+      "short": "TO",
+      "color": "#e11d48",
+      "url": "https://www.toluna.com",
+      "payoutUrl": "https://www.toluna.com/rewards",
+      "focus": "Consumer opinion polls",
+      "methods": [
+        "Gift cards",
+        "PayPal"
+      ],
+      "minPayout": "30,000 pts",
+      "nativeCurrency": "USD",
+      "trust": 89,
+      "supply": "high",
+      "avgMinutes": 11,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:59.212Z",
+      "payoutWindow": "2 – 6 weeks"
+    },
+    {
+      "id": "pollpay",
+      "name": "Poll Pay",
+      "short": "PP",
+      "color": "#60a5fa",
+      "url": "https://pollpay.app",
+      "payoutUrl": "https://pollpay.app/rewards",
+      "focus": "Mobile surveys & cashout",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 89,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "online",
+      "connected": true,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:10.072Z",
+      "payoutWindow": "Instant – 3 days"
     },
     {
       "id": "freecash",
@@ -322,554 +859,17 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 3759.27,
-      "pending": 27.38,
-      "available": 73.87,
-      "lifetime": 3759.27,
-      "today": 72.05,
-      "week": 665.76,
-      "month": 2592.63,
-      "surveysToday": 53,
-      "approvalRate": 92.3,
-      "lastSync": "2026-12-14T20:53:37.881Z",
-      "payoutWindow": "Instant – 3 days"
-    },
-    {
-      "id": "mypoints",
-      "name": "MyPoints",
-      "short": "MP",
-      "color": "#f59e0b",
-      "url": "https://www.mypoints.com",
-      "payoutUrl": "https://www.mypoints.com/rewards",
-      "focus": "Rewards & consumer surveys",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 90,
-      "supply": "high",
-      "avgMinutes": 9,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 3422.4,
-      "pending": 22.88,
-      "available": 66.93,
-      "lifetime": 3422.4,
-      "today": 60.22,
-      "week": 626.95,
-      "month": 2408.16,
-      "surveysToday": 31,
-      "approvalRate": 91.4,
-      "lastSync": "2026-12-14T20:55:29.881Z",
-      "payoutWindow": "2 – 10 days"
-    },
-    {
-      "id": "cloudresearch",
-      "name": "CloudResearch Connect",
-      "short": "CR",
-      "color": "#2f9dff",
-      "url": "https://connect.cloudresearch.com",
-      "payoutUrl": "https://connect.cloudresearch.com/participant/account",
-      "focus": "Academic & behavioral research",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 97,
-      "supply": "high",
-      "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 3292.09,
-      "pending": 21.18,
-      "available": 64.25,
-      "lifetime": 3292.09,
-      "today": 55.74,
-      "week": 623.27,
-      "month": 2379.4,
-      "surveysToday": 10,
-      "approvalRate": 91.6,
-      "lastSync": "2026-12-14T20:54:18.881Z",
-      "payoutWindow": "2 – 5 days"
-    },
-    {
-      "id": "respondent",
-      "name": "Respondent",
-      "short": "RS",
-      "color": "#22c55e",
-      "url": "https://www.respondent.io",
-      "payoutUrl": "https://app.respondent.io/participant/payouts",
-      "focus": "Premium B2B research",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 96,
-      "supply": "low",
-      "avgMinutes": 45,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 3153.56,
-      "pending": 41.13,
-      "available": 64.84,
-      "lifetime": 3153.56,
-      "today": 108.24,
-      "week": 513.67,
-      "month": 2214.29,
-      "surveysToday": 2,
-      "approvalRate": 93.4,
-      "lastSync": "2026-12-14T20:55:29.881Z",
-      "payoutWindow": "5 – 10 days"
-    },
-    {
-      "id": "yougov",
-      "name": "YouGov",
-      "short": "YG",
-      "color": "#7c3aed",
-      "url": "https://yougov.com",
-      "payoutUrl": "https://account.yougov.com",
-      "focus": "Public opinion & politics",
-      "methods": [
-        "Bank",
-        "Gift cards"
-      ],
-      "minPayout": "5,000 pts",
-      "nativeCurrency": "USD",
-      "trust": 97,
-      "supply": "medium",
-      "avgMinutes": 7,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 2587.9,
-      "pending": 19.93,
-      "available": 51.02,
-      "lifetime": 2587.9,
-      "today": 52.46,
-      "week": 407.58,
-      "month": 1809.77,
-      "surveysToday": 43,
-      "approvalRate": 91.2,
-      "lastSync": "2026-12-14T20:55:43.881Z",
-      "payoutWindow": "4 – 8 weeks"
-    },
-    {
-      "id": "opinion-outpost",
-      "name": "Opinion Outpost",
-      "short": "OO",
-      "color": "#38bdf8",
-      "url": "https://www.opinionoutpost.com",
-      "payoutUrl": "https://www.opinionoutpost.com/rewards",
-      "focus": "Consumer opinion surveys",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 92,
-      "supply": "high",
-      "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 2387.6,
-      "pending": 17.73,
-      "available": 46.97,
-      "lifetime": 2387.6,
-      "today": 46.66,
-      "week": 416.43,
-      "month": 1696.68,
-      "surveysToday": 20,
-      "approvalRate": 90.8,
-      "lastSync": "2026-12-14T20:52:06.881Z",
-      "payoutWindow": "1 – 5 days"
-    },
-    {
-      "id": "lifepoints",
-      "name": "LifePoints",
-      "short": "LP",
-      "color": "#14b8a6",
-      "url": "https://www.lifepointspanel.com",
-      "payoutUrl": "https://www.lifepointspanel.com/rewards",
-      "focus": "Consumer & health panels",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "500 pts",
-      "nativeCurrency": "USD",
-      "trust": 90,
-      "supply": "high",
-      "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 2263.68,
-      "pending": 19.02,
-      "available": 44.88,
-      "lifetime": 2263.68,
-      "today": 50.05,
-      "week": 434.94,
-      "month": 1574.05,
-      "surveysToday": 30,
-      "approvalRate": 91.2,
-      "lastSync": "2026-12-14T20:53:13.881Z",
-      "payoutWindow": "1 – 3 weeks"
-    },
-    {
-      "id": "ipsos",
-      "name": "Ipsos iSay",
-      "short": "IP",
-      "color": "#ec4899",
-      "url": "https://www.ipsosisay.com",
-      "payoutUrl": "https://www.ipsosisay.com/rewards",
-      "focus": "Market & social research",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "500 pts",
-      "nativeCurrency": "USD",
-      "trust": 93,
-      "supply": "high",
-      "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 2016.75,
-      "pending": 13.38,
-      "available": 39.42,
-      "lifetime": 2016.75,
-      "today": 35.21,
-      "week": 360.79,
-      "month": 1460.99,
-      "surveysToday": 23,
-      "approvalRate": 90.9,
-      "lastSync": "2026-12-14T20:53:01.881Z",
-      "payoutWindow": "1 – 4 weeks"
-    },
-    {
-      "id": "attapoll",
-      "name": "AttaPoll",
-      "short": "AP",
-      "color": "#34d399",
-      "url": "https://attapoll.app",
-      "payoutUrl": "https://attapoll.app/withdraw",
-      "focus": "Mobile survey feed",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "£2.50",
-      "nativeCurrency": "GBP",
-      "trust": 92,
-      "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1815.64,
-      "pending": 14.2,
-      "available": 35.83,
-      "lifetime": 1815.64,
-      "today": 37.38,
-      "week": 334.4,
-      "month": 1294.23,
-      "surveysToday": 29,
-      "approvalRate": 91.9,
-      "lastSync": "2026-12-14T20:55:23.881Z",
-      "payoutWindow": "Instant – 2 days"
-    },
-    {
-      "id": "usertesting",
-      "name": "UserTesting",
-      "short": "UT",
-      "color": "#4f46e5",
-      "url": "https://www.usertesting.com",
-      "payoutUrl": "https://www.usertesting.com/get-paid",
-      "focus": "Website & product tests",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$10.00",
-      "nativeCurrency": "USD",
-      "trust": 97,
-      "supply": "medium",
-      "avgMinutes": 18,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1707.02,
-      "pending": 7.41,
-      "available": 32.75,
-      "lifetime": 1707.02,
-      "today": 19.51,
-      "week": 318.48,
-      "month": 1271.33,
-      "surveysToday": 2,
-      "approvalRate": 90,
-      "lastSync": "2026-12-14T20:52:09.881Z",
-      "payoutWindow": "7 days"
-    },
-    {
-      "id": "pollpay",
-      "name": "Poll Pay",
-      "short": "PP",
-      "color": "#60a5fa",
-      "url": "https://pollpay.app",
-      "payoutUrl": "https://pollpay.app/rewards",
-      "focus": "Mobile surveys & cashout",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 89,
-      "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1684.53,
-      "pending": 8.62,
-      "available": 32.53,
-      "lifetime": 1684.53,
-      "today": 22.69,
-      "week": 260.61,
-      "month": 1185.26,
-      "surveysToday": 15,
-      "approvalRate": 91.6,
-      "lastSync": "2026-12-14T20:53:06.881Z",
-      "payoutWindow": "Instant – 3 days"
-    },
-    {
-      "id": "userlytics",
-      "name": "Userlytics",
-      "short": "UL",
-      "color": "#00c2b2",
-      "url": "https://www.userlytics.com",
-      "payoutUrl": "https://www.userlytics.com/participants/",
-      "focus": "UX & usability tests",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 94,
-      "supply": "medium",
-      "avgMinutes": 16,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1481.13,
-      "pending": 7.21,
-      "available": 28.54,
-      "lifetime": 1481.13,
-      "today": 18.98,
-      "week": 279.46,
-      "month": 1100.36,
-      "surveysToday": 3,
-      "approvalRate": 92.9,
-      "lastSync": "2026-12-14T20:54:33.881Z",
-      "payoutWindow": "3 – 7 days"
-    },
-    {
-      "id": "dynata",
-      "name": "Dynata",
-      "short": "DY",
-      "color": "#a78bfa",
-      "url": "https://www.dynata.com",
-      "payoutUrl": "https://www.dynata.com/panelists/",
-      "focus": "Global consumer panels",
-      "methods": [
-        "Partner rewards"
-      ],
-      "minPayout": "Varies",
-      "nativeCurrency": "USD",
-      "trust": 94,
-      "supply": "medium",
-      "avgMinutes": 12,
-      "status": "verifying",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1478.88,
-      "pending": 7.31,
-      "available": 28.51,
-      "lifetime": 1478.88,
-      "today": 19.23,
-      "week": 247.34,
-      "month": 1068.27,
-      "surveysToday": 9,
-      "approvalRate": 90.5,
-      "lastSync": "2026-12-14T20:55:20.881Z",
-      "payoutWindow": "1 – 4 weeks"
-    },
-    {
-      "id": "field-agent",
-      "name": "Field Agent",
-      "short": "FA",
-      "color": "#4ade80",
-      "url": "https://www.fieldagent.net",
-      "payoutUrl": "https://www.fieldagent.net/earnings",
-      "focus": "Retail audit & field gigs",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$10.00",
-      "nativeCurrency": "USD",
-      "trust": 95,
-      "supply": "low",
-      "avgMinutes": 22,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1442.2,
+      "balance": 0,
       "pending": 0,
-      "available": 26.68,
-      "lifetime": 1442.2,
+      "available": 0,
+      "lifetime": 0,
       "today": 0,
-      "week": 238.21,
-      "month": 945.32,
+      "week": 0,
+      "month": 0,
       "surveysToday": 0,
-      "approvalRate": 90.4,
-      "lastSync": "2026-12-14T20:55:32.881Z",
-      "payoutWindow": "3 – 7 days"
-    },
-    {
-      "id": "mturk",
-      "name": "Amazon Mechanical Turk",
-      "short": "MT",
-      "color": "#ff9900",
-      "url": "https://www.mturk.com/worker",
-      "payoutUrl": "https://www.mturk.com/worker/earnings",
-      "focus": "Microtasks & surveys",
-      "methods": [
-        "Amazon Payments",
-        "Bank"
-      ],
-      "minPayout": "$1.00",
-      "nativeCurrency": "USD",
-      "trust": 99,
-      "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 1180.1,
-      "pending": 6.15,
-      "available": 22.8,
-      "lifetime": 1180.1,
-      "today": 16.19,
-      "week": 186.3,
-      "month": 796.68,
-      "surveysToday": 7,
-      "approvalRate": 88.8,
-      "lastSync": "2026-12-14T20:55:29.881Z",
-      "payoutWindow": "1 – 3 days"
-    },
-    {
-      "id": "pinecone",
-      "name": "Pinecone Research",
-      "short": "PC",
-      "color": "#7bd389",
-      "url": "https://www.pineconeresearch.com",
-      "payoutUrl": "https://www.pineconeresearch.com",
-      "focus": "Product testing & panels",
-      "methods": [
-        "PayPal",
-        "Check"
-      ],
-      "minPayout": "$3.00",
-      "nativeCurrency": "USD",
-      "trust": 95,
-      "supply": "medium",
-      "avgMinutes": 12,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 955.92,
-      "pending": 7.45,
-      "available": 18.86,
-      "lifetime": 955.92,
-      "today": 19.61,
-      "week": 134.26,
-      "month": 652.69,
-      "surveysToday": 6,
-      "approvalRate": 90.5,
-      "lastSync": "2026-12-14T20:54:03.881Z",
-      "payoutWindow": "2 – 5 days"
-    },
-    {
-      "id": "cointiply",
-      "name": "Cointiply",
-      "short": "CT",
-      "color": "#f7931a",
-      "url": "https://cointiply.com",
-      "payoutUrl": "https://cointiply.com/withdraw",
-      "focus": "Crypto rewards & surveys",
-      "methods": [
-        "Crypto"
-      ],
-      "minPayout": "10,000 coins",
-      "nativeCurrency": "USD",
-      "trust": 85,
-      "supply": "high",
-      "avgMinutes": 7,
-      "status": "throttled",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 947.25,
-      "pending": 8.73,
-      "available": 18.9,
-      "lifetime": 947.25,
-      "today": 22.97,
-      "week": 158.21,
-      "month": 676.65,
-      "surveysToday": 25,
-      "approvalRate": 92.8,
-      "lastSync": "2026-12-14T20:55:13.881Z",
-      "payoutWindow": "Instant – 2 days"
-    },
-    {
-      "id": "clickworker",
-      "name": "Clickworker",
-      "short": "CW",
-      "color": "#f97316",
-      "url": "https://www.clickworker.com",
-      "payoutUrl": "https://www.clickworker.com/clickworker/",
-      "focus": "Microtasks & short surveys",
-      "methods": [
-        "PayPal",
-        "Bank"
-      ],
-      "minPayout": "€5.00",
-      "nativeCurrency": "EUR",
-      "trust": 93,
-      "supply": "high",
-      "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 837.59,
-      "pending": 4.88,
-      "available": 16.27,
-      "lifetime": 837.59,
-      "today": 12.83,
-      "week": 131.39,
-      "month": 598.54,
-      "surveysToday": 3,
-      "approvalRate": 91,
-      "lastSync": "2026-12-14T20:55:54.881Z",
-      "payoutWindow": "7 – 14 days"
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:04:26.890Z",
+      "payoutWindow": "Instant – 3 days"
     },
     {
       "id": "mobrog",
@@ -890,2940 +890,190 @@
       "status": "online",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 761.29,
-      "pending": 6.94,
-      "available": 15.18,
-      "lifetime": 761.29,
-      "today": 18.26,
-      "week": 140.44,
-      "month": 533.24,
-      "surveysToday": 16,
-      "approvalRate": 91.5,
-      "lastSync": "2026-12-14T20:54:25.881Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:58.183Z",
       "payoutWindow": "1 – 4 weeks"
     },
     {
-      "id": "streetbees",
-      "name": "Streetbees",
-      "short": "ST",
-      "color": "#fbbf24",
-      "url": "https://streetbees.com",
-      "payoutUrl": "https://streetbees.com/rewards",
-      "focus": "In-context consumer gigs",
+      "id": "cointiply",
+      "name": "Cointiply",
+      "short": "CT",
+      "color": "#f7931a",
+      "url": "https://cointiply.com",
+      "payoutUrl": "https://cointiply.com/withdraw",
+      "focus": "Crypto rewards & surveys",
       "methods": [
-        "PayPal"
+        "Crypto"
       ],
-      "minPayout": "$1.00",
+      "minPayout": "10,000 coins",
       "nativeCurrency": "USD",
-      "trust": 91,
-      "supply": "medium",
-      "avgMinutes": 14,
-      "status": "online",
+      "trust": 85,
+      "supply": "high",
+      "avgMinutes": 7,
+      "status": "throttled",
       "connected": true,
       "verified": "2026-12-08",
-      "balance": 647.05,
-      "pending": 5.31,
-      "available": 12.81,
-      "lifetime": 647.05,
-      "today": 13.97,
-      "week": 96.72,
-      "month": 435.67,
-      "surveysToday": 4,
-      "approvalRate": 97.3,
-      "lastSync": "2026-12-14T20:55:36.881Z",
-      "payoutWindow": "3 – 10 days"
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T22:03:59.785Z",
+      "payoutWindow": "Instant – 2 days"
     }
   ],
-  "opportunities": [
-    {
-      "id": "OPP-LXG",
-      "platformId": "attapoll",
-      "title": "Unreleased snack flavor concept rating",
-      "category": "Food",
-      "reward": 0.81,
-      "minutes": 7,
-      "score": 99,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:20:55.671Z",
-      "expiresAt": "2026-12-14T21:44:50.371Z",
-      "tags": [
-        "CPG",
-        "Concept",
-        "6 min"
-      ],
-      "fit": 83,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LXK",
-      "platformId": "toluna",
-      "title": "Coffee brand taste preference panel",
-      "category": "Food",
-      "reward": 3.14,
-      "minutes": 9,
-      "score": 99,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:28:08.533Z",
-      "expiresAt": "2026-12-14T23:00:49.661Z",
-      "tags": [
-        "Taste",
-        "CPG",
-        "15 min"
-      ],
-      "fit": 87,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LXO",
-      "platformId": "swagbucks",
-      "title": "Discount retailer price perception",
-      "category": "Retail",
-      "reward": 1.35,
-      "minutes": 8,
-      "score": 99,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:24:26.986Z",
-      "expiresAt": "2026-12-14T21:22:24.505Z",
-      "tags": [
-        "Retail",
-        "Pricing",
-        "6 min"
-      ],
-      "fit": 97,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXJ",
-      "platformId": "pinecone",
-      "title": "Fleet software evaluation study",
-      "category": "B2B",
-      "reward": 2.89,
-      "minutes": 13,
-      "score": 98,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:32:07.340Z",
-      "expiresAt": "2026-12-14T21:57:37.096Z",
-      "tags": [
-        "Fleet",
-        "B2B",
-        "22 min"
-      ],
-      "fit": 97,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXM",
-      "platformId": "streetbees",
-      "title": "Smartwatch health metrics trust",
-      "category": "Technology",
-      "reward": 3.95,
-      "minutes": 9,
-      "score": 98,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:51:06.853Z",
-      "expiresAt": "2026-12-14T22:01:24.426Z",
-      "tags": [
-        "Wearables",
-        "Health",
-        "11 min"
-      ],
-      "fit": 89,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXU",
-      "platformId": "branded",
-      "title": "Local voting sentiment & policy priorities",
-      "category": "Politics",
-      "reward": 2.53,
-      "minutes": 6,
-      "score": 97,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:52:45.274Z",
-      "expiresAt": "2026-12-14T21:21:47.480Z",
-      "tags": [
-        "US",
-        "Politics",
-        "7 min"
-      ],
-      "fit": 82,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LY1",
-      "platformId": "yougov",
-      "title": "Small business lending landscape",
-      "category": "B2B",
-      "reward": 0.83,
-      "minutes": 7,
-      "score": 97,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:19:35.412Z",
-      "expiresAt": "2026-12-14T21:43:47.337Z",
-      "tags": [
-        "SMB",
-        "Finance",
-        "18 min"
-      ],
-      "fit": 96,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LXB",
-      "platformId": "clickworker",
-      "title": "SaaS procurement decision-maker study",
-      "category": "B2B",
-      "reward": 3.06,
-      "minutes": 9,
-      "score": 96,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:41:56.634Z",
-      "expiresAt": "2026-12-14T22:43:08.666Z",
-      "tags": [
-        "B2B",
-        "Manager+",
-        "30 min"
-      ],
-      "fit": 84,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXR",
-      "platformId": "cointiply",
-      "title": "DTC brand loyalty interview",
-      "category": "Lifestyle",
-      "reward": 0.69,
-      "minutes": 7,
-      "score": 95,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:19:09.427Z",
-      "expiresAt": "2026-12-14T21:39:22.894Z",
-      "tags": [
-        "Interview",
-        "DTC",
-        "20 min"
-      ],
-      "fit": 99,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LX8",
-      "platformId": "usertesting",
-      "title": "Mobile game monetization survey",
-      "category": "Gaming",
-      "reward": 14.08,
-      "minutes": 11,
-      "score": 94,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:43:25.168Z",
-      "expiresAt": "2026-12-14T23:00:35.830Z",
-      "tags": [
-        "Gaming",
-        "Spend",
-        "7 min"
-      ],
-      "fit": 92,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LX5",
-      "platformId": "pollpay",
-      "title": "Home internet speed & reliability",
-      "category": "Technology",
-      "reward": 1.09,
-      "minutes": 6,
-      "score": 93,
-      "status": "running",
-      "workerId": "HALO",
-      "discoveredAt": "2026-12-14T20:26:00.898Z",
-      "expiresAt": "2026-12-14T22:46:20.943Z",
-      "tags": [
-        "ISP",
-        "Broadband",
-        "8 min"
-      ],
-      "fit": 99,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LXL",
-      "platformId": "prizerebel",
-      "title": "Streaming ad-tier perception test",
-      "category": "Media",
-      "reward": 2.15,
-      "minutes": 6,
-      "score": 93,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:30:14.923Z",
-      "expiresAt": "2026-12-14T22:50:24.617Z",
-      "tags": [
-        "Ads",
-        "SVOD",
-        "8 min"
-      ],
-      "fit": 97,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXN",
-      "platformId": "field-agent",
-      "title": "Fitness tracker app usability test",
-      "category": "Mobile",
-      "reward": 10.38,
-      "minutes": 15,
-      "score": 93,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:51:37.013Z",
-      "expiresAt": "2026-12-14T21:30:34.692Z",
-      "tags": [
-        "Fitness",
-        "UX",
-        "15 min"
-      ],
-      "fit": 94,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXP",
-      "platformId": "userlytics",
-      "title": "Console gaming habits & spend",
-      "category": "Gaming",
-      "reward": 11.34,
-      "minutes": 14,
-      "score": 93,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:28:31.351Z",
-      "expiresAt": "2026-12-14T23:18:27.562Z",
-      "tags": [
-        "Gaming",
-        "18+",
-        "8 min"
-      ],
-      "fit": 96,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LX2",
-      "platformId": "branded",
-      "title": "Hybrid work setup & office tech",
-      "category": "B2B",
-      "reward": 2.25,
-      "minutes": 7,
-      "score": 91,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:34:51.483Z",
-      "expiresAt": "2026-12-14T22:13:20.818Z",
-      "tags": [
-        "Remote",
-        "Tech",
-        "10 min"
-      ],
-      "fit": 90,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LX9",
-      "platformId": "yougov",
-      "title": "Online furniture shopping behavior",
-      "category": "Retail",
-      "reward": 1.68,
-      "minutes": 4,
-      "score": 91,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:25:39.734Z",
-      "expiresAt": "2026-12-14T22:41:37.157Z",
-      "tags": [
-        "Furniture",
-        "Ecom",
-        "9 min"
-      ],
-      "fit": 97,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LXA",
-      "platformId": "freecash",
-      "title": "Streaming subscription habits & churn audit",
-      "category": "Media",
-      "reward": 1.69,
-      "minutes": 5,
-      "score": 91,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:47:04.800Z",
-      "expiresAt": "2026-12-14T22:57:15.682Z",
-      "tags": [
-        "18–44",
-        "SVOD",
-        "15 min"
-      ],
-      "fit": 94,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LWY",
-      "platformId": "ipsos",
-      "title": "Sports streaming viewership study",
-      "category": "Media",
-      "reward": 1.95,
-      "minutes": 7,
-      "score": 90,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:53:27.336Z",
-      "expiresAt": "2026-12-14T21:40:47.500Z",
-      "tags": [
-        "Sports",
-        "Streaming",
-        "9 min"
-      ],
-      "fit": 92,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXS",
-      "platformId": "opinion-outpost",
-      "title": "Travel rewards redemption study",
-      "category": "Travel",
-      "reward": 3,
-      "minutes": 8,
-      "score": 90,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:37:15.024Z",
-      "expiresAt": "2026-12-14T21:22:37.049Z",
-      "tags": [
-        "Rewards",
-        "Travel",
-        "10 min"
-      ],
-      "fit": 85,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LX4",
-      "platformId": "mypoints",
-      "title": "Fast-casual dining decision study",
-      "category": "Food",
-      "reward": 1.57,
-      "minutes": 8,
-      "score": 89,
-      "status": "assigned",
-      "workerId": "CYGNUS",
-      "discoveredAt": "2026-12-14T20:45:02.543Z",
-      "expiresAt": "2026-12-14T23:26:50.932Z",
-      "tags": [
-        "Dining",
-        "QSR",
-        "8 min"
-      ],
-      "fit": 96,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXH",
-      "platformId": "dynata",
-      "title": "New checking account onboarding test",
-      "category": "Finance",
-      "reward": 2.68,
-      "minutes": 8,
-      "score": 89,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:36:34.371Z",
-      "expiresAt": "2026-12-14T22:05:33.426Z",
-      "tags": [
-        "Banking",
-        "UX",
-        "16 min"
-      ],
-      "fit": 97,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LX1",
-      "platformId": "cloudresearch",
-      "title": "AI assistant trust & adoption survey",
-      "category": "Technology",
-      "reward": 5.3,
-      "minutes": 11,
-      "score": 86,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:36:01.508Z",
-      "expiresAt": "2026-12-14T23:34:13.086Z",
-      "tags": [
-        "AI",
-        "Early adopter",
-        "10 min"
-      ],
-      "fit": 86,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LXC",
-      "platformId": "prolific",
-      "title": "Cybersecurity habits at small business",
-      "category": "B2B",
-      "reward": 6.2,
-      "minutes": 14,
-      "score": 85,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:31:01.059Z",
-      "expiresAt": "2026-12-14T22:07:55.426Z",
-      "tags": [
-        "SMB",
-        "Security",
-        "15 min"
-      ],
-      "fit": 90,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LXI",
-      "platformId": "mturk",
-      "title": "Streaming music discovery habits",
-      "category": "Media",
-      "reward": 2.51,
-      "minutes": 6,
-      "score": 85,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:20:57.474Z",
-      "expiresAt": "2026-12-14T22:00:22.600Z",
-      "tags": [
-        "Music",
-        "18–34",
-        "7 min"
-      ],
-      "fit": 95,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LXW",
-      "platformId": "mypoints",
-      "title": "Solar panel consideration study",
-      "category": "Home",
-      "reward": 1.66,
-      "minutes": 10,
-      "score": 85,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:46:26.928Z",
-      "expiresAt": "2026-12-14T22:34:01.677Z",
-      "tags": [
-        "Energy",
-        "Homeowner",
-        "12 min"
-      ],
-      "fit": 89,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LX3",
-      "platformId": "user-interviews",
-      "title": "Car insurance claim experience",
-      "category": "Automotive",
-      "reward": 52.78,
-      "minutes": 41,
-      "score": 84,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:25:55.418Z",
-      "expiresAt": "2026-12-14T23:14:08.683Z",
-      "tags": [
-        "Insurance",
-        "Drivers",
-        "14 min"
-      ],
-      "fit": 88,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXT",
-      "platformId": "cloudresearch",
-      "title": "EV ownership & charging experience study",
-      "category": "Automotive",
-      "reward": 8.42,
-      "minutes": 8,
-      "score": 84,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:35:30.788Z",
-      "expiresAt": "2026-12-14T21:22:59.601Z",
-      "tags": [
-        "Owners",
-        "EV",
-        "20 min"
-      ],
-      "fit": 91,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXY",
-      "platformId": "mobrog",
-      "title": "Wearables & sleep tracking attitudes",
-      "category": "Health",
-      "reward": 0.99,
-      "minutes": 9,
-      "score": 83,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:41:29.442Z",
-      "expiresAt": "2026-12-14T22:05:51.460Z",
-      "tags": [
-        "Health",
-        "Wearables",
-        "12 min"
-      ],
-      "fit": 91,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXE",
-      "platformId": "respondent",
-      "title": "News subscription willingness to pay",
-      "category": "Media",
-      "reward": 58.95,
-      "minutes": 37,
-      "score": 82,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:40:29.836Z",
-      "expiresAt": "2026-12-14T22:53:16.159Z",
-      "tags": [
-        "News",
-        "Subscription",
-        "8 min"
-      ],
-      "fit": 92,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LWX",
-      "platformId": "userlytics",
-      "title": "Wireless carrier switching behavior",
-      "category": "Mobile",
-      "reward": 9.61,
-      "minutes": 18,
-      "score": 80,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:32:18.790Z",
-      "expiresAt": "2026-12-14T23:13:25.541Z",
-      "tags": [
-        "Mobile",
-        "Telco",
-        "9 min"
-      ],
-      "fit": 92,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LX6",
-      "platformId": "mobrog",
-      "title": "Smart home thermostat concept test",
-      "category": "Home",
-      "reward": 1.3,
-      "minutes": 9,
-      "score": 80,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:45:59.662Z",
-      "expiresAt": "2026-12-14T21:16:17.616Z",
-      "tags": [
-        "Smart home",
-        "Concept",
-        "14 min"
-      ],
-      "fit": 93,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXF",
-      "platformId": "lifepoints",
-      "title": "Mobile banking app usability session",
-      "category": "Finance",
-      "reward": 2,
-      "minutes": 6,
-      "score": 80,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:34:30.022Z",
-      "expiresAt": "2026-12-14T22:47:48.084Z",
-      "tags": [
-        "Fintech",
-        "Video",
-        "25 min"
-      ],
-      "fit": 98,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LXQ",
-      "platformId": "ipsos",
-      "title": "Hotel booking experience diary",
-      "category": "Travel",
-      "reward": 1.27,
-      "minutes": 6,
-      "score": 79,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:35:39.220Z",
-      "expiresAt": "2026-12-14T23:54:04.405Z",
-      "tags": [
-        "Travel",
-        "Diary",
-        "18 min"
-      ],
-      "fit": 95,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LWW",
-      "platformId": "swagbucks",
-      "title": "Online grocery basket diary — 3 days",
-      "category": "Retail",
-      "reward": 1.62,
-      "minutes": 6,
-      "score": 78,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:19:27.089Z",
-      "expiresAt": "2026-12-14T23:20:30.003Z",
-      "tags": [
-        "Diary",
-        "Grocery",
-        "Panel"
-      ],
-      "fit": 94,
-      "attentionChecks": 2
-    },
-    {
-      "id": "OPP-LX0",
-      "platformId": "opinion-outpost",
-      "title": "Online course completion survey",
-      "category": "Academic",
-      "reward": 2.61,
-      "minutes": 8,
-      "score": 78,
-      "status": "running",
-      "workerId": "NOVA",
-      "discoveredAt": "2026-12-14T20:18:48.152Z",
-      "expiresAt": "2026-12-14T22:26:04.745Z",
-      "tags": [
-        "Education",
-        "Survey",
-        "7 min"
-      ],
-      "fit": 96,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LX7",
-      "platformId": "survey-junkie",
-      "title": "Electric vehicle test-drive follow-up",
-      "category": "Automotive",
-      "reward": 2.86,
-      "minutes": 5,
-      "score": 78,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:43:51.166Z",
-      "expiresAt": "2026-12-14T23:46:34.096Z",
-      "tags": [
-        "EV",
-        "Owners",
-        "12 min"
-      ],
-      "fit": 86,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LXV",
-      "platformId": "user-interviews",
-      "title": "Grocery delivery substitution preferences",
-      "category": "Retail",
-      "reward": 47.59,
-      "minutes": 39,
-      "score": 78,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:44:45.211Z",
-      "expiresAt": "2026-12-14T23:48:40.353Z",
-      "tags": [
-        "Delivery",
-        "Grocery",
-        "7 min"
-      ],
-      "fit": 83,
-      "attentionChecks": 4
-    },
-    {
-      "id": "OPP-LXD",
-      "platformId": "inboxdollars",
-      "title": "Airport experience & TSA wait times",
-      "category": "Travel",
-      "reward": 2.15,
-      "minutes": 10,
-      "score": 77,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:28:07.053Z",
-      "expiresAt": "2026-12-14T22:31:47.622Z",
-      "tags": [
-        "Travel",
-        "Survey",
-        "6 min"
-      ],
-      "fit": 96,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LXZ",
-      "platformId": "survey-junkie",
-      "title": "Home insurance renewal journey",
-      "category": "Finance",
-      "reward": 2.05,
-      "minutes": 6,
-      "score": 77,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:51:56.147Z",
-      "expiresAt": "2026-12-14T21:20:48.119Z",
-      "tags": [
-        "Insurance",
-        "Homeowner",
-        "13 min"
-      ],
-      "fit": 93,
-      "attentionChecks": 5
-    },
-    {
-      "id": "OPP-LXX",
-      "platformId": "pollpay",
-      "title": "Gen Z beauty purchase journey",
-      "category": "Lifestyle",
-      "reward": 0.99,
-      "minutes": 5,
-      "score": 76,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:44:38.707Z",
-      "expiresAt": "2026-12-14T21:38:34.544Z",
-      "tags": [
-        "Gen Z",
-        "Beauty",
-        "10 min"
-      ],
-      "fit": 98,
-      "attentionChecks": 3
-    },
-    {
-      "id": "OPP-LY0",
-      "platformId": "usertesting",
-      "title": "Plant-based protein attitudes",
-      "category": "Food",
-      "reward": 8.42,
-      "minutes": 17,
-      "score": 76,
-      "status": "queued",
-      "workerId": null,
-      "discoveredAt": "2026-12-14T20:46:57.427Z",
-      "expiresAt": "2026-12-14T23:02:00.993Z",
-      "tags": [
-        "Nutrition",
-        "CPG",
-        "8 min"
-      ],
-      "fit": 92,
-      "attentionChecks": 1
-    },
-    {
-      "id": "OPP-LWZ",
-      "platformId": "cointiply",
-      "title": "Online pharmacy experience panel",
-      "category": "Health",
-      "reward": 0.73,
-      "minutes": 7,
-      "score": 75,
-      "status": "assigned",
-      "workerId": "ATLAS",
-      "discoveredAt": "2026-12-14T20:48:34.320Z",
-      "expiresAt": "2026-12-14T21:54:40.063Z",
-      "tags": [
-        "Pharmacy",
-        "Digital",
-        "10 min"
-      ],
-      "fit": 90,
-      "attentionChecks": 2
-    }
-  ],
-  "missions": [
-    {
-      "id": "MSN-1SZ6",
-      "platformId": "mturk",
-      "title": "EV ownership & charging experience study",
-      "category": "Automotive",
-      "reward": 2.5,
-      "startedAt": "2026-12-14T20:49:53.331Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "ORION",
-      "step": 1,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "active",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "pending",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "pending",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 2,
-      "attentionTotal": 3,
-      "confidence": 99,
-      "minutes": 6
-    },
-    {
-      "id": "MSN-1SZ7",
-      "platformId": "inboxdollars",
-      "title": "Coffee brand taste preference panel",
-      "category": "Food",
-      "reward": 2.57,
-      "startedAt": "2026-12-14T20:47:09.672Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "VEGA",
-      "step": 2,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "active",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "pending",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 3,
-      "attentionTotal": 4,
-      "confidence": 98.2,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SZ8",
-      "platformId": "usertesting",
-      "title": "SaaS procurement decision-maker study",
-      "category": "B2B",
-      "reward": 12.15,
-      "startedAt": "2026-12-14T20:42:57.670Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "LYRA",
-      "step": 3,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "active",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 5,
-      "confidence": 97.1,
-      "minutes": 12
-    },
-    {
-      "id": "MSN-1SZ9",
-      "platformId": "user-interviews",
-      "title": "Wearables & sleep tracking attitudes",
-      "category": "Health",
-      "reward": 58.92,
-      "startedAt": "2026-12-14T20:34:59.829Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "ATLAS",
-      "step": 4,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "active",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 2,
-      "attentionTotal": 3,
-      "confidence": 98.5,
-      "minutes": 20
-    },
-    {
-      "id": "MSN-1SZA",
-      "platformId": "ipsos",
-      "title": "Console gaming habits & spend",
-      "category": "Gaming",
-      "reward": 1.57,
-      "startedAt": "2026-12-14T20:49:08.015Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "NOVA",
-      "step": 5,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "active",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 3,
-      "attentionTotal": 4,
-      "confidence": 97.2,
-      "minutes": 6
-    },
-    {
-      "id": "MSN-1SZB",
-      "platformId": "prizerebel",
-      "title": "Online grocery basket diary — 3 days",
-      "category": "Retail",
-      "reward": 1.61,
-      "startedAt": "2026-12-14T20:48:28.554Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "ECHO",
-      "step": 1,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "active",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "pending",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "pending",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 5,
-      "confidence": 99.7,
-      "minutes": 6
-    },
-    {
-      "id": "MSN-1SZC",
-      "platformId": "attapoll",
-      "title": "Airline loyalty program satisfaction",
-      "category": "Travel",
-      "reward": 1.46,
-      "startedAt": "2026-12-14T20:49:08.787Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "RIGEL",
-      "step": 2,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "active",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "pending",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 2,
-      "attentionTotal": 3,
-      "confidence": 99.1,
-      "minutes": 7
-    },
-    {
-      "id": "MSN-1SZD",
-      "platformId": "clickworker",
-      "title": "Streaming subscription habits & churn audit",
-      "category": "Media",
-      "reward": 4.98,
-      "startedAt": "2026-12-14T20:46:02.848Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "SIRIUS",
-      "step": 3,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "active",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "pending",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 3,
-      "attentionTotal": 4,
-      "confidence": 99.1,
-      "minutes": 9
-    },
-    {
-      "id": "MSN-1SZE",
-      "platformId": "mobrog",
-      "title": "AI assistant trust & adoption survey",
-      "category": "Technology",
-      "reward": 1.17,
-      "startedAt": "2026-12-14T20:48:55.782Z",
-      "completedAt": null,
-      "status": "running",
-      "workerId": "CYGNUS",
-      "step": 4,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "active",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "pending",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 5,
-      "confidence": 98.9,
-      "minutes": 6
-    },
-    {
-      "id": "MSN-1SZF",
-      "platformId": "cloudresearch",
-      "title": "Skincare routine & product discovery",
-      "category": "Lifestyle",
-      "reward": 5.99,
-      "startedAt": "2026-12-14T20:45:48.841Z",
-      "completedAt": null,
-      "status": "completing",
-      "workerId": "HALO",
-      "step": 5,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "active",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 2,
-      "attentionTotal": 3,
-      "confidence": 98.7,
-      "minutes": 9
-    },
-    {
-      "id": "MSN-1SZG",
-      "platformId": "swagbucks",
-      "title": "Mobile banking app usability session",
-      "category": "Finance",
-      "reward": 1.78,
-      "startedAt": "2026-12-14T20:51:11.474Z",
-      "completedAt": null,
-      "status": "completing",
-      "workerId": "ORION",
-      "step": 5,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "active",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 3,
-      "attentionTotal": 4,
-      "confidence": 99.2,
-      "minutes": 4
-    },
-    {
-      "id": "MSN-1SZH",
-      "platformId": "pinecone",
-      "title": "Smart home thermostat concept test",
-      "category": "Home",
-      "reward": 3.33,
-      "startedAt": "2026-12-14T20:44:22.998Z",
-      "completedAt": null,
-      "status": "completing",
-      "workerId": "VEGA",
-      "step": 5,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "active",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "pending",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 5,
-      "confidence": 98.8,
-      "minutes": 10
-    },
-    {
-      "id": "MSN-1SQK",
-      "platformId": "cloudresearch",
-      "title": "Mobile banking app usability session",
-      "category": "Finance",
-      "reward": 7.93,
-      "startedAt": "2026-12-14T20:27:09.881Z",
-      "completedAt": "2026-12-14T20:38:09.881Z",
-      "status": "approved",
-      "workerId": "ORION",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 99.2,
-      "minutes": 11
-    },
-    {
-      "id": "MSN-1SQJ",
-      "platformId": "inboxdollars",
-      "title": "Skincare routine & product discovery",
-      "category": "Lifestyle",
-      "reward": 3.03,
-      "startedAt": "2026-12-14T20:17:09.881Z",
-      "completedAt": "2026-12-14T20:27:09.881Z",
-      "status": "paid",
-      "workerId": "VEGA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 99.7,
-      "minutes": 10
-    },
-    {
-      "id": "MSN-1SQI",
-      "platformId": "userlytics",
-      "title": "Streaming ad-tier perception test",
-      "category": "Media",
-      "reward": 9.27,
-      "startedAt": "2026-12-14T20:00:09.881Z",
-      "completedAt": "2026-12-14T20:16:09.881Z",
-      "status": "approved",
-      "workerId": "LYRA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 98.6,
-      "minutes": 16
-    },
-    {
-      "id": "MSN-1SQH",
-      "platformId": "yougov",
-      "title": "Sports streaming viewership study",
-      "category": "Media",
-      "reward": 0.97,
-      "startedAt": "2026-12-14T19:58:09.881Z",
-      "completedAt": "2026-12-14T20:05:09.881Z",
-      "status": "pending",
-      "workerId": "ATLAS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 99,
-      "minutes": 7
-    },
-    {
-      "id": "MSN-1SQG",
-      "platformId": "prizerebel",
-      "title": "DTC brand loyalty interview",
-      "category": "Lifestyle",
-      "reward": 1.15,
-      "startedAt": "2026-12-14T19:46:09.881Z",
-      "completedAt": "2026-12-14T19:54:09.881Z",
-      "status": "approved",
-      "workerId": "NOVA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 98.3,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQF",
-      "platformId": "pollpay",
-      "title": "Fast-casual dining decision study",
-      "category": "Food",
-      "reward": 1.55,
-      "startedAt": "2026-12-14T19:35:09.881Z",
-      "completedAt": "2026-12-14T19:43:09.881Z",
-      "status": "paid",
-      "workerId": "ECHO",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 99.5,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQE",
-      "platformId": "dynata",
-      "title": "Gen Z beauty purchase journey",
-      "category": "Lifestyle",
-      "reward": 1.58,
-      "startedAt": "2026-12-14T19:20:09.881Z",
-      "completedAt": "2026-12-14T19:32:09.881Z",
-      "status": "pending",
-      "workerId": "RIGEL",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.5,
-      "minutes": 12
-    },
-    {
-      "id": "MSN-1SQD",
-      "platformId": "cloudresearch",
-      "title": "Streaming subscription habits & churn audit",
-      "category": "Media",
-      "reward": 7.56,
-      "startedAt": "2026-12-14T19:10:09.881Z",
-      "completedAt": "2026-12-14T19:21:09.881Z",
-      "status": "approved",
-      "workerId": "SIRIUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.6,
-      "minutes": 11
-    },
-    {
-      "id": "MSN-1SQC",
-      "platformId": "inboxdollars",
-      "title": "Airline loyalty program satisfaction",
-      "category": "Travel",
-      "reward": 1.85,
-      "startedAt": "2026-12-14T19:00:09.881Z",
-      "completedAt": "2026-12-14T19:10:09.881Z",
-      "status": "disqualified",
-      "workerId": "CYGNUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.4,
-      "minutes": 10
-    },
-    {
-      "id": "MSN-1SQB",
-      "platformId": "userlytics",
-      "title": "Unreleased snack flavor concept rating",
-      "category": "Food",
-      "reward": 7.97,
-      "startedAt": "2026-12-14T18:43:09.881Z",
-      "completedAt": "2026-12-14T18:59:09.881Z",
-      "status": "approved",
-      "workerId": "HALO",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.1,
-      "minutes": 16
-    },
-    {
-      "id": "MSN-1SQA",
-      "platformId": "yougov",
-      "title": "Mental wellness app feature survey",
-      "category": "Health",
-      "reward": 1.01,
-      "startedAt": "2026-12-14T18:41:09.881Z",
-      "completedAt": "2026-12-14T18:48:09.881Z",
-      "status": "paid",
-      "workerId": "PERSEUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 99.6,
-      "minutes": 7
-    },
-    {
-      "id": "MSN-1SQ9",
-      "platformId": "prizerebel",
-      "title": "Smartwatch health metrics trust",
-      "category": "Technology",
-      "reward": 1.74,
-      "startedAt": "2026-12-14T18:29:09.881Z",
-      "completedAt": "2026-12-14T18:37:09.881Z",
-      "status": "approved",
-      "workerId": "ARCTURUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 98.2,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQ8",
-      "platformId": "pollpay",
-      "title": "Online pharmacy experience panel",
-      "category": "Health",
-      "reward": 1.79,
-      "startedAt": "2026-12-14T18:18:09.881Z",
-      "completedAt": "2026-12-14T18:26:09.881Z",
-      "status": "pending",
-      "workerId": "DRACO",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 98.4,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQ7",
-      "platformId": "dynata",
-      "title": "Travel rewards redemption study",
-      "category": "Travel",
-      "reward": 1.97,
-      "startedAt": "2026-12-14T18:03:09.881Z",
-      "completedAt": "2026-12-14T18:15:09.881Z",
-      "status": "approved",
-      "workerId": "AURIGA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.9,
-      "minutes": 12
-    },
-    {
-      "id": "MSN-1SQ6",
-      "platformId": "cloudresearch",
-      "title": "Home internet speed & reliability",
-      "category": "Technology",
-      "reward": 7.81,
-      "startedAt": "2026-12-14T17:53:09.881Z",
-      "completedAt": "2026-12-14T18:04:09.881Z",
-      "status": "approved",
-      "workerId": "ORION",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.1,
-      "minutes": 11
-    },
-    {
-      "id": "MSN-1SQ5",
-      "platformId": "inboxdollars",
-      "title": "Wearables & sleep tracking attitudes",
-      "category": "Health",
-      "reward": 2.32,
-      "startedAt": "2026-12-14T17:43:09.881Z",
-      "completedAt": "2026-12-14T17:53:09.881Z",
-      "status": "paid",
-      "workerId": "VEGA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.1,
-      "minutes": 10
-    },
-    {
-      "id": "MSN-1SQ4",
-      "platformId": "userlytics",
-      "title": "SaaS procurement decision-maker study",
-      "category": "B2B",
-      "reward": 10.43,
-      "startedAt": "2026-12-14T17:26:09.881Z",
-      "completedAt": "2026-12-14T17:42:09.881Z",
-      "status": "pending",
-      "workerId": "LYRA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.8,
-      "minutes": 16
-    },
-    {
-      "id": "MSN-1SQ3",
-      "platformId": "yougov",
-      "title": "Pet food purchase drivers",
-      "category": "Retail",
-      "reward": 1.28,
-      "startedAt": "2026-12-14T17:24:09.881Z",
-      "completedAt": "2026-12-14T17:31:09.881Z",
-      "status": "approved",
-      "workerId": "ATLAS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97,
-      "minutes": 7
-    },
-    {
-      "id": "MSN-1SQ2",
-      "platformId": "prizerebel",
-      "title": "New checking account onboarding test",
-      "category": "Finance",
-      "reward": 1.89,
-      "startedAt": "2026-12-14T17:12:09.881Z",
-      "completedAt": "2026-12-14T17:20:09.881Z",
-      "status": "approved",
-      "workerId": "NOVA",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.9,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQ1",
-      "platformId": "pollpay",
-      "title": "Cloud storage plan comparison",
-      "category": "Technology",
-      "reward": 1.84,
-      "startedAt": "2026-12-14T17:01:09.881Z",
-      "completedAt": "2026-12-14T17:09:09.881Z",
-      "status": "disqualified",
-      "workerId": "ECHO",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.1,
-      "minutes": 8
-    },
-    {
-      "id": "MSN-1SQ0",
-      "platformId": "dynata",
-      "title": "Fitness tracker app usability test",
-      "category": "Mobile",
-      "reward": 2.2,
-      "startedAt": "2026-12-14T16:46:09.881Z",
-      "completedAt": "2026-12-14T16:58:09.881Z",
-      "status": "approved",
-      "workerId": "RIGEL",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.3,
-      "minutes": 12
-    },
-    {
-      "id": "MSN-1SPZ",
-      "platformId": "cloudresearch",
-      "title": "Online course completion survey",
-      "category": "Academic",
-      "reward": 7.36,
-      "startedAt": "2026-12-14T16:36:09.881Z",
-      "completedAt": "2026-12-14T16:47:09.881Z",
-      "status": "pending",
-      "workerId": "SIRIUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.1,
-      "minutes": 11
-    },
-    {
-      "id": "MSN-1SPY",
-      "platformId": "inboxdollars",
-      "title": "EV ownership & charging experience study",
-      "category": "Automotive",
-      "reward": 2.84,
-      "startedAt": "2026-12-14T16:26:09.881Z",
-      "completedAt": "2026-12-14T16:36:09.881Z",
-      "status": "approved",
-      "workerId": "CYGNUS",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 97.1,
-      "minutes": 10
-    },
-    {
-      "id": "MSN-1SPX",
-      "platformId": "userlytics",
-      "title": "Smart home thermostat concept test",
-      "category": "Home",
-      "reward": 7.48,
-      "startedAt": "2026-12-14T16:09:09.881Z",
-      "completedAt": "2026-12-14T16:25:09.881Z",
-      "status": "paid",
-      "workerId": "HALO",
-      "step": 7,
-      "steps": [
-        {
-          "label": "Session handshake",
-          "state": "done",
-          "detail": "Fingerprint locked · residential egress"
-        },
-        {
-          "label": "Eligibility screening",
-          "state": "done",
-          "detail": "Profile matched to screener logic"
-        },
-        {
-          "label": "Consent & permissions",
-          "state": "done",
-          "detail": "Consent accepted · timers armed"
-        },
-        {
-          "label": "Attention verification",
-          "state": "done",
-          "detail": "Trap questions resolved"
-        },
-        {
-          "label": "Main questionnaire",
-          "state": "done",
-          "detail": "Adaptive answers · human cadence"
-        },
-        {
-          "label": "Quality & consistency check",
-          "state": "done",
-          "detail": "Straight-line and contradiction scan"
-        },
-        {
-          "label": "Reward confirmation",
-          "state": "done",
-          "detail": "Reward posted to platform ledger"
-        }
-      ],
-      "attentionPassed": 4,
-      "attentionTotal": 4,
-      "confidence": 96.7,
-      "minutes": 16
-    }
-  ],
+  "opportunities": [],
+  "missions": [],
   "workers": [
     {
       "id": "AG-01",
       "callsign": "ORION",
-      "status": "running",
-      "platformId": "mturk",
-      "missionId": "MSN-1SZ6",
-      "completedToday": 26,
-      "accuracy": 97.6,
-      "latencyMs": 152,
-      "uptime": 99.87,
-      "currentStep": "Eligibility screening",
+      "status": "syncing",
+      "platformId": "prolific",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Austin edge",
       "thread": 1
     },
     {
       "id": "AG-02",
       "callsign": "VEGA",
-      "status": "running",
-      "platformId": "inboxdollars",
-      "missionId": "MSN-1SZ7",
-      "completedToday": 20,
-      "accuracy": 97,
-      "latencyMs": 260,
-      "uptime": 99.91,
-      "currentStep": "Consent & permissions",
+      "status": "syncing",
+      "platformId": "cloudresearch",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Dallas edge",
       "thread": 2
     },
     {
       "id": "AG-03",
       "callsign": "LYRA",
-      "status": "running",
-      "platformId": "usertesting",
-      "missionId": "MSN-1SZ8",
-      "completedToday": 30,
-      "accuracy": 98.3,
-      "latencyMs": 128,
-      "uptime": 99.92,
-      "currentStep": "Attention verification",
+      "status": "syncing",
+      "platformId": "mturk",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Ashburn",
       "thread": 3
     },
     {
       "id": "AG-04",
       "callsign": "ATLAS",
-      "status": "running",
-      "platformId": "user-interviews",
-      "missionId": "MSN-1SZ9",
-      "completedToday": 51,
-      "accuracy": 98.3,
-      "latencyMs": 239,
-      "uptime": 99.93,
-      "currentStep": "Main questionnaire",
+      "status": "syncing",
+      "platformId": "survey-junkie",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Columbus",
       "thread": 4
     },
     {
       "id": "AG-05",
       "callsign": "NOVA",
-      "status": "running",
-      "platformId": "ipsos",
-      "missionId": "MSN-1SZA",
-      "completedToday": 27,
-      "accuracy": 97.5,
-      "latencyMs": 168,
-      "uptime": 99.87,
-      "currentStep": "Quality & consistency check",
+      "status": "syncing",
+      "platformId": "swagbucks",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Des Moines",
       "thread": 1
     },
     {
       "id": "AG-06",
       "callsign": "ECHO",
-      "status": "running",
-      "platformId": "prizerebel",
-      "missionId": "MSN-1SZB",
-      "completedToday": 40,
-      "accuracy": 99.5,
-      "latencyMs": 132,
-      "uptime": 99.97,
-      "currentStep": "Eligibility screening",
+      "status": "syncing",
+      "platformId": "inboxdollars",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Phoenix",
       "thread": 2
     },
     {
       "id": "AG-07",
       "callsign": "RIGEL",
-      "status": "running",
-      "platformId": "attapoll",
-      "missionId": "MSN-1SZC",
-      "completedToday": 23,
-      "accuracy": 97.7,
-      "latencyMs": 228,
-      "uptime": 99.82,
-      "currentStep": "Consent & permissions",
+      "status": "syncing",
+      "platformId": "branded",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Austin edge",
       "thread": 3
     },
     {
       "id": "AG-08",
       "callsign": "SIRIUS",
-      "status": "running",
-      "platformId": "clickworker",
-      "missionId": "MSN-1SZD",
-      "completedToday": 47,
-      "accuracy": 96.1,
-      "latencyMs": 205,
-      "uptime": 99.86,
-      "currentStep": "Attention verification",
+      "status": "syncing",
+      "platformId": "pinecone",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Dallas edge",
       "thread": 4
     },
     {
       "id": "AG-09",
       "callsign": "CYGNUS",
-      "status": "running",
-      "platformId": "mobrog",
-      "missionId": "MSN-1SZE",
-      "completedToday": 24,
-      "accuracy": 96.8,
-      "latencyMs": 168,
-      "uptime": 99.91,
-      "currentStep": "Main questionnaire",
+      "status": "syncing",
+      "platformId": "usertesting",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Ashburn",
       "thread": 1
     },
     {
       "id": "AG-10",
       "callsign": "HALO",
-      "status": "running",
-      "platformId": "cloudresearch",
-      "missionId": "MSN-1SZF",
-      "completedToday": 44,
-      "accuracy": 96.3,
-      "latencyMs": 260,
-      "uptime": 99.94,
-      "currentStep": "Quality & consistency check",
+      "status": "syncing",
+      "platformId": "userlytics",
+      "missionId": null,
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Columbus",
       "thread": 2
     },
@@ -3831,13 +1081,13 @@
       "id": "AG-11",
       "callsign": "PERSEUS",
       "status": "syncing",
-      "platformId": "mturk",
+      "platformId": "respondent",
       "missionId": null,
-      "completedToday": 36,
-      "accuracy": 97.8,
-      "latencyMs": 116,
-      "uptime": 99.98,
-      "currentStep": "Refreshing opportunity queue",
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Des Moines",
       "thread": 3
     },
@@ -3845,13 +1095,13 @@
       "id": "AG-12",
       "callsign": "ARCTURUS",
       "status": "syncing",
-      "platformId": "inboxdollars",
+      "platformId": "user-interviews",
       "missionId": null,
-      "completedToday": 22,
-      "accuracy": 97.5,
-      "latencyMs": 137,
-      "uptime": 99.89,
-      "currentStep": "Refreshing opportunity queue",
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Phoenix",
       "thread": 4
     },
@@ -3859,13 +1109,13 @@
       "id": "AG-13",
       "callsign": "DRACO",
       "status": "syncing",
-      "platformId": "usertesting",
+      "platformId": "toluna",
       "missionId": null,
-      "completedToday": 20,
-      "accuracy": 97,
-      "latencyMs": 193,
-      "uptime": 99.97,
-      "currentStep": "Refreshing opportunity queue",
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Austin edge",
       "thread": 1
     },
@@ -3873,1159 +1123,495 @@
       "id": "AG-14",
       "callsign": "AURIGA",
       "status": "syncing",
-      "platformId": "user-interviews",
+      "platformId": "yougov",
       "missionId": null,
-      "completedToday": 35,
-      "accuracy": 97.7,
-      "latencyMs": 121,
-      "uptime": 99.88,
-      "currentStep": "Refreshing opportunity queue",
+      "completedToday": 0,
+      "accuracy": 0,
+      "latencyMs": 0,
+      "uptime": 100,
+      "currentStep": "Armed — awaiting platform credentials",
       "region": "Dallas edge",
       "thread": 2
     }
   ],
   "events": [
     {
-      "id": "EV-1YZK",
-      "ts": "2026-12-14T20:52:18.971Z",
-      "type": "assignment",
-      "message": "HALO claimed mission · Dynata · route locked",
-      "platformId": "dynata",
+      "id": "EV-MXNTMFC7",
+      "ts": "2026-12-14T22:05:04.422Z",
+      "type": "system",
+      "message": "Bot cycle executed — 28 platform rails swept",
+      "platformId": null,
       "amount": null,
       "severity": "info"
     },
     {
-      "id": "EV-1YZJ",
-      "ts": "2026-12-14T20:50:07.461Z",
+      "id": "EV-MXNTMFC6",
+      "ts": "2026-12-14T22:04:04.422Z",
       "type": "system",
-      "message": "Disqualification absorbed · Poll Pay · route requeued",
-      "platformId": "pollpay",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZI",
-      "ts": "2026-12-14T20:48:33.850Z",
-      "type": "system",
-      "message": "Disqualification absorbed · InboxDollars · route requeued",
-      "platformId": "inboxdollars",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZH",
-      "ts": "2026-12-14T20:46:10.138Z",
-      "type": "completion",
-      "message": "Survey completed · UserTesting · reward posted",
-      "platformId": "usertesting",
-      "amount": 12.31,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YZG",
-      "ts": "2026-12-14T20:44:17.764Z",
-      "type": "system",
-      "message": "DRACO rotated residential egress · UserTesting session clean",
-      "platformId": "usertesting",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZF",
-      "ts": "2026-12-14T20:40:56.945Z",
-      "type": "assignment",
-      "message": "HALO claimed mission · YouGov · route locked",
-      "platformId": "yougov",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZE",
-      "ts": "2026-12-14T20:39:15.806Z",
-      "type": "system",
-      "message": "ARCTURUS rotated residential egress · Mobrog session clean",
-      "platformId": "mobrog",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZD",
-      "ts": "2026-12-14T20:36:13.839Z",
-      "type": "system",
-      "message": "NOVA rotated residential egress · Userlytics session clean",
-      "platformId": "userlytics",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZC",
-      "ts": "2026-12-14T20:35:32.772Z",
-      "type": "system",
-      "message": "ARCTURUS rotated residential egress · Userlytics session clean",
-      "platformId": "userlytics",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZB",
-      "ts": "2026-12-14T20:32:29.616Z",
-      "type": "assignment",
-      "message": "HALO claimed mission · Pinecone Research · route locked",
-      "platformId": "pinecone",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZA",
-      "ts": "2026-12-14T20:29:50.128Z",
-      "type": "assignment",
-      "message": "ARCTURUS claimed mission · Swagbucks · route locked",
-      "platformId": "swagbucks",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZ9",
-      "ts": "2026-12-14T20:27:53.255Z",
-      "type": "system",
-      "message": "ARCTURUS rotated residential egress · Ipsos iSay session clean",
-      "platformId": "ipsos",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YZ8",
-      "ts": "2026-12-14T20:27:08.037Z",
-      "type": "system",
-      "message": "Disqualification absorbed · Clickworker · route requeued",
-      "platformId": "clickworker",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZ7",
-      "ts": "2026-12-14T20:25:41.893Z",
-      "type": "payout",
-      "message": "Payout ready · Opinion Outpost · cashout window open",
-      "platformId": "opinion-outpost",
-      "amount": 229.24,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YZ6",
-      "ts": "2026-12-14T20:22:38.835Z",
-      "type": "system",
-      "message": "Disqualification absorbed · Userlytics · route requeued",
-      "platformId": "userlytics",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZ5",
-      "ts": "2026-12-14T20:20:35.099Z",
-      "type": "system",
-      "message": "Disqualification absorbed · Dynata · route requeued",
-      "platformId": "dynata",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZ4",
-      "ts": "2026-12-14T20:18:51.181Z",
-      "type": "system",
-      "message": "Disqualification absorbed · InboxDollars · route requeued",
-      "platformId": "inboxdollars",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZ3",
-      "ts": "2026-12-14T20:18:00.048Z",
-      "type": "system",
-      "message": "Disqualification absorbed · LifePoints · route requeued",
-      "platformId": "lifepoints",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YZ2",
-      "ts": "2026-12-14T20:14:21.035Z",
-      "type": "payout",
-      "message": "Payout ready · PrizeRebel · cashout window open",
-      "platformId": "prizerebel",
-      "amount": 71.04,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YZ1",
-      "ts": "2026-12-14T20:12:36.509Z",
-      "type": "completion",
-      "message": "Survey completed · PrizeRebel · reward posted",
-      "platformId": "prizerebel",
-      "amount": 1.47,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YZ0",
-      "ts": "2026-12-14T20:10:33.768Z",
-      "type": "attention",
-      "message": "Attention check passed · Pinecone Research · trap-free",
-      "platformId": "pinecone",
+      "message": "Agent fleet armed — 14 workers online, 0 idle",
+      "platformId": null,
       "amount": null,
       "severity": "ok"
     },
     {
-      "id": "EV-1YYZ",
-      "ts": "2026-12-14T20:06:55.565Z",
-      "type": "attention",
-      "message": "Attention check passed · Branded Surveys · trap-free",
-      "platformId": "branded",
+      "id": "EV-MXNTMFC5",
+      "ts": "2026-12-14T22:03:04.422Z",
+      "type": "system",
+      "message": "Attention guard calibrated — trap detection ready",
+      "platformId": null,
       "amount": null,
       "severity": "ok"
     },
     {
-      "id": "EV-1YYY",
-      "ts": "2026-12-14T20:03:38.268Z",
+      "id": "EV-MXNTMFC4",
+      "ts": "2026-12-14T22:02:04.422Z",
       "type": "system",
-      "message": "Disqualification absorbed · Mobrog · route requeued",
-      "platformId": "mobrog",
+      "message": "Consistency mesh verified — profile locked across all rails",
+      "platformId": null,
       "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YYX",
-      "ts": "2026-12-14T20:02:08.361Z",
-      "type": "system",
-      "message": "Disqualification absorbed · InboxDollars · route requeued",
-      "platformId": "inboxdollars",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YYW",
-      "ts": "2026-12-14T19:59:04.308Z",
-      "type": "system",
-      "message": "RIGEL rotated residential egress · Respondent session clean",
-      "platformId": "respondent",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYV",
-      "ts": "2026-12-14T19:56:35.548Z",
-      "type": "system",
-      "message": "Consistency mesh verified · 0 contradictions across 12 active missions",
-      "platformId": "streetbees",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYU",
-      "ts": "2026-12-14T19:54:31.678Z",
-      "type": "approval",
-      "message": "Reward approved · Toluna · settlement confirmed",
-      "platformId": "toluna",
-      "amount": 2.55,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYT",
-      "ts": "2026-12-14T19:53:24.071Z",
-      "type": "payout",
-      "message": "Payout ready · UserTesting · cashout window open",
-      "platformId": "usertesting",
-      "amount": 200.89,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYS",
-      "ts": "2026-12-14T19:50:52.106Z",
-      "type": "system",
-      "message": "Consistency mesh verified · 0 contradictions across 12 active missions",
-      "platformId": "user-interviews",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYR",
-      "ts": "2026-12-14T19:47:23.614Z",
-      "type": "system",
-      "message": "Consistency mesh verified · 0 contradictions across 12 active missions",
-      "platformId": "pinecone",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYQ",
-      "ts": "2026-12-14T19:43:58.706Z",
-      "type": "system",
-      "message": "ORION rotated residential egress · Dynata session clean",
-      "platformId": "dynata",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYP",
-      "ts": "2026-12-14T19:41:47.394Z",
-      "type": "approval",
-      "message": "Reward approved · Dynata · settlement confirmed",
-      "platformId": "dynata",
-      "amount": 1.65,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYO",
-      "ts": "2026-12-14T19:38:42.489Z",
-      "type": "system",
-      "message": "Disqualification absorbed · InboxDollars · route requeued",
-      "platformId": "inboxdollars",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YYN",
-      "ts": "2026-12-14T19:37:53.671Z",
-      "type": "payout",
-      "message": "Payout ready · PrizeRebel · cashout window open",
-      "platformId": "prizerebel",
-      "amount": 71.48,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYM",
-      "ts": "2026-12-14T19:35:25.387Z",
-      "type": "system",
-      "message": "Disqualification absorbed · Mobrog · route requeued",
-      "platformId": "mobrog",
-      "amount": null,
-      "severity": "warn"
-    },
-    {
-      "id": "EV-1YYL",
-      "ts": "2026-12-14T19:34:45.961Z",
-      "type": "system",
-      "message": "Quality gate cleared · LifePoints · human cadence nominal",
-      "platformId": "lifepoints",
-      "amount": null,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYK",
-      "ts": "2026-12-14T19:33:29.371Z",
-      "type": "system",
-      "message": "Quality gate cleared · User Interviews · human cadence nominal",
-      "platformId": "user-interviews",
-      "amount": null,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYJ",
-      "ts": "2026-12-14T19:32:00.695Z",
-      "type": "system",
-      "message": "Quality gate cleared · Cointiply · human cadence nominal",
-      "platformId": "cointiply",
-      "amount": null,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYI",
-      "ts": "2026-12-14T19:30:49.873Z",
-      "type": "completion",
-      "message": "Survey completed · Poll Pay · reward posted",
-      "platformId": "pollpay",
-      "amount": 1.32,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYH",
-      "ts": "2026-12-14T19:29:50.616Z",
-      "type": "discovery",
-      "message": "New opportunity indexed · Survey Junkie · fit score queued",
-      "platformId": "survey-junkie",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYG",
-      "ts": "2026-12-14T19:28:35.363Z",
-      "type": "assignment",
-      "message": "DRACO claimed mission · Survey Junkie · route locked",
-      "platformId": "survey-junkie",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYF",
-      "ts": "2026-12-14T19:28:11.788Z",
-      "type": "approval",
-      "message": "Reward approved · CloudResearch Connect · settlement confirmed",
-      "platformId": "cloudresearch",
-      "amount": 7.1,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-1YYE",
-      "ts": "2026-12-14T19:26:53.458Z",
-      "type": "system",
-      "message": "AURIGA rotated residential egress · Amazon Mechanical Turk session clean",
-      "platformId": "mturk",
-      "amount": null,
-      "severity": "info"
-    },
-    {
-      "id": "EV-1YYD",
-      "ts": "2026-12-14T19:25:54.670Z",
-      "type": "payout",
-      "message": "Payout ready · User Interviews · cashout window open",
-      "platformId": "user-interviews",
-      "amount": 236.29,
       "severity": "ok"
     }
   ],
-  "payouts": [
-    {
-      "id": "PYT-1NI8",
-      "platformId": "survey-junkie",
-      "amount": 315.03,
-      "status": "paid",
-      "requestedAt": "2026-12-14T14:56:09.881Z",
-      "paidAt": "2026-12-15T16:56:09.881Z",
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-277BE",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NI7",
-      "platformId": "branded",
-      "amount": 629.02,
-      "status": "paid",
-      "requestedAt": "2026-12-13T04:56:09.881Z",
-      "paidAt": "2026-12-14T06:56:09.881Z",
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-99ACA",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NI6",
-      "platformId": "swagbucks",
-      "amount": 383.92,
-      "status": "paid",
-      "requestedAt": "2026-12-11T18:56:09.881Z",
-      "paidAt": "2026-12-12T20:56:09.881Z",
-      "destination": "Amazon gift card",
-      "reference": "PP-62C43",
-      "method": "Gift card"
-    },
-    {
-      "id": "PYT-1NI5",
-      "platformId": "user-interviews",
-      "amount": 170.17,
-      "status": "paid",
-      "requestedAt": "2026-12-10T08:56:09.881Z",
-      "paidAt": "2026-12-11T10:56:09.881Z",
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-60C3A",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NI4",
-      "platformId": "prolific",
-      "amount": 137.04,
-      "status": "paid",
-      "requestedAt": "2026-12-08T22:56:09.881Z",
-      "paidAt": "2026-12-10T00:56:09.881Z",
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-A09A3",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NI3",
-      "platformId": "inboxdollars",
-      "amount": 81.88,
-      "status": "paid",
-      "requestedAt": "2026-12-07T12:56:09.881Z",
-      "paidAt": "2026-12-08T14:56:09.881Z",
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-E5CCE",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NI2",
-      "platformId": "toluna",
-      "amount": 131.89,
-      "status": "paid",
-      "requestedAt": "2026-12-06T02:56:09.881Z",
-      "paidAt": "2026-12-07T04:56:09.881Z",
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-06CEA",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NI1",
-      "platformId": "prizerebel",
-      "amount": 151.2,
-      "status": "paid",
-      "requestedAt": "2026-12-04T16:56:09.881Z",
-      "paidAt": "2026-12-05T18:56:09.881Z",
-      "destination": "Amazon gift card",
-      "reference": "PP-74621",
-      "method": "Gift card"
-    },
-    {
-      "id": "PYT-1NI0",
-      "platformId": "freecash",
-      "amount": 109.05,
-      "status": "paid",
-      "requestedAt": "2026-12-03T06:56:09.881Z",
-      "paidAt": "2026-12-04T08:56:09.881Z",
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-A11AD",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NHZ",
-      "platformId": "mypoints",
-      "amount": 169.44,
-      "status": "paid",
-      "requestedAt": "2026-12-01T20:56:09.881Z",
-      "paidAt": "2026-12-02T22:56:09.881Z",
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-6E080",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NHY",
-      "platformId": "cloudresearch",
-      "amount": 99.38,
-      "status": "processing",
-      "requestedAt": "2026-11-30T10:56:09.881Z",
-      "paidAt": "2026-12-01T12:56:09.881Z",
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-780D3",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NHX",
-      "platformId": "respondent",
-      "amount": 36.2,
-      "status": "processing",
-      "requestedAt": "2026-11-29T00:56:09.881Z",
-      "paidAt": "2026-11-30T02:56:09.881Z",
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-BA808",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NHW",
-      "platformId": "yougov",
-      "amount": 18.5,
-      "status": "available",
-      "requestedAt": "2026-11-27T14:56:09.881Z",
-      "paidAt": null,
-      "destination": "Amazon gift card",
-      "reference": "PP-35B7E",
-      "method": "Gift card"
-    },
-    {
-      "id": "PYT-1NHV",
-      "platformId": "opinion-outpost",
-      "amount": 28.5,
-      "status": "available",
-      "requestedAt": "2026-11-26T04:56:09.881Z",
-      "paidAt": null,
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-F420C",
-      "method": "PayPal"
-    },
-    {
-      "id": "PYT-1NHU",
-      "platformId": "survey-junkie",
-      "amount": 173.69,
-      "status": "pending",
-      "requestedAt": "2026-11-24T18:56:09.881Z",
-      "paidAt": null,
-      "destination": "Chase ·•• 4421",
-      "reference": "PP-4A6B3",
-      "method": "Bank transfer"
-    },
-    {
-      "id": "PYT-1NHT",
-      "platformId": "branded",
-      "amount": 193.15,
-      "status": "pending",
-      "requestedAt": "2026-11-23T08:56:09.881Z",
-      "paidAt": null,
-      "destination": "PayPal · j•••@proton.me",
-      "reference": "PP-62304",
-      "method": "PayPal"
-    }
-  ],
+  "payouts": [],
   "hourly": [
     {
-      "label": "21:00",
-      "completed": 47,
-      "earnings": 108.9,
-      "target": 50,
-      "checks": 111,
-      "passRate": 100
-    },
-    {
-      "label": "22:00",
-      "completed": 39,
-      "earnings": 88.93,
-      "target": 50,
-      "checks": 89,
-      "passRate": 100
-    },
-    {
-      "label": "23:00",
-      "completed": 29,
-      "earnings": 52.62,
-      "target": 50,
-      "checks": 64,
-      "passRate": 100
-    },
-    {
-      "label": "00:00",
-      "completed": 18,
-      "earnings": 39.45,
-      "target": 50,
-      "checks": 38,
-      "passRate": 100
-    },
-    {
-      "label": "01:00",
-      "completed": 14,
-      "earnings": 28.29,
-      "target": 50,
-      "checks": 34,
-      "passRate": 100
-    },
-    {
-      "label": "02:00",
-      "completed": 11,
-      "earnings": 19.42,
-      "target": 50,
-      "checks": 22,
-      "passRate": 100
-    },
-    {
-      "label": "03:00",
-      "completed": 9,
-      "earnings": 16.29,
-      "target": 50,
-      "checks": 20,
-      "passRate": 100
-    },
-    {
-      "label": "04:00",
-      "completed": 8,
-      "earnings": 22.04,
-      "target": 50,
-      "checks": 22,
-      "passRate": 100
-    },
-    {
-      "label": "05:00",
-      "completed": 10,
-      "earnings": 25.66,
-      "target": 50,
-      "checks": 23,
-      "passRate": 100
-    },
-    {
-      "label": "06:00",
-      "completed": 14,
-      "earnings": 33.4,
-      "target": 50,
-      "checks": 34,
-      "passRate": 100
-    },
-    {
-      "label": "07:00",
-      "completed": 21,
-      "earnings": 44.82,
-      "target": 50,
-      "checks": 47,
-      "passRate": 100
-    },
-    {
-      "label": "08:00",
-      "completed": 30,
-      "earnings": 71.06,
-      "target": 50,
-      "checks": 69,
-      "passRate": 98.6
-    },
-    {
-      "label": "09:00",
-      "completed": 38,
-      "earnings": 73.76,
-      "target": 50,
-      "checks": 85,
-      "passRate": 97.6
-    },
-    {
-      "label": "10:00",
-      "completed": 43,
-      "earnings": 94,
-      "target": 50,
-      "checks": 99,
-      "passRate": 100
-    },
-    {
-      "label": "11:00",
-      "completed": 49,
-      "earnings": 111.59,
-      "target": 50,
-      "checks": 111,
-      "passRate": 100
-    },
-    {
-      "label": "12:00",
-      "completed": 46,
-      "earnings": 86.02,
-      "target": 50,
-      "checks": 102,
-      "passRate": 100
-    },
-    {
-      "label": "13:00",
-      "completed": 50,
-      "earnings": 90.51,
-      "target": 50,
-      "checks": 110,
-      "passRate": 100
-    },
-    {
-      "label": "14:00",
-      "completed": 47,
-      "earnings": 102.97,
-      "target": 50,
-      "checks": 109,
-      "passRate": 99.1
-    },
-    {
-      "label": "15:00",
-      "completed": 49,
-      "earnings": 99.15,
-      "target": 50,
-      "checks": 109,
-      "passRate": 100
-    },
-    {
-      "label": "16:00",
-      "completed": 49,
-      "earnings": 95.66,
-      "target": 50,
-      "checks": 110,
-      "passRate": 100
-    },
-    {
       "label": "17:00",
-      "completed": 52,
-      "earnings": 210.07,
+      "completed": 0,
+      "earnings": 0,
       "target": 50,
-      "checks": 132,
+      "checks": 0,
       "passRate": 100
     },
     {
       "label": "18:00",
-      "completed": 54,
-      "earnings": 146.58,
+      "completed": 0,
+      "earnings": 0,
       "target": 50,
-      "checks": 133,
-      "passRate": 99.2
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "19:00",
-      "completed": 56,
-      "earnings": 115,
+      "completed": 0,
+      "earnings": 0,
       "target": 50,
-      "checks": 133,
+      "checks": 0,
       "passRate": 100
     },
     {
       "label": "20:00",
-      "completed": 45,
-      "earnings": 143.22,
+      "completed": 0,
+      "earnings": 0,
       "target": 50,
-      "checks": 114,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "21:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "22:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "23:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "00:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "01:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "02:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "03:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "04:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "05:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "06:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "07:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "08:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "09:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "10:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "11:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "12:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "13:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "14:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "15:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 100
+    },
+    {
+      "label": "16:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
       "passRate": 100
     }
   ],
   "daily": [
     {
       "label": "Nov 15",
-      "completed": 804,
-      "earnings": 1941.15,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1899,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 16",
-      "completed": 786,
-      "earnings": 1922.61,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1861,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 17",
-      "completed": 834,
-      "earnings": 2082.65,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1978,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 18",
-      "completed": 787,
-      "earnings": 1942.37,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1892,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 19",
-      "completed": 779,
-      "earnings": 1793.75,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1816,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 20",
-      "completed": 744,
-      "earnings": 1904.25,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1787,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 21",
-      "completed": 817,
-      "earnings": 1810.73,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1928,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 22",
-      "completed": 839,
-      "earnings": 2024.7,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1982,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 23",
-      "completed": 765,
-      "earnings": 1819.44,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1791,
-      "passRate": 99.9
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 24",
-      "completed": 877,
-      "earnings": 2188.09,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2064,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 25",
-      "completed": 809,
-      "earnings": 1933.17,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1923,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 26",
-      "completed": 799,
-      "earnings": 1869.12,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1904,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 27",
-      "completed": 757,
-      "earnings": 1851.98,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1812,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 28",
-      "completed": 890,
-      "earnings": 2165.26,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2107,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 29",
-      "completed": 797,
-      "earnings": 2024.97,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1880,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Nov 30",
-      "completed": 815,
-      "earnings": 2117.62,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1954,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 1",
-      "completed": 803,
-      "earnings": 1942.91,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1890,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 2",
-      "completed": 763,
-      "earnings": 1819.8,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1811,
-      "passRate": 99.5
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 3",
-      "completed": 818,
-      "earnings": 2107.43,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1945,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 4",
-      "completed": 780,
-      "earnings": 1835.22,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1822,
-      "passRate": 99.8
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 5",
-      "completed": 925,
-      "earnings": 2216.53,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2159,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 6",
-      "completed": 930,
-      "earnings": 2163.08,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2180,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 7",
-      "completed": 910,
-      "earnings": 2109.83,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2127,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 8",
-      "completed": 902,
-      "earnings": 2127.65,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2115,
-      "passRate": 99.6
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 9",
-      "completed": 925,
-      "earnings": 2041.66,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2160,
-      "passRate": 99.9
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 10",
-      "completed": 866,
-      "earnings": 2215.42,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2075,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 11",
-      "completed": 926,
-      "earnings": 2282.83,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2208,
-      "passRate": 99.5
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 12",
-      "completed": 901,
-      "earnings": 2163.32,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2141,
-      "passRate": 99.9
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 13",
-      "completed": 905,
-      "earnings": 2059.6,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 2116,
-      "passRate": 99.5
+      "checks": 0,
+      "passRate": 100
     },
     {
       "label": "Dec 14",
-      "completed": 713,
-      "earnings": 1668.96,
+      "completed": 0,
+      "earnings": 0,
       "target": 1000,
-      "checks": 1656,
-      "passRate": 99.7
+      "checks": 0,
+      "passRate": 100
     }
   ],
-  "platformShare": [
-    {
-      "name": "Survey Junkie",
-      "value": 11.7,
-      "color": "#2bd67b"
-    },
-    {
-      "name": "Branded Surveys",
-      "value": 8.2,
-      "color": "#ff4d6d"
-    },
-    {
-      "name": "Swagbucks",
-      "value": 7.5,
-      "color": "#00a4ef"
-    },
-    {
-      "name": "User Interviews",
-      "value": 6.6,
-      "color": "#8b5cf6"
-    },
-    {
-      "name": "Prolific",
-      "value": 6.5,
-      "color": "#6b5cff"
-    },
-    {
-      "name": "InboxDollars",
-      "value": 5.8,
-      "color": "#ff6b35"
-    },
-    {
-      "name": "Toluna",
-      "value": 5.1,
-      "color": "#e11d48"
-    },
-    {
-      "name": "PrizeRebel",
-      "value": 4.3,
-      "color": "#ef4444"
-    },
-    {
-      "name": "Freecash",
-      "value": 4.3,
-      "color": "#22d3ee"
-    },
-    {
-      "name": "Long tail",
-      "value": 39.9,
-      "color": "#4b5b75"
-    }
-  ],
-  "categoryShare": [
-    {
-      "name": "Consumer",
-      "value": 21,
-      "color": "#57ffb0",
-      "count": 5263
-    },
-    {
-      "name": "Media",
-      "value": 14,
-      "color": "#3db7ff",
-      "count": 3509
-    },
-    {
-      "name": "Technology",
-      "value": 12,
-      "color": "#9d6bff",
-      "count": 3007
-    },
-    {
-      "name": "Finance",
-      "value": 10,
-      "color": "#ffd166",
-      "count": 2506
-    },
-    {
-      "name": "Retail",
-      "value": 9,
-      "color": "#ff7a90",
-      "count": 2256
-    },
-    {
-      "name": "Health",
-      "value": 8,
-      "color": "#5ce1e6",
-      "count": 2005
-    },
-    {
-      "name": "Food",
-      "value": 7,
-      "color": "#c6f36b",
-      "count": 1754
-    },
-    {
-      "name": "Travel",
-      "value": 6,
-      "color": "#ff9f5a",
-      "count": 1504
-    },
-    {
-      "name": "Other",
-      "value": 13,
-      "color": "#4b5b75",
-      "count": 3258
-    }
-  ],
-  "payoutShare": [
-    {
-      "name": "PayPal",
-      "value": 61,
-      "color": "#57ffb0"
-    },
-    {
-      "name": "Bank",
-      "value": 19,
-      "color": "#3db7ff"
-    },
-    {
-      "name": "Gift cards",
-      "value": 13,
-      "color": "#9d6bff"
-    },
-    {
-      "name": "Crypto",
-      "value": 7,
-      "color": "#ffd166"
-    }
-  ],
+  "platformShare": [],
+  "categoryShare": [],
+  "payoutShare": [],
   "profile": {
     "fullName": "Jordan Ellis",
     "location": "Austin, Texas, US",
@@ -5053,11 +1639,11 @@
     "shopping": "Weekly online grocery · monthly big-box",
     "media": "Streaming-first · 3 SVOD services · 2 hrs/day",
     "travel": "4–6 domestic trips per year · 1 international",
-    "consistency": 99.2,
-    "attentionAccuracy": 99.6,
-    "completionTrust": 98.4,
-    "surveysAnswered": 38712,
-    "openTextBank": 146,
+    "consistency": 0,
+    "attentionAccuracy": 0,
+    "completionTrust": 0,
+    "surveysAnswered": 0,
+    "openTextBank": 10,
     "groups": [
       {
         "label": "Household & finances",

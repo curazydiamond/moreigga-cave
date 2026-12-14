@@ -155,7 +155,7 @@ function CaveCore({ throughput, goal, peak, agents }: { throughput: number; goal
       <SectionHeading
         label="Autonomy core"
         title="Cave reactor"
-        hint="Self-directed survey execution"
+        hint={throughput > 0 ? "Self-directed survey execution" : "Armed — awaiting credentials"}
         actions={<Badge tone="mint">nominal</Badge>}
       />
       <div className="relative mx-auto mt-3 max-w-[230px]">
@@ -327,8 +327,12 @@ export function Command() {
     <div className="space-y-5">
       <FadeIn>
         <PageHeaderInline
-          title="The cave is working."
-          description="Twenty-eight research rails are being swept, ranked, and completed by a synchronized agent fleet. No interventions open, no idle threads."
+          title={stats.completedToday > 0 ? 'The cave is working.' : 'The cave is armed.'}
+          description={
+            stats.completedToday > 0
+              ? 'Twenty-eight research rails are being swept, ranked, and completed by a synchronized agent fleet. No interventions open, no idle threads.'
+              : 'Twenty-eight research rails are linked and the 14-agent fleet is online. Connect platform credentials to start live completions — every metric below will populate from real survey events.'
+          }
           nextSweep={nextSweep}
           throughput={stats.throughputHour}
           completedToday={stats.completedToday}
@@ -561,9 +565,15 @@ export function Command() {
               }
             />
             <div className="mt-2 flex-1 divide-y divide-white/5">
-              {topPayouts.map((platform) => (
-                <PayoutRail key={platform.id} platform={platform} />
-              ))}
+              {topPayouts.some((p) => p.available > 0) ? (
+                topPayouts.map((platform) => (
+                  <PayoutRail key={platform.id} platform={platform} />
+                ))
+              ) : (
+                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
+                  No claimable balances yet. Rewards appear here as surveys are approved.
+                </div>
+              )}
             </div>
             <div className="mt-2 flex items-center justify-between border-t border-white/5 pt-2.5">
               <span className="text-[0.6rem] text-[#6f86a8]">Total available</span>
@@ -574,20 +584,22 @@ export function Command() {
 
         <FadeIn delay={0.26} className="lg:col-span-3">
           <Panel className="flex h-full flex-col p-4">
-            <SectionHeading label="Autonomy health" title="No interventions" hint="Self-correction online" />
+            <SectionHeading label="Autonomy health" title={stats.completedToday > 0 ? "No interventions" : "Awaiting first mission"} hint="Self-correction online" />
             <div className="mt-3 flex items-center justify-center">
               <Ring value={stats.attentionPassRate} size={104} stroke={6}>
                 <div className="text-center">
-                  <div className="num text-[0.98rem] font-semibold text-[#f0fff9]">{stats.attentionPassRate.toFixed(1)}%</div>
+                  <div className="num text-[0.98rem] font-semibold text-[#f0fff9]">
+                    {stats.attentionPassRate > 0 ? `${stats.attentionPassRate.toFixed(1)}%` : '—'}
+                  </div>
                   <div className="text-[0.46rem] uppercase tracking-[0.14em] text-[#6f8f88]">attention</div>
                 </div>
               </Ring>
             </div>
             <div className="mt-4 space-y-2.5">
               {[
-                { label: 'Approval rate', value: pct(stats.approvalRate) },
-                { label: 'Disqualification', value: pct(stats.disqualificationRate) },
-                { label: 'Avg latency', value: `${stats.avgLatency}ms` },
+                { label: 'Approval rate', value: stats.approvalRate > 0 ? pct(stats.approvalRate) : '—' },
+                { label: 'Disqualification', value: stats.completedToday > 0 ? pct(stats.disqualificationRate) : '—' },
+                { label: 'Avg latency', value: stats.avgLatency > 0 ? `${stats.avgLatency}ms` : '—' },
                 { label: 'Uptime', value: pct(stats.uptime, 2) },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
@@ -621,9 +633,15 @@ export function Command() {
               }
             />
             <div className="mt-2 divide-y divide-white/5">
-              {activeMissions.map((mission) => (
-                <MissionRow key={mission.id} mission={mission} platform={platformMap.get(mission.platformId)} />
-              ))}
+              {activeMissions.length > 0 ? (
+                activeMissions.map((mission) => (
+                  <MissionRow key={mission.id} mission={mission} platform={platformMap.get(mission.platformId)} />
+                ))
+              ) : (
+                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
+                  No missions in flight. The fleet will claim the first opportunity when credentials are connected.
+                </div>
+              )}
             </div>
           </Panel>
         </FadeIn>
@@ -637,9 +655,15 @@ export function Command() {
               actions={<Badge tone="electric">{stats.queuedOpportunities} queued</Badge>}
             />
             <div className="mt-2 divide-y divide-white/5">
-              {topOpportunities.map((opportunity) => (
-                <OpportunityRow key={opportunity.id} opportunity={opportunity} platform={platformMap.get(opportunity.platformId)} />
-              ))}
+              {topOpportunities.length > 0 ? (
+                topOpportunities.map((opportunity) => (
+                  <OpportunityRow key={opportunity.id} opportunity={opportunity} platform={platformMap.get(opportunity.platformId)} />
+                ))
+              ) : (
+                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
+                  No opportunities indexed yet. The sweep mesh is linked and ready.
+                </div>
+              )}
             </div>
             <Link
               to="/opportunities"

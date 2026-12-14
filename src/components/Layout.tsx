@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { clock, cn, money, timeAgo } from '../lib/format'
+import { clock, cn, money, pct, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import { CaveBackground } from './CaveBackground'
 import { CaveMark } from './CaveMark'
@@ -139,9 +139,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <div className="mt-3 flex items-center justify-between text-[0.6rem]">
             <span className="text-[#7187a7]">Uplink</span>
-            <span className="num text-mint">99.98%</span>
+            <span className="num text-mint">{state ? pct(state.stats.uptime, 2) : '—'}</span>
           </div>
-          <Progress value={99.98} height={3} className="mt-1.5" />
+          <Progress value={state?.stats.uptime ?? 0} height={3} className="mt-1.5" />
           <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5">
             <span className="text-[0.58rem] uppercase tracking-[0.16em] text-[#5f7697]">CAVE-OS 4.2.1</span>
             <span className="font-mono text-[0.58rem] text-[#6f86a8]">NOMINAL</span>
