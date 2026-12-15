@@ -1,7 +1,63 @@
 {
   "version": 1,
-  "completedKeys": [],
-  "missions": [],
+  "completedKeys": [
+    "survey-junkie:https://lp.surveyjunkie.com/"
+  ],
+  "missions": [
+    {
+      "id": "90a309e4-df66-4f5a-98c3-2fe18fb457c4",
+      "platformId": "survey-junkie",
+      "title": "Go to the Survey Junkie homepage",
+      "category": "Consumer & lifestyle surveys",
+      "reward": 0,
+      "startedAt": "2026-12-15T16:07:50.509Z",
+      "completedAt": "2026-12-15T16:08:00.017Z",
+      "status": "disqualified",
+      "workerId": "AG-01",
+      "step": 4,
+      "steps": [
+        {
+          "label": "Session handshake",
+          "state": "done",
+          "detail": "Playwright context · storage state loaded"
+        },
+        {
+          "label": "Eligibility screening",
+          "state": "done",
+          "detail": "Profile screener logic"
+        },
+        {
+          "label": "Consent & permissions",
+          "state": "done",
+          "detail": "Consent questions answered"
+        },
+        {
+          "label": "Attention verification",
+          "state": "done",
+          "detail": "Trap questions resolved"
+        },
+        {
+          "label": "Main questionnaire",
+          "state": "active",
+          "detail": "Adaptive answers"
+        },
+        {
+          "label": "Quality & consistency check",
+          "state": "pending",
+          "detail": "Consistency scan"
+        },
+        {
+          "label": "Reward confirmation",
+          "state": "pending",
+          "detail": "Reward recorded from provider page"
+        }
+      ],
+      "attentionPassed": 0,
+      "attentionTotal": 0,
+      "confidence": 90,
+      "minutes": 1
+    }
+  ],
   "opportunities": [
     {
       "id": "3bdbebd0-8b76-4acc-8f8e-67706fc0c3ee",
@@ -15,6 +71,24 @@
       "workerId": "AG-01",
       "discoveredAt": "2026-12-15T15:51:30.535Z",
       "expiresAt": "2026-12-15T16:21:30.535Z",
+      "tags": [
+        "Consumer & lifestyle surveys"
+      ],
+      "fit": 88,
+      "attentionChecks": 2
+    },
+    {
+      "id": "f0b259f1-2034-4b90-af96-a42bc7d716aa",
+      "platformId": "survey-junkie",
+      "title": "Go to the Survey Junkie homepage",
+      "category": "Consumer & lifestyle surveys",
+      "reward": 0,
+      "minutes": 9,
+      "score": 85,
+      "status": "assigned",
+      "workerId": "AG-01",
+      "discoveredAt": "2026-12-15T16:07:50.509Z",
+      "expiresAt": "2026-12-15T16:37:50.509Z",
       "tags": [
         "Consumer & lifestyle surveys"
       ],
@@ -50,7 +124,43 @@
       "platformId": "survey-junkie",
       "amount": null,
       "severity": "warn"
+    },
+    {
+      "id": "0723eacc-8a63-45ac-9a17-3077307cf78b",
+      "ts": "2026-12-15T16:07:50.509Z",
+      "type": "discovery",
+      "message": "Opportunity discovered · Survey Junkie",
+      "platformId": "survey-junkie",
+      "amount": null,
+      "severity": "info"
+    },
+    {
+      "id": "1189a1fb-03ee-4b11-9478-abe97f2c4630",
+      "ts": "2026-12-15T16:07:50.509Z",
+      "type": "assignment",
+      "message": "AG-01 claimed mission · Survey Junkie",
+      "platformId": "survey-junkie",
+      "amount": null,
+      "severity": "info"
+    },
+    {
+      "id": "3ff9fc9c-20fa-465e-9b95-d151f3ac3346",
+      "ts": "2026-12-15T16:08:00.017Z",
+      "type": "system",
+      "message": "Disqualified · Survey Junkie · route requeued",
+      "platformId": "survey-junkie",
+      "amount": null,
+      "severity": "warn"
     }
   ],
-  "platformMeta": {}
+  "platformMeta": {
+    "survey-junkie": {
+      "lastSync": "2026-12-15T16:08:00.056Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "approvalRate": 0,
+      "surveysToday": 0
+    }
+  }
 }
