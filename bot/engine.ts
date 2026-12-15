@@ -638,7 +638,11 @@ export async function runLiveCycle(
   const completed = new Set(ledger.completedKeys)
   const configuredTimeout = Number(process.env.MOREIGGA_ADAPTER_TIMEOUT_MS ?? 180000)
   const timeoutMs = Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 180000
-  const browser = await chromium.launch({ headless: process.env.MOREIGGA_HEADLESS !== 'false' })
+  const browser = await chromium.launch({
+    headless: process.env.MOREIGGA_HEADLESS !== 'false',
+    channel: 'chromium',
+    args: ['--disable-blink-features=AutomationControlled'],
+  })
   let results: AdapterResult[]
   try {
     results = await mapLimit(adapters, 4, async (adapter, index) => {
