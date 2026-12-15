@@ -42,7 +42,7 @@ In production, the dashboard fetches `data/state.json` from GitHub raw on refres
 
 Prolific · CloudResearch Connect · Amazon Mechanical Turk · Survey Junkie · Swagbucks · InboxDollars · Branded Surveys · Pinecone Research · UserTesting · Userlytics · Respondent · User Interviews · Toluna · YouGov · Ipsos iSay · LifePoints · MyPoints · PrizeRebel · Freecash · Cointiply · AttaPoll · Poll Pay · Streetbees · Clickworker · Opinion Outpost · Dynata · Mobrog · Field Agent
 
-Each adapter defines discovery URLs/selectors, completion selectors, a payout balance selector, payout method, minimum, auto-cashout flag, and rate limits. Payout methods include PayPal, bank transfer, gift cards, crypto, and partner rewards; each rail's cashout minimum and window are shown in the dashboard. Selectors are best-effort and may need platform-specific updates; a live session does not guarantee every survey completes.
+Each adapter defines a discovery URL, a payout balance selector, and an hourly rate limit. The provider registry holds payout methods, minimums, and payout windows. Payout methods include PayPal, bank transfer, gift cards, crypto, and partner rewards; each rail's cashout minimum and window are shown in the dashboard. Selectors are best-effort and may need platform-specific updates; a live session does not guarantee every survey completes.
 
 `npm run check:links` sends a GET to every registry payout URL with a browser user-agent, follows redirects, and retries 5xx/network failures twice (20s timeout per attempt). 2xx responses and 401/403/405/429 are treated as reachable; 404/410, other unexpected statuses, 5xx after retries, and network errors fail with exit code 1.
 

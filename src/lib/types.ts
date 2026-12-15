@@ -1,7 +1,7 @@
-export type EngineStatus = 'authenticated' | 'linked' | 'throttled' | 'paused' | 'error'
-export type WorkerStatus = 'running' | 'syncing' | 'standby' | 'cooldown'
-export type OpportunityStatus = 'queued' | 'assigned' | 'running' | 'expired'
-export type MissionStatus =
+type EngineStatus = 'authenticated' | 'linked' | 'throttled' | 'paused' | 'error'
+type WorkerStatus = 'running' | 'syncing' | 'standby' | 'cooldown'
+type OpportunityStatus = 'queued' | 'assigned' | 'running' | 'expired'
+type MissionStatus =
   | 'running'
   | 'completing'
   | 'pending'
@@ -9,7 +9,7 @@ export type MissionStatus =
   | 'paid'
   | 'disqualified'
   | 'error'
-export type EventType =
+type EventType =
   | 'discovery'
   | 'assignment'
   | 'completion'
@@ -28,14 +28,12 @@ export interface Platform {
   focus: string
   methods: string[]
   minPayout: string
-  nativeCurrency: string
   trust: number
   supply: 'high' | 'medium' | 'low'
   avgMinutes: number
   status: EngineStatus
   authState: 'authenticated' | 'unauthenticated'
   connected: boolean
-  verified: string
   balance: number
   pending: number
   available: number
@@ -90,7 +88,7 @@ export interface Mission {
   minutes: number
 }
 
-export interface Worker {
+interface Worker {
   id: string
   callsign: string
   status: WorkerStatus
@@ -143,7 +141,7 @@ export interface SharePoint {
   count?: number
 }
 
-export interface Stats {
+interface Stats {
   todayEarnings: number
   yesterdayEarnings: number
   weekEarnings: number
@@ -176,7 +174,7 @@ export interface Stats {
   hourlyGoalPct: number
 }
 
-export interface Profile {
+interface Profile {
   fullName: string
   location: string
   age: number
@@ -231,7 +229,7 @@ export interface CycleTelemetry {
   liveSurveys: number
 }
 
-export interface SystemState {
+interface SystemState {
   status: 'operational' | 'standby' | 'degraded'
   version: string
   startedAt: string

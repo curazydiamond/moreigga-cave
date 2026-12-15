@@ -96,7 +96,7 @@ export function statusTone(status: string) {
 }
 
 
-export function cycleMinutes(iso: string, authenticated: number, now = Date.now()): number | null {
+function cycleMinutes(iso: string, authenticated: number, now = Date.now()): number | null {
   if (authenticated === 0) return null
   return Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 60_000))
 }

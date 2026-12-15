@@ -19,7 +19,9 @@ export function Fleet() {
   if (!state) return null
 
   const authenticated = state.system.cycle.authenticated
-  const rails = [...state.platforms].sort((a, b) => a.name.localeCompare(b.name))
+  const rails = [...state.platforms].sort(
+    (a, b) => Number(b.authState === 'authenticated') - Number(a.authState === 'authenticated') || a.name.localeCompare(b.name),
+  )
   const visibleRails = showAllRails ? rails : rails.slice(0, 10)
 
   return (

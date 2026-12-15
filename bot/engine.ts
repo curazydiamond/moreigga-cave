@@ -323,10 +323,15 @@ async function runAdapter(
     completedKeys: [],
   }
   const platform = PLATFORM_BY_ID.get(platformId)
+  if (!platform) {
+    result.error = 'Unknown platform'
+    result.events.push(event('system', `Adapter error · ${adapter.id} · unknown platform`, platformId, 'warn'))
+    return result
+  }
   const storage = readStorageState(platformId)
   if (!storage) {
     result.error = 'No authenticated session'
-    result.events.push(event('system', `Adapter skipped · ${adapter.name} · no authenticated session`, platformId, 'warn'))
+    result.events.push(event('system', `Adapter skipped · ${platform.name} · no authenticated session`, platformId, 'warn'))
     return result
   }
   result.authenticated = true
@@ -348,13 +353,13 @@ async function runAdapter(
       proxy,
     })
     const page = await context.newPage()
-    await page.goto(adapter.payoutUrl, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => null)
+    await page.goto(platform.payoutUrl, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => null)
     const balance = await readBalance(page, adapter)
 
     const listings = await discover(page, adapter)
     result.discovered = listings.length
     const max = Math.min(
-      Number(process.env.MOREIGGA_MAX_PER_ADAPTER ?? (platform?.supply === 'high' ? 2 : 1)),
+      Number(process.env.MOREIGGA_MAX_PER_ADAPTER ?? (platform.supply === 'high' ? 2 : 1)),
       Math.max(1, Math.floor(adapter.limits.maxPerHour / 4)),
     )
 
@@ -378,19 +383,19 @@ async function runAdapter(
         attentionChecks: 2,
       }
       result.opportunities.push(opportunity)
-      result.events.push(event('discovery', `Opportunity discovered · ${adapter.name}`, platformId, 'info'))
-      result.events.push(event('assignment', `${workerId} claimed mission · ${adapter.name}`, platformId, 'info'))
+      result.events.push(event('discovery', `Opportunity discovered · ${platform.name}`, platformId, 'info'))
+      result.events.push(event('assignment', `${workerId} claimed mission · ${platform.name}`, platformId, 'info'))
 
       const finished = await completeSurvey(page, platformId, listing, workerId)
       result.missions.push(finished.mission)
       if (finished.status === 'completed' || finished.status === 'disqualified') result.completedKeys.push(key)
       if (finished.status === 'completed') {
-        result.events.push(event('completion', `Survey completed · ${adapter.name} · ${listing.title.slice(0, 60)}`, platformId, 'ok', finished.mission.reward))
-        result.events.push(event('attention', `Attention checks passed · ${adapter.name} · ${finished.mission.attentionPassed}/${finished.mission.attentionTotal}`, platformId, 'ok'))
+        result.events.push(event('completion', `Survey completed · ${platform.name} · ${listing.title.slice(0, 60)}`, platformId, 'ok', finished.mission.reward))
+        result.events.push(event('attention', `Attention checks passed · ${platform.name} · ${finished.mission.attentionPassed}/${finished.mission.attentionTotal}`, platformId, 'ok'))
       } else if (finished.status === 'disqualified') {
-        result.events.push(event('system', `Disqualified · ${adapter.name} · route requeued`, platformId, 'warn'))
+        result.events.push(event('system', `Disqualified · ${platform.name} · route requeued`, platformId, 'warn'))
       } else if (finished.status === 'captcha') {
-        result.events.push(event('system', `CAPTCHA blocked · ${adapter.name} · manual challenge required`, platformId, 'warn'))
+        result.events.push(event('system', `CAPTCHA blocked · ${platform.name} · manual challenge required`, platformId, 'warn'))
       }
     }
 
@@ -405,7 +410,7 @@ async function runAdapter(
     }
   } catch (error) {
     result.error = error instanceof Error ? error.message : 'Adapter failed'
-    result.events.push(event('system', `Adapter error · ${adapter.name} · ${result.error}`, platformId, 'warn'))
+    result.events.push(event('system', `Adapter error · ${platform.name} · ${result.error}`, platformId, 'warn'))
   } finally {
     signal?.removeEventListener('abort', closeOnAbort)
     if (context) await context.close().catch(() => null)
@@ -427,13 +432,14 @@ async function mapLimit<T, R>(items: T[], limit: number, worker: (item: T, index
 }
 
 function adapterFailure(adapter: PlatformAdapter, message: string): AdapterResult {
+  const platform = PLATFORM_BY_ID.get(adapter.id)
   return {
     platformId: adapter.id,
     authenticated: readStorageState(adapter.id) !== null,
     discovered: 0,
     missions: [],
     opportunities: [],
-    events: [event('system', `Adapter error · ${adapter.name} · ${message}`, adapter.id, 'warn')],
+    events: [event('system', `Adapter error · ${platform?.name ?? adapter.id} · ${message}`, adapter.id, 'warn')],
     completedKeys: [],
     error: message,
   }

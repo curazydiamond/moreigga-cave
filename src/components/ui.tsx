@@ -2,21 +2,9 @@ import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { cn, statusTone } from '../lib/format'
 
-export function Panel({
-  children,
-  className,
-  interactive = false,
-  flat = false,
-  id,
-}: {
-  children: ReactNode
-  className?: string
-  interactive?: boolean
-  flat?: boolean
-  id?: string
-}) {
+export function Panel({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <div id={id} className={cn(flat ? 'panel-flat' : 'panel', interactive && 'panel-interactive', className)}>
+    <div id={id} className={cn('panel', className)}>
       {children}
     </div>
   )

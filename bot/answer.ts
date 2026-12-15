@@ -1,5 +1,5 @@
 import { checkConsistency, resolveTrap, type TrapAction, type TrapType } from './attention'
-import { breakStraightLine, readingDwellMs } from './humanizer'
+import { readingDwellMs } from './humanizer'
 import { likertAnswer, OPEN_TEXT, SCREENER_MAP } from './persona'
 
 export interface AnswerResult {
@@ -158,8 +158,4 @@ export function answerOpenText(questionText: string): string {
     match(/car|vehicle|drive|auto/, 'autos') ??
     OPEN_TEXT.generic
   )
-}
-
-export function processLikertBattery(answers: number[], scaleMax = 5): number[] {
-  return breakStraightLine(answers, scaleMax)
 }
