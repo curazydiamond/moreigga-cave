@@ -147,10 +147,11 @@ export function Sparkline({
   if (data.length < 2) return null
   const min = Math.min(...data)
   const max = Math.max(...data)
+  const hasSignal = data.some((value) => value !== 0)
   const span = max - min || 1
   const points = data.map((value, index) => {
     const x = (index / (data.length - 1)) * width
-    const y = height - 3 - ((value - min) / span) * (height - 7)
+    const y = hasSignal ? height - 3 - ((value - min) / span) * (height - 7) : height / 2
     return [x, y] as const
   })
   const line = points.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ')
@@ -165,14 +166,16 @@ export function Sparkline({
       </defs>
       {fill && <path d={area} fill={`url(#${id}-fill)`} />}
       <path d={line} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle
-        cx={points[points.length - 1][0]}
-        cy={points[points.length - 1][1]}
-        r="2.1"
-        fill={color}
-        stroke="#050a12"
-        strokeWidth="1"
-      />
+      {hasSignal && (
+        <circle
+          cx={points[points.length - 1][0]}
+          cy={points[points.length - 1][1]}
+          r="2.1"
+          fill={color}
+          stroke="#050a12"
+          strokeWidth="1"
+        />
+      )}
     </svg>
   )
 }
@@ -390,7 +393,7 @@ export function Tabs<T extends string>({
         >
           {tab.label}
           {typeof tab.count === 'number' && (
-            <span className="ml-1.5 font-mono text-[0.6rem] text-[#6e83a2]">{tab.count}</span>
+            <span className="ml-1.5 font-mono text-[0.7rem] text-[#6e83a2]">{tab.count}</span>
           )}
         </button>
       ))}

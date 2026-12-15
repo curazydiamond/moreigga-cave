@@ -12,7 +12,8 @@
     "state": "tsx bot/cycle.ts cycle",
     "test": "vitest run",
     "typecheck:bot": "tsc --noEmit -p tsconfig.bot.json",
-    "check:links": "tsx scripts/check-links.ts"
+    "check:links": "tsx scripts/check-links.ts",
+    "session": "tsx scripts/capture-session.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

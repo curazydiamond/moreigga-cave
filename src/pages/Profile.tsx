@@ -20,6 +20,7 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react'
+import { useState } from 'react'
 import { useToast } from '../components/Toast'
 import { useLocalSetting } from '../lib/useLocalSetting'
 import {
@@ -99,6 +100,7 @@ const openTextSamples = [
 export function Profile() {
   const { state } = useData()
   const { push } = useToast()
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set())
   const [directives, setDirectives] = useLocalSetting<Record<string, boolean>>(
     'moreigga.directives',
     Object.fromEntries(directiveSeed.map((d) => [d.id, true])),
@@ -144,7 +146,7 @@ export function Profile() {
               <ScanFace size={13} className="text-mint" />
               <div>
                 <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">100% complete</div>
-                <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">universal profile</div>
+                <div className="text-[0.7rem] uppercase tracking-[0.13em] text-[#6e8da4]">universal profile</div>
               </div>
             </div>
             <button
@@ -217,7 +219,7 @@ export function Profile() {
                   ].map((m) => (
                     <div key={m.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-1.5 text-center sm:text-right">
                       <div className="num text-[0.66rem] font-semibold text-[#d3e2f6]">{m.value}</div>
-                      <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#6f86a8]">{m.label}</div>
+                      <div className="text-[0.64rem] uppercase tracking-[0.12em] text-[#6f86a8]">{m.label}</div>
                     </div>
                   ))}
                 </div>
@@ -229,10 +231,10 @@ export function Profile() {
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {demographicRows.map((row) => (
                   <div key={row.label} className="rounded-lg border border-white/6 bg-white/[0.018] px-2.5 py-2">
-                    <div className="flex items-center gap-1.5 text-[0.48rem] uppercase tracking-[0.12em] text-[#6f86a8]">
+                    <div className="flex items-center gap-1.5 text-[0.66rem] uppercase tracking-[0.12em] text-[#6f86a8]">
                       <row.icon size={9} /> {row.label}
                     </div>
-                    <div className="mt-0.5 truncate text-[0.62rem] font-semibold text-[#cfe0f6]" title={row.value}>
+                    <div className="mt-0.5 line-clamp-2 text-[0.72rem] font-semibold leading-snug text-[#cfe0f6]" title={row.value}>
                       {row.value}
                     </div>
                   </div>
@@ -243,18 +245,39 @@ export function Profile() {
             <Panel className="p-4">
               <SectionHeading label="Answer behavior" title="Personality & habits" hint="Consistent, non-synthetic response profile" />
               <div className="mt-3 space-y-3">
-                {profile.groups.map((group) => (
-                  <div key={group.label}>
-                    <div className="hud-label mb-1.5">{group.label}</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.values.map((value) => (
-                        <span key={value} className="chip">
-                          {value}
-                        </span>
-                      ))}
+                {profile.groups.map((group) => {
+                  const expanded = expandedGroups.has(group.label)
+                  const visible = expanded ? group.values : group.values.slice(0, 4)
+                  const hidden = group.values.length - visible.length
+                  return (
+                    <div key={group.label}>
+                      <div className="hud-label mb-1.5">{group.label}</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {visible.map((value) => (
+                          <span key={value} className="chip">
+                            {value}
+                          </span>
+                        ))}
+                        {group.values.length > 4 && (
+                          <button
+                            type="button"
+                            className="chip chip-mint"
+                            onClick={() =>
+                              setExpandedGroups((current) => {
+                                const next = new Set(current)
+                                if (next.has(group.label)) next.delete(group.label)
+                                else next.add(group.label)
+                                return next
+                              })
+                            }
+                          >
+                            {expanded ? 'show less' : `+${hidden} more`}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </Panel>
           </div>
@@ -277,12 +300,12 @@ export function Profile() {
                         <div className="text-[0.4rem] uppercase tracking-[0.12em] text-[#6f8f88]">pct</div>
                       </div>
                     </Ring>
-                    <div className="mt-1.5 text-[0.54rem] text-[#7e93b5]">{item.label}</div>
+                    <div className="mt-1.5 text-[0.64rem] text-[#7e93b5]">{item.label}</div>
                   </div>
                 ))}
               </div>
               {profile.surveysAnswered === 0 && (
-                <div className="mt-2 text-center text-[0.54rem] text-[#7e93b5]">
+                <div className="mt-2 text-center text-[0.64rem] text-[#7e93b5]">
                   No sessions yet — quality values populate after the first live completion.
                 </div>
               )}
@@ -293,7 +316,7 @@ export function Profile() {
                   'Trap and honeypot fields ignored exactly as instructed',
                   'Reading dwell matches question length and complexity',
                 ].map((line) => (
-                  <div key={line} className="flex items-start gap-1.5 text-[0.58rem] text-[#7e93b5]">
+                  <div key={line} className="flex items-start gap-1.5 text-[0.68rem] text-[#7e93b5]">
                     <CheckCircle2 size={10} className="mt-0.5 shrink-0 text-mint" />
                     {line}
                   </div>
@@ -349,7 +372,7 @@ export function Profile() {
                             />
                           </span>
                         </span>
-                        <span className="mt-0.5 block text-[0.54rem] leading-relaxed text-[#7e93b5]">{directive.detail}</span>
+                        <span className="mt-0.5 block text-[0.64rem] leading-relaxed text-[#7e93b5]">{directive.detail}</span>
                       </span>
                     </button>
                   )
@@ -371,14 +394,14 @@ export function Profile() {
                   { label: 'Interventions', value: '0' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.018] px-2.5 py-2">
-                    <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#6f86a8]">{item.label}</div>
+                    <div className="text-[0.64rem] uppercase tracking-[0.12em] text-[#6f86a8]">{item.label}</div>
                     <div className="num mt-0.5 text-[0.64rem] font-semibold text-[#cfe0f6]">{item.value}</div>
                   </div>
                 ))}
               </div>
               <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-mint/15 bg-mint/[0.04] p-2.5">
                 <Sparkles size={11} className="shrink-0 text-mint" />
-                <span className="text-[0.55rem] leading-relaxed text-[#7f9a92]">
+                <span className="text-[0.64rem] leading-relaxed text-[#7f9a92]">
                   These are browser previews. The bot workflow reads sessions and environment policy, not localStorage.
                 </span>
               </div>
@@ -402,14 +425,14 @@ export function Profile() {
                       <row.icon size={12} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[0.6rem] font-semibold text-[#cfe0f6]">{row.label}</div>
-                      <div className="font-mono text-[0.54rem] text-[#7e93b5]">{row.value}</div>
+                      <div className="text-[0.7rem] font-semibold text-[#cfe0f6]">{row.label}</div>
+                      <div className="font-mono text-[0.64rem] text-[#7e93b5]">{row.value}</div>
                     </div>
                     <StatusDot tone="mint" />
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.54rem]">
+              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.64rem]">
                 <span className="text-[#7e93b5]">Withdrawals</span>
                 <span className="text-[#8ea3c2]">opened by you on the provider rail</span>
               </div>
@@ -437,10 +460,10 @@ export function Profile() {
             ))}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-2.5">
-            <span className="text-[0.56rem] text-[#7e93b5]">
+            <span className="text-[0.66rem] text-[#7e93b5]">
               Answers are selected by question intent, then varied for cadence — never copy-pasted.
             </span>
-            <span className="num text-[0.56rem] text-mint">consistency mesh · armed</span>
+            <span className="num text-[0.66rem] text-mint">consistency mesh · armed</span>
           </div>
         </Panel>
       </FadeIn>

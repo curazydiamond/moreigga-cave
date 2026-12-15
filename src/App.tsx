@@ -15,6 +15,7 @@ const Payouts = lazy(() => import('./pages/Payouts').then((module) => ({ default
 const Analytics = lazy(() => import('./pages/Analytics').then((module) => ({ default: module.Analytics })))
 const Fleet = lazy(() => import('./pages/Fleet').then((module) => ({ default: module.Fleet })))
 const Profile = lazy(() => import('./pages/Profile').then((module) => ({ default: module.Profile })))
+const Setup = lazy(() => import('./pages/Setup').then((module) => ({ default: module.Setup })))
 
 
 function BootGate() {
@@ -32,7 +33,7 @@ function BootGate() {
             <CaveMark className="h-14 w-14" />
           </div>
           <div className="brand-word mt-6 text-[1.7rem]">MOREIGGA</div>
-          <div className="brand-cave mt-1.5 text-[0.6rem]">CAVE</div>
+          <div className="brand-cave mt-1.5 text-[0.7rem]">CAVE</div>
           <div className="mt-5 flex items-center gap-2">
             {loading ? <span className="live-dot" /> : <span className="h-1.5 w-1.5 rounded-full bg-coral" />}
             <span className="hud-label">
@@ -44,7 +45,7 @@ function BootGate() {
               <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} /> Retry sync
             </button>
           )}
-          <div className="mt-8 flex items-center gap-3 font-mono text-[0.52rem] uppercase tracking-[0.16em] text-[#6f86a8]">
+          <div className="mt-8 flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[#6f86a8]">
             <span>28 adapters</span>
             <span>·</span>
             <span>14 configured</span>
@@ -67,6 +68,7 @@ function BootGate() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="fleet" element={<Fleet />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="setup" element={<Setup />} />
           <Route
             path="*"
             element={

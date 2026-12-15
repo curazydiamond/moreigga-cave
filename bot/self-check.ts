@@ -50,7 +50,7 @@ export function runSelfChecks(authenticated: string[]): CycleSelfCheck[] {
       age === PERSONA.age &&
       Boolean(income && PERSONA.income.annual >= income.low && PERSONA.income.annual <= income.high) &&
       PERSONA.vehicle.year <= new Date().getFullYear(),
-    detail: `age=${age}/${PERSONA.age} income=${PERSONA.income.annual} vehicle=${PERSONA.vehicle.year}`,
+    detail: 'age, income, and vehicle invariants agree',
   })
 
   const badUrls = PLATFORMS.filter((platform) => {

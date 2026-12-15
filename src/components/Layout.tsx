@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Rocket,
   Search,
+  Settings2,
   UserRound,
   Wallet,
   X,
@@ -44,6 +45,7 @@ const navGroups = [
   {
     label: 'System',
     items: [
+      { to: '/setup', label: 'Setup', icon: Settings2 },
       { to: '/fleet', label: 'Fleet', icon: Cpu },
       { to: '/profile', label: 'Profile & directives', icon: UserRound },
     ],
@@ -57,6 +59,7 @@ const routeNames: Record<string, string> = {
   '/payouts': 'Payout vault',
   '/analytics': 'Signal analytics',
   '/fleet': 'Agent fleet',
+  '/setup': 'Ignition sequence',
   '/profile': 'Respondent profile',
 }
 
@@ -69,7 +72,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
       </div>
       <div>
         <div className={cn('brand-word', compact ? 'text-[1.06rem]' : 'text-[1.28rem]')}>MOREIGGA</div>
-        <div className={cn('brand-cave mt-0.5', compact ? 'text-[0.5rem]' : 'text-[0.55rem]')}>CAVE</div>
+        <div className={cn('brand-cave mt-0.5', compact ? 'text-[0.7rem]' : 'text-[0.64rem]')}>CAVE</div>
       </div>
     </div>
   )
@@ -107,9 +110,12 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   <item.icon size={15} strokeWidth={1.8} className="shrink-0" />
                   <span className="flex-1 text-[0.76rem] font-semibold tracking-wide">{item.label}</span>
                   {item.to === '/opportunities' && state && (
-                    <span className="font-mono text-[0.6rem] text-[#6e86a9]">
+                    <span className="font-mono text-[0.7rem] text-[#6e86a9]">
                       {state.stats.queuedOpportunities}
                     </span>
+                  )}
+                  {item.to === '/setup' && state && state.system.cycle.authenticated === 0 && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber shadow-[0_0_8px_rgba(255,209,102,0.8)]" />
                   )}
                   <ChevronRight
                     size={12}
@@ -136,24 +142,23 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             </div>
             <div className="min-w-0">
               <div className="font-mono text-[0.72rem] font-semibold text-[#d9f8ec]">
-                {state ? `${state.stats.workersOnline} active` : '— active'}
-                <span className="text-[#7187a7]"> / {state?.stats.workersConfigured ?? 14} configured</span>
+                {state ? `${state.stats.workersOnline}/${state.stats.workersConfigured} active` : '— active'}
               </div>
-              <div className="text-[0.62rem] text-[#7187a7]">
+              <div className="text-[0.72rem] text-[#7187a7]">
                 {state ? state.system.note : 'Connecting to ledger'}
               </div>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between text-[0.6rem]">
+          <div className="mt-3 flex items-center justify-between text-[0.7rem]">
             <span className="text-[#7187a7]">Scheduler</span>
             <span className="num text-mint">{state ? pct(state.stats.uptime, 2) : '—'}</span>
           </div>
           <Progress value={state?.stats.uptime ?? 0} height={3} className="mt-1.5" />
           <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5">
-            <span className="text-[0.58rem] uppercase tracking-[0.16em] text-[#6f86a8]">
+            <span className="text-[0.68rem] uppercase tracking-[0.16em] text-[#6f86a8]">
               {state?.system.version ?? 'CAVE-OS'}
             </span>
-            <span className="font-mono text-[0.58rem] text-[#6f86a8]">{systemStatus.toUpperCase()}</span>
+            <span className="font-mono text-[0.68rem] text-[#6f86a8]">{systemStatus.toUpperCase()}</span>
           </div>
         </div>
       </div>
@@ -174,6 +179,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: 'missions', label: 'Mission control', hint: 'Live completions', to: '/missions', icon: Rocket },
       { id: 'payouts', label: 'Payout vault', hint: 'Rewards & cashout', to: '/payouts', icon: Wallet },
       { id: 'analytics', label: 'Signal analytics', hint: 'Performance', to: '/analytics', icon: BarChart3 },
+      { id: 'setup', label: 'Ignition sequence', hint: 'Connect a session', to: '/setup', icon: Settings2 },
       { id: 'fleet', label: 'Agent fleet', hint: 'Workers & rails', to: '/fleet', icon: Cpu },
       { id: 'profile', label: 'Respondent profile', hint: 'Identity & directives', to: '/profile', icon: UserRound },
     ]
@@ -240,7 +246,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
                 placeholder="Search decks, platforms, signals…"
                 className="flex-1 bg-transparent text-[0.82rem] text-[#e5f1ff] outline-none placeholder:text-[#6f86a8]"
               />
-              <kbd className="rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[0.58rem] text-[#6f86a8]">
+              <kbd className="rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[0.68rem] text-[#6f86a8]">
                 ESC
               </kbd>
             </div>
@@ -270,14 +276,14 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
               )}
             </div>
             <div className="flex items-center justify-between border-t border-white/5 px-4 py-2">
-              <span className="text-[0.6rem] text-[#6f86a8]">MOREIGGA CAVE · COMMAND INDEX</span>
+              <span className="text-[0.7rem] text-[#6f86a8]">MOREIGGA CAVE · COMMAND INDEX</span>
               <button
                 type="button"
                 onClick={() => {
                   refresh()
                   onClose()
                 }}
-                className="inline-flex items-center gap-1 text-[0.62rem] font-semibold text-[#8fa5c4] hover:text-mint"
+                className="inline-flex items-center gap-1 text-[0.72rem] font-semibold text-[#8fa5c4] hover:text-mint"
               >
                 <RefreshCw size={11} /> Sync ledger
               </button>
@@ -321,13 +327,15 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
         >
           <Search size={14} />
           <span className="text-[0.68rem]">Search command index</span>
-          <kbd className="ml-3 rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.56rem] text-[#6b82a3]">
+          <kbd className="ml-3 rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.66rem] text-[#6b82a3]">
             ⌘K
           </kbd>
         </button>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <div
+          <NavLink
+            to="/setup"
+            title="Open ignition sequence"
             className={cn(
               'flex items-center gap-1.5 rounded-full border px-2.5 py-1',
               state?.system.status === 'operational'
@@ -343,7 +351,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
             />
             <span
               className={cn(
-                'text-[0.56rem] font-bold uppercase tracking-[0.16em]',
+                'text-[0.66rem] font-bold uppercase tracking-[0.16em]',
                 state?.system.status === 'operational'
                   ? 'text-[#afffda]'
                   : state?.system.status === 'degraded'
@@ -353,10 +361,10 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
             >
               {state?.system.status === 'operational' ? 'Autopilot' : state?.system.status === 'degraded' ? 'Degraded' : 'Standby'}
             </span>
-          </div>
+          </NavLink>
           <div className="flex items-center gap-1.5 rounded-full border border-white/8 bg-white/[0.02] px-2.5 py-1">
             <Activity size={10} className="text-electric" />
-            <span className="font-mono text-[0.58rem] text-[#8fa5c4]">
+            <span className="font-mono text-[0.68rem] text-[#8fa5c4]">
               {state ? `${state.stats.workersOnline} active` : '— active'}
             </span>
           </div>
@@ -375,7 +383,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
         <div className="hidden items-center gap-2 border-l border-white/8 pl-3 sm:flex">
           <div className="text-right">
             <div className="num text-[0.7rem] text-[#cfe0f6]">{clock(new Date(now))}</div>
-            <div className="text-[0.54rem] uppercase tracking-[0.14em] text-[#7e93b5]">
+            <div className="text-[0.64rem] uppercase tracking-[0.14em] text-[#7e93b5]">
               {state ? timeAgo(state.system.lastSync, now) : 'syncing'}
             </div>
           </div>
@@ -390,7 +398,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
             <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">
               {state ? money(state.stats.availableToClaim) : '—'}
             </div>
-            <div className="text-[0.5rem] uppercase tracking-[0.14em] text-[#6e8da4]">ready to claim</div>
+            <div className="text-[0.7rem] uppercase tracking-[0.14em] text-[#6e8da4]">ready to claim</div>
           </div>
         </NavLink>
 
@@ -424,7 +432,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
                       <StatusDot tone={event.severity === 'warn' ? 'amber' : 'mint'} />
                       <div className="min-w-0">
                         <div className="truncate text-[0.68rem] text-[#c7d8ee]">{event.message}</div>
-                        <div className="mt-0.5 font-mono text-[0.56rem] text-[#7e93b5]">{timeAgo(event.ts, now)}</div>
+                        <div className="mt-0.5 font-mono text-[0.66rem] text-[#7e93b5]">{timeAgo(event.ts, now)}</div>
                       </div>
                     </div>
                   ))}
@@ -432,7 +440,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
                 <NavLink
                   to="/missions"
                   onClick={() => setNotify(false)}
-                  className="mt-3 flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2 text-[0.62rem] font-semibold text-[#8fa5c4] hover:text-mint"
+                  className="mt-3 flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2 text-[0.72rem] font-semibold text-[#8fa5c4] hover:text-mint"
                 >
                   Open mission feed <ChevronRight size={12} />
                 </NavLink>
@@ -441,7 +449,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
           </AnimatePresence>
         </div>
 
-        <NavLink to="/profile" className="glass-avatar h-8 w-8 text-[0.62rem]" aria-label="Respondent profile">
+        <NavLink to="/profile" className="glass-avatar h-8 w-8 text-[0.72rem]" aria-label="Respondent profile">
           JE
         </NavLink>
       </div>
@@ -532,7 +540,7 @@ export function Layout() {
 
         <div className="flex min-w-0 flex-1 flex-col lg:pl-[248px]">
           <Topbar onMenu={() => setMenuOpen(true)} onSearch={() => setPaletteOpen(true)} />
-          <main className="flex-1 px-4 pb-16 pt-5 sm:px-5 lg:px-7 lg:pt-7">
+          <main className="flex-1 px-4 pb-28 pt-5 sm:px-5 lg:px-7 lg:pb-16 lg:pt-7">
             <div className="mx-auto w-full max-w-[1480px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -548,7 +556,7 @@ export function Layout() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <footer className="mx-auto mt-12 flex w-full max-w-[1480px] flex-col items-start justify-between gap-2 border-t border-white/5 pt-4 text-[0.58rem] uppercase tracking-[0.14em] text-[#6f86a8] sm:flex-row sm:items-center">
+            <footer className="mx-auto mt-12 flex w-full max-w-[1480px] flex-col items-start justify-between gap-2 border-t border-white/5 pt-4 text-[0.68rem] uppercase tracking-[0.14em] text-[#6f86a8] sm:flex-row sm:items-center">
               <span>MOREIGGA CAVE · AUTONOMOUS RESEARCH OPERATIONS</span>
               <span className="font-mono normal-case tracking-normal">
                 {state
@@ -561,6 +569,32 @@ export function Layout() {
           </main>
         </div>
       </div>
+
+      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/8 bg-[rgba(5,9,16,0.92)] px-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden">
+        <div className="grid grid-cols-4 gap-1">
+          {[
+            { to: '/', label: 'Command', icon: LayoutDashboard, end: true },
+            { to: '/opportunities', label: 'Opportunities', icon: Radar, end: false },
+            { to: '/fleet', label: 'Fleet', icon: Cpu, end: false },
+            { to: '/payouts', label: 'Payouts', icon: Wallet, end: false },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                cn(
+                  'relative flex min-h-[48px] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 font-semibold',
+                  isActive ? 'bg-mint/[0.08] text-[#c9ffe4]' : 'text-[#7e93b5]',
+                )
+              }
+            >
+              <item.icon size={16} strokeWidth={1.8} />
+              <span className="w-full truncate text-center text-[0.7rem]">{item.label}</span>
+            </NavLink>
+          ))}
+        </div>
+      </nav>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>

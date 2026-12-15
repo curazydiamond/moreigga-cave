@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  Bot,
   CheckCircle2,
   ChevronRight,
   CircleDollarSign,
@@ -27,9 +26,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { money, num, pct, timeAgo } from '../lib/format'
+import { cycleLabel, money, num, pct, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import type { LedgerEvent, Mission, Opportunity, Platform } from '../lib/types'
+import { ActivationBanner } from '../components/ActivationBanner'
 import {
   AnimatedNumber,
   Badge,
@@ -81,7 +81,7 @@ function KpiCard({
   children?: React.ReactNode
 }) {
   return (
-    <Panel className="relative overflow-hidden p-4" interactive>
+    <Panel className="relative flex h-full flex-col overflow-hidden p-4" interactive>
       <div
         className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full blur-3xl"
         style={{ background: `${accent}1f` }}
@@ -106,7 +106,7 @@ function KpiCard({
           <Icon size={15} strokeWidth={1.8} />
         </span>
       </div>
-      <div className="mt-3 flex items-end justify-between gap-3">
+      <div className="mt-auto flex items-end justify-between gap-3 pt-3">
         <div className="min-w-0 text-[0.68rem] text-[#7e93b5]">{footer}</div>
         {spark && <Sparkline data={spark} color={accent} width={104} height={30} />}
         {bars && <MiniBars data={bars} color={accent} />}
@@ -131,7 +131,7 @@ function ChartTip({
   const point = payload[0]?.payload
   return (
     <div className="panel-flat min-w-[150px] px-3 py-2.5">
-      <div className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[#7e93b5]">{label}</div>
+      <div className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#7e93b5]">{label}</div>
       <div className="mt-1.5 flex items-center justify-between gap-4">
         <span className="text-[0.66rem] text-[#8ea3c2]">{metric === 'completed' ? 'Surveys' : 'Yield'}</span>
         <span className="num text-[0.78rem] font-semibold text-mint">
@@ -172,17 +172,17 @@ function CaveCore({ throughput, goal, peak, agents, configured }: { throughput: 
               <div className="num text-[1.15rem] font-semibold leading-none text-[#f2fffb] text-glow-mint">
                 {throughput.toFixed(1)}
               </div>
-              <div className="mt-1 text-[0.46rem] font-bold uppercase tracking-[0.18em] text-[#0d3d32]">per hour</div>
+              <div className="mt-1 text-[0.64rem] font-bold uppercase tracking-[0.18em] text-[#0d3d32]">per hour</div>
             </div>
           </div>
           <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/8 bg-[#070d16]/80 px-2 py-0.5">
             <span className={throughput > 0 ? 'live-dot' : 'h-1.5 w-1.5 rounded-full bg-amber'} />
-            <span className="font-mono text-[0.52rem] text-[#8fa5c4]">{agents} active / {configured} configured</span>
+            <span className="font-mono text-[0.72rem] text-[#8fa5c4]">{agents} active / {configured} configured</span>
           </div>
         </div>
       </div>
       <div className="mt-2">
-        <div className="flex items-center justify-between text-[0.62rem]">
+        <div className="flex items-center justify-between text-[0.72rem]">
           <span className="text-[#7e93b5]">Throughput vs 60/hr objective</span>
           <span className="num font-semibold text-mint">{pct(ratio)}</span>
         </div>
@@ -195,7 +195,7 @@ function CaveCore({ throughput, goal, peak, agents, configured }: { throughput: 
           { label: 'Configured', value: String(configured) },
         ].map((item) => (
           <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2 py-1.5">
-            <div className="text-[0.52rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
+            <div className="text-[0.72rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
             <div className="num mt-0.5 text-[0.72rem] text-[#d7e6f9]">{item.value}</div>
           </div>
         ))}
@@ -226,7 +226,7 @@ function SignalRow({ event, now }: { event: LedgerEvent; now: number }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-[0.68rem] leading-snug text-[#c2d4ea]">{event.message}</div>
-        <div className="mt-0.5 flex items-center gap-2 text-[0.56rem] text-[#6f86a8]">
+        <div className="mt-0.5 flex items-center gap-2 text-[0.66rem] text-[#6f86a8]">
           <span className="font-mono uppercase">{event.type}</span>
           <span>·</span>
           <span>{timeAgo(event.ts, now)}</span>
@@ -245,7 +245,7 @@ function PayoutRail({ platform }: { platform: Platform }) {
       <PlatformGlyph short={platform.short} color={platform.color} size={27} />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[0.7rem] font-semibold text-[#ccdcf1]">{platform.name}</div>
-        <div className="text-[0.56rem] text-[#7e93b5]">
+        <div className="text-[0.66rem] text-[#7e93b5]">
           {platform.minPayout} min · {platform.payoutWindow}
         </div>
       </div>
@@ -255,7 +255,7 @@ function PayoutRail({ platform }: { platform: Platform }) {
           href={platform.payoutUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex items-center gap-0.5 text-[0.54rem] font-bold uppercase tracking-[0.08em] text-[#6f86a8] hover:text-mint"
+          className="inline-flex items-center gap-0.5 text-[0.64rem] font-bold uppercase tracking-[0.08em] text-[#6f86a8] hover:text-mint"
         >
           claim <ArrowUpRight size={9} />
         </a>
@@ -276,12 +276,12 @@ function MissionRow({ mission, platform }: { mission: Mission; platform?: Platfo
         </div>
         <div className="mt-1 flex items-center gap-2">
           <Progress value={progress} color={mission.status === 'completing' ? '#3db7ff' : '#5dffb2'} height={3} />
-          <span className="shrink-0 font-mono text-[0.54rem] text-[#627b9d]">{Math.round(progress)}%</span>
+          <span className="shrink-0 font-mono text-[0.64rem] text-[#627b9d]">{Math.round(progress)}%</span>
         </div>
       </div>
       <div className="hidden text-right sm:block">
         <div className="num text-[0.68rem] text-mint">{money(mission.reward)}</div>
-        <div className="font-mono text-[0.52rem] text-[#7e93b5]">{mission.workerId}</div>
+        <div className="font-mono text-[0.72rem] text-[#7e93b5]">{mission.workerId}</div>
       </div>
     </div>
   )
@@ -293,13 +293,13 @@ function OpportunityRow({ opportunity, platform }: { opportunity: Opportunity; p
       {platform && <PlatformGlyph short={platform.short} color={platform.color} size={27} />}
       <div className="min-w-0 flex-1">
         <div className="truncate text-[0.68rem] font-semibold text-[#c9d9ef] group-hover:text-mint">{opportunity.title}</div>
-        <div className="text-[0.55rem] text-[#7e93b5]">
+        <div className="text-[0.64rem] text-[#7e93b5]">
           {platform?.name} · {opportunity.category} · {opportunity.minutes} min
         </div>
       </div>
       <div className="text-right">
         <div className="num text-[0.68rem] text-mint">{money(opportunity.reward)}</div>
-        <div className="font-mono text-[0.52rem] text-[#6f86a8]">fit {opportunity.fit}</div>
+        <div className="font-mono text-[0.72rem] text-[#6f86a8]">fit {opportunity.fit}</div>
       </div>
       <ChevronRight size={12} className="text-[#6f86a8] transition-transform group-hover:translate-x-0.5 group-hover:text-mint" />
     </Link>
@@ -315,13 +315,13 @@ export function Command() {
   const { stats } = state
   const platformMap = new Map(state.platforms.map((p) => [p.id, p]))
   const chartData = range === '24h' ? state.hourly : state.daily.slice(range === '7d' ? -7 : -30)
-  const goal = range === '24h' ? 50 : 1000
+  const goal = range === '24h' ? 50 : 1200
   const topPayouts = [...state.platforms].sort((a, b) => b.available - a.available).slice(0, 5)
   const topOpportunities = state.opportunities.filter((o) => o.status === 'queued').slice(0, 4)
   const activeMissions = state.missions.filter((m) => m.status === 'running' || m.status === 'completing').slice(0, 4)
   const sparkEarnings = state.hourly.map((p) => p.earnings)
   const sparkCompleted = state.hourly.map((p) => p.completed)
-  const nextSweep = Math.max(0, Math.ceil((new Date(state.system.nextSweep).getTime() - now) / 60000))
+  const nextCycle = cycleLabel(state.system.nextSweep, state.system.cycle.authenticated, now)
 
   return (
     <div className="space-y-5">
@@ -331,18 +331,20 @@ export function Command() {
           description={
             stats.completedToday > 0
               ? `Twenty-eight adapters linked and ${state.system.cycle.authenticated} authenticated. The fleet is executing the current cycle ledger.`
-              : `Twenty-eight adapters linked and ${stats.workersConfigured} agents configured. ${state.system.cycle.authenticated} sessions are authenticated, so the cycle is dry-run. Add a storage-state session to start live completions.`
+              : 'Twenty-eight adapters linked. The engine is in dry-run until a session is authenticated.'
           }
-          nextSweep={nextSweep}
+          nextCycle={nextCycle}
           throughput={stats.throughputHour}
           completedToday={stats.completedToday}
-          authenticated={state.system.cycle.authenticated}
-          configured={stats.workersConfigured}
           mode={state.system.cycle.mode}
         />
       </FadeIn>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <FadeIn delay={0.02} className="h-full min-w-[82%] snap-start sm:min-w-0">
+        <ActivationBanner railsLinked={state.platforms.length} authenticated={state.system.cycle.authenticated} />
+      </FadeIn>
+
+      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 xl:grid-cols-4">
         <FadeIn delay={0.02}>
           <KpiCard
             label="Today's yield"
@@ -353,14 +355,14 @@ export function Command() {
             accent="#5dffb2"
             spark={sparkEarnings}
             footer={
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
                 <Delta value={stats.todayTrendPct} />
-                vs. yesterday pace
+                vs. yesterday
               </span>
             }
           />
         </FadeIn>
-        <FadeIn delay={0.05}>
+        <FadeIn delay={0.05} className="h-full min-w-[82%] snap-start sm:min-w-0">
           <KpiCard
             label="Surveys completed"
             value={stats.completedToday}
@@ -374,7 +376,7 @@ export function Command() {
             }
           />
         </FadeIn>
-        <FadeIn delay={0.08}>
+        <FadeIn delay={0.08} className="h-full min-w-[82%] snap-start sm:min-w-0">
           <KpiCard
             label="Live throughput"
             value={stats.throughputHour}
@@ -394,7 +396,7 @@ export function Command() {
             </div>
           </KpiCard>
         </FadeIn>
-        <FadeIn delay={0.11}>
+        <FadeIn delay={0.11} className="h-full min-w-[82%] snap-start sm:min-w-0">
           <KpiCard
             label="Ready to claim"
             value={stats.availableToClaim}
@@ -411,7 +413,7 @@ export function Command() {
           >
             <Link
               to="/payouts"
-              className="mt-3 inline-flex items-center gap-1 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-[#ffe7ad] hover:text-amber"
+              className="mt-3 inline-flex items-center gap-1 text-[0.7rem] font-bold uppercase tracking-[0.1em] text-[#ffe7ad] hover:text-amber"
             >
               open payout vault <ArrowUpRight size={10} />
             </Link>
@@ -429,7 +431,7 @@ export function Command() {
                 hint={`Last ${range === '24h' ? '24 hours' : range === '7d' ? '7 days' : '30 days'} · ${num(stats.completedToday)} completed today`}
               />
               <div className="flex items-center gap-2">
-                <span className="hidden items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[#7e93b5] sm:flex">
+                <span className="hidden items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#7e93b5] sm:flex">
                   <span className="live-dot" /> ledger feed
                 </span>
                 <Tabs
@@ -443,7 +445,7 @@ export function Command() {
                 />
               </div>
             </div>
-            <div className="mt-5 h-[232px] w-full">
+            <div className="mt-4 h-[190px] w-full sm:mt-5 sm:h-[232px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 6, left: -18, bottom: 0 }}>
                   <defs>
@@ -458,16 +460,17 @@ export function Command() {
                     dataKey="label"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 9, fill: '#617a9c', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: 10, fill: '#8ea3c2', fontFamily: 'JetBrains Mono' }}
                     interval={range === '24h' ? 3 : Math.floor(chartData.length / 7)}
                     dy={6}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 9, fill: '#617a9c', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: 10, fill: '#8ea3c2', fontFamily: 'JetBrains Mono' }}
                     dx={-4}
                     allowDecimals={false}
+                    domain={[0, Math.max(goal, ...chartData.map((point) => point.completed), 1)]}
                   />
                   <Tooltip content={<ChartTip />} cursor={{ stroke: 'rgba(93,255,178,0.25)', strokeDasharray: '4 4' }} />
                   <ReferenceLine
@@ -475,10 +478,10 @@ export function Command() {
                     stroke="rgba(160,107,255,0.4)"
                     strokeDasharray="4 5"
                     label={{
-                      value: range === '24h' ? '50/hr objective' : '1,000/day objective',
+                      value: range === '24h' ? '50/hr floor' : '1,200/day floor',
                       position: 'insideTopRight',
-                      fill: '#8f7ad6',
-                      fontSize: 9,
+                      fill: '#a995e6',
+                      fontSize: 10,
                       fontFamily: 'JetBrains Mono',
                     }}
                   />
@@ -504,17 +507,17 @@ export function Command() {
               </ResponsiveContainer>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/5 pt-3">
-              <div className="flex items-center gap-1.5 text-[0.6rem] text-[#7e93b5]">
+              <div className="flex items-center gap-1.5 text-[0.7rem] text-[#7e93b5]">
                 <span className="h-1.5 w-3 rounded-full bg-mint" /> surveys completed
               </div>
-              <div className="flex items-center gap-1.5 text-[0.6rem] text-[#7e93b5]">
+              <div className="flex items-center gap-1.5 text-[0.7rem] text-[#7e93b5]">
                 <span className="h-px w-3 border-t border-dashed border-plasma" /> hourly objective
               </div>
               <div className="ml-auto flex items-center gap-4">
-                <span className="text-[0.6rem] text-[#7e93b5]">
+                <span className="text-[0.7rem] text-[#7e93b5]">
                   avg reward <span className="num text-[#cfe0f6]">{money(stats.avgReward)}</span>
                 </span>
-                <span className="text-[0.6rem] text-[#7e93b5]">
+                <span className="text-[0.7rem] text-[#7e93b5]">
                   peak <span className="num text-[#cfe0f6]">{stats.throughputPeak.toFixed(0)}/hr</span>
                 </span>
               </div>
@@ -539,7 +542,7 @@ export function Command() {
             <SectionHeading
               label="Cycle stream"
               title="What the cycle did"
-              hint={`${state.events.length} cycle events · ledger`}
+              hint={`Showing ${Math.min(9, state.events.length)} of ${state.events.length} cycle events`}
               actions={<Badge tone={state.system.cycle.mode === 'live' ? 'mint' : 'amber'}>{state.system.cycle.mode}</Badge>}
             />
             <div className="mt-2 max-h-[310px] flex-1 divide-y divide-white/5 overflow-y-auto pr-1">
@@ -549,7 +552,7 @@ export function Command() {
             </div>
             <Link
               to="/missions"
-              className="mt-2 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.62rem] font-semibold text-[#7e93b5] hover:text-mint"
+              className="mt-auto flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.72rem] font-semibold text-[#7e93b5] hover:text-mint"
             >
               Open full mission feed <ChevronRight size={12} />
             </Link>
@@ -563,7 +566,7 @@ export function Command() {
               title="Claimable balances"
               hint="Official provider payout rails"
               actions={
-                <Link to="/payouts" className="text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8fa5c4] hover:text-mint">
+                <Link to="/payouts" className="text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[#8fa5c4] hover:text-mint">
                   vault
                 </Link>
               }
@@ -580,7 +583,7 @@ export function Command() {
               )}
             </div>
             <div className="mt-2 flex items-center justify-between border-t border-white/5 pt-2.5">
-              <span className="text-[0.6rem] text-[#6f86a8]">Total available</span>
+              <span className="text-[0.7rem] text-[#6f86a8]">Total available</span>
               <span className="num text-[0.8rem] font-semibold text-mint">{money(stats.availableToClaim)}</span>
             </div>
           </Panel>
@@ -595,7 +598,7 @@ export function Command() {
                   <div className="num text-[0.98rem] font-semibold text-[#f0fff9]">
                     {stats.attentionPassRate > 0 ? `${stats.attentionPassRate.toFixed(1)}%` : '—'}
                   </div>
-                  <div className="text-[0.46rem] uppercase tracking-[0.14em] text-[#6f8f88]">attention</div>
+                  <div className="text-[0.64rem] uppercase tracking-[0.14em] text-[#6f8f88]">attention</div>
                 </div>
               </Ring>
             </div>
@@ -606,7 +609,7 @@ export function Command() {
                 { label: 'Avg latency', value: stats.avgLatency > 0 ? `${stats.avgLatency}ms` : '—' },
                 { label: 'Scheduler', value: pct(stats.uptime, 2) },
               ].map((row) => (
-                <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
+                <div key={row.label} className="flex items-center justify-between text-[0.72rem]">
                   <span className="text-[#7e93b5]">{row.label}</span>
                   <span className="num text-[#cfe0f6]">{row.value}</span>
                 </div>
@@ -614,7 +617,7 @@ export function Command() {
             </div>
             <div className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-2.5">
               <ShieldCheck size={11} className="text-mint" />
-              <span className="text-[0.58rem] text-[#7f9a92]">Trap guard, cadence shield, consistency mesh armed</span>
+              <span className="text-[0.68rem] text-[#7f9a92]">Trap guard, cadence shield, consistency mesh armed</span>
             </div>
           </Panel>
         </FadeIn>
@@ -622,7 +625,7 @@ export function Command() {
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
         <FadeIn delay={0.29} className="lg:col-span-7">
-          <Panel className="p-4">
+          <Panel className="flex h-full flex-col p-4">
             <SectionHeading
               label="Mission control"
               title="In-flight completions"
@@ -630,7 +633,7 @@ export function Command() {
               actions={
                 <Link
                   to="/missions"
-                  className="inline-flex items-center gap-1 text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8fa5c4] hover:text-mint"
+                  className="inline-flex items-center gap-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[#8fa5c4] hover:text-mint"
                 >
                   all missions <ChevronRight size={11} />
                 </Link>
@@ -671,7 +674,7 @@ export function Command() {
             </div>
             <Link
               to="/opportunities"
-              className="mt-2 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.62rem] font-semibold text-[#7e93b5] hover:text-mint"
+              className="mt-auto flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.72rem] font-semibold text-[#7e93b5] hover:text-mint"
             >
               Open opportunity radar <ChevronRight size={12} />
             </Link>
@@ -685,20 +688,16 @@ export function Command() {
 function PageHeaderInline({
   title,
   description,
-  nextSweep,
+  nextCycle,
   throughput,
   completedToday,
-  authenticated,
-  configured,
   mode,
 }: {
   title: string
   description: string
-  nextSweep: number
+  nextCycle: string
   throughput: number
   completedToday: number
-  authenticated: number
-  configured: number
   mode: 'dry' | 'live'
 }) {
   return (
@@ -713,26 +712,22 @@ function PageHeaderInline({
         </h1>
         <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">{description}</p>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center gap-2">
+      <div className="flex w-full shrink-0 flex-wrap items-center gap-2 xl:w-auto">
         <div className="flex items-center gap-2 rounded-xl border border-mint/20 bg-mint/[0.05] px-3 py-2">
           <Sparkles size={13} className="text-mint" />
           <div>
             <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">{throughput.toFixed(1)}/hr</div>
-            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">{mode === 'live' ? 'live cycle' : 'dry-run'}</div>
+            <div className="text-[0.7rem] uppercase tracking-[0.13em] text-[#6e8da4]">{mode === 'live' ? 'live cycle' : 'dry-run'}</div>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2">
           <Clock3 size={13} className="text-electric" />
           <div>
-            <div className="num text-[0.7rem] font-semibold text-[#cfe0f6]">next cycle {nextSweep}m</div>
-            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">28 adapters linked</div>
+            <div className="num text-[0.7rem] font-semibold text-[#cfe0f6]">{nextCycle}</div>
+            <div className="text-[0.7rem] uppercase tracking-[0.13em] text-[#6e8da4]">28 adapters linked</div>
           </div>
         </div>
-        <div className="hidden h-[34px] items-center gap-1.5 rounded-xl border border-white/8 bg-white/[0.02] px-3 xl:flex">
-          <Bot size={13} className="text-plasma" />
-          <span className="font-mono text-[0.64rem] text-[#b9cbe5]">{authenticated} auth / {configured} configured</span>
-        </div>
-        <div className="flex h-[34px] items-center gap-1.5 rounded-xl border border-white/8 bg-white/[0.02] px-3">
+        <div className="hidden h-[34px] items-center gap-1.5 rounded-xl border border-white/8 bg-white/[0.02] px-3 sm:flex">
           <TrendingUp size={13} className="text-mint" />
           <span className="font-mono text-[0.64rem] text-[#b9cbe5]">{num(completedToday)} today</span>
         </div>

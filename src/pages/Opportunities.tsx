@@ -30,7 +30,8 @@ import {
   StatusDot,
   Tabs,
 } from '../components/ui'
-import { cn, money, num, timeAgo } from '../lib/format'
+import { cn, cycleLabel, money, num, timeAgo } from '../lib/format'
+import { EmptyState } from '../components/EmptyState'
 import { useLocalSetting } from '../lib/useLocalSetting'
 import { useData, useNow } from '../lib/store'
 import { useModalFocus } from '../lib/useModalFocus'
@@ -114,7 +115,7 @@ function OpportunityDetail({
               { label: 'Expires', value: `${expiring}m`, tone: '#ffd166' },
             ].map((item) => (
               <div key={item.label} className="panel-flat px-3 py-2.5">
-                <div className="text-[0.52rem] uppercase tracking-[0.13em] text-[#7e93b5]">{item.label}</div>
+                <div className="text-[0.72rem] uppercase tracking-[0.13em] text-[#7e93b5]">{item.label}</div>
                 <div className="num mt-1 text-[0.88rem] font-semibold" style={{ color: item.tone }}>
                   {item.value}
                 </div>
@@ -136,7 +137,7 @@ function OpportunityDetail({
               <Ring value={opportunity.fit} size={86} stroke={5} color="#5dffb2">
                 <div className="text-center">
                   <div className="num text-[1.05rem] font-semibold text-[#effff9]">{opportunity.fit}</div>
-                  <div className="text-[0.44rem] uppercase tracking-[0.14em] text-[#6f8f88]">fit</div>
+                  <div className="text-[0.72rem] uppercase tracking-[0.14em] text-[#6f8f88]">fit</div>
                 </div>
               </Ring>
               <div className="flex-1 space-y-2.5">
@@ -146,7 +147,7 @@ function OpportunityDetail({
                   { label: 'Competition', value: Math.max(48, opportunity.score - 18) },
                 ].map((row) => (
                   <div key={row.label}>
-                    <div className="flex items-center justify-between text-[0.6rem]">
+                    <div className="flex items-center justify-between text-[0.7rem]">
                       <span className="text-[#7e93b5]">{row.label}</span>
                       <span className="num text-[#cfe0f6]">{row.value}</span>
                     </div>
@@ -172,7 +173,7 @@ function OpportunityDetail({
                     <span className="text-[0.66rem] text-[#8ea3c2]">{row.label}</span>
                     <span className="text-[0.66rem] font-semibold text-[#d9e8fb]">{row.value}</span>
                   </div>
-                  <div className="mt-0.5 text-[0.6rem] leading-relaxed text-[#7e93b5]">{row.detail}</div>
+                  <div className="mt-0.5 text-[0.7rem] leading-relaxed text-[#7e93b5]">{row.detail}</div>
                 </div>
               </div>
             ))}
@@ -206,7 +207,7 @@ function OpportunityDetail({
               </a>
             )}
           </div>
-          <p className="mt-2 text-center text-[0.55rem] text-[#6f86a8]">
+          <p className="mt-2 text-center text-[0.64rem] text-[#6f86a8]">
             Static hub: copies a dispatch request; the bot cycle performs the claim
           </p>
         </motion.aside>
@@ -253,7 +254,9 @@ export function Opportunities() {
   const expiringSoon = state.opportunities.filter(
     (o) => new Date(o.expiresAt).getTime() - now < 25 * 60_000,
   ).length
-  const nextSweep = Math.max(0, Math.ceil((new Date(state.system.nextSweep).getTime() - now) / 60000))
+  const nextCycle = cycleLabel(state.system.nextSweep, state.system.cycle.authenticated, now)
+  const filtersActive = platformId !== 'all' || category !== 'all' || query.trim().length > 0
+  const hasSignals = state.opportunities.length > 0
 
   const clearPlatform = () => {
     const next = new URLSearchParams(params)
@@ -331,7 +334,7 @@ export function Opportunities() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.35rem] font-semibold text-[#f0f7ff]">{item.value}</div>
-                  <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.68rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -353,19 +356,22 @@ export function Opportunities() {
                 <SectionHeading
                   label="Live queue"
                   title="Ranked opportunity feed"
-                  hint={`${filtered.length} of ${state.opportunities.length} signals · sorted by fit`}
+                  hint={hasSignals ? `${filtered.length} of ${state.opportunities.length} signals · sorted by fit` : 'No signals indexed · awaiting first live cycle'}
                 />
-                <Tabs
-                  value={status}
-                  onChange={setStatus}
-                  tabs={[
-                    { value: 'all', label: 'All', count: statusCounts.all },
-                    { value: 'queued', label: 'Queued', count: statusCounts.queued },
-                    { value: 'assigned', label: 'Assigned', count: statusCounts.assigned },
-                    { value: 'running', label: 'Running', count: statusCounts.running },
-                  ]}
-                />
+                {hasSignals && (
+                  <Tabs
+                    value={status}
+                    onChange={setStatus}
+                    tabs={[
+                      { value: 'all', label: 'All', count: statusCounts.all },
+                      { value: 'queued', label: 'Queued', count: statusCounts.queued },
+                      { value: 'assigned', label: 'Assigned', count: statusCounts.assigned },
+                      { value: 'running', label: 'Running', count: statusCounts.running },
+                    ]}
+                  />
+                )}
               </div>
+              {hasSignals && (
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <div className="flex flex-1 items-center gap-2 rounded-xl border border-white/8 bg-[#070d16]/70 px-3 py-2">
                   <Search size={13} className="text-[#6f86a8]" />
@@ -411,7 +417,7 @@ export function Opportunities() {
                       </option>
                     ))}
                   </select>
-                  {(platformId !== 'all' || category !== 'all' || query) && (
+                  {filtersActive && (
                     <button
                       type="button"
                       onClick={() => {
@@ -427,8 +433,10 @@ export function Opportunities() {
                   )}
                 </div>
               </div>
+              )}
             </div>
 
+            {filtered.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse">
                 <thead>
@@ -475,7 +483,7 @@ export function Opportunities() {
                               <div className="max-w-[250px] truncate text-[0.72rem] font-semibold text-[#d3e2f6]">
                                 {o.title}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1.5 text-[0.55rem] text-[#7e93b5]">
+                              <div className="mt-0.5 flex items-center gap-1.5 text-[0.64rem] text-[#7e93b5]">
                                 <span>{o.category}</span>
                                 <span>·</span>
                                 <span>{o.minutes} min</span>
@@ -487,18 +495,18 @@ export function Opportunities() {
                         </td>
                         <td className="px-4 py-3">
                           <div className="text-[0.66rem] text-[#a9bdd8]">{platform?.name}</div>
-                          <div className="mt-0.5 flex items-center gap-1 text-[0.54rem] text-[#7e93b5]">
+                          <div className="mt-0.5 flex items-center gap-1 text-[0.64rem] text-[#7e93b5]">
                             <StatusDot tone={platform?.authState === 'authenticated' ? 'mint' : 'electric'} />
                             <span className="max-w-[130px] truncate">{platform?.focus}</span>
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="num text-[0.74rem] font-semibold text-mint">{money(o.reward)}</div>
-                          <div className="text-[0.52rem] text-[#7e93b5]">{o.attentionChecks} checks</div>
+                          <div className="text-[0.72rem] text-[#7e93b5]">{o.attentionChecks} checks</div>
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="num text-[0.68rem] text-[#c8d8ed]">{minutesLeft}m</div>
-                          <div className="text-[0.52rem] text-[#7e93b5]">to expiry</div>
+                          <div className="text-[0.72rem] text-[#7e93b5]">to expiry</div>
                         </td>
                         <td className="px-4 py-3">
                           <div className="mx-auto w-[58px]">
@@ -515,8 +523,8 @@ export function Opportunities() {
                           <Badge tone={statusTone[o.status]}>{o.status}</Badge>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <div className="font-mono text-[0.6rem] text-[#a9bdd8]">{o.workerId ?? '—'}</div>
-                          <div className="text-[0.52rem] text-[#7e93b5]">{o.workerId ? 'route locked' : 'open'}</div>
+                          <div className="font-mono text-[0.7rem] text-[#a9bdd8]">{o.workerId ?? '—'}</div>
+                          <div className="text-[0.72rem] text-[#7e93b5]">{o.workerId ? 'route locked' : 'open'}</div>
                         </td>
                       </tr>
                     )
@@ -524,19 +532,43 @@ export function Opportunities() {
                 </tbody>
               </table>
             </div>
+            )}
             {filtered.length === 0 && (
-              <div className="px-4 py-14 text-center">
-                <Radar size={22} className="mx-auto text-[#6f86a8]" />
-                <div className="mt-2 text-[0.78rem] font-semibold text-[#a9bdd8]">No opportunities match this filter.</div>
-                <div className="mt-1 text-[0.66rem] text-[#7e93b5]">The next live cycle will add new signals.</div>
-              </div>
+              <EmptyState
+                icon={hasSignals ? Filter : Radar}
+                title={hasSignals ? 'No opportunities match this filter.' : 'No signals indexed yet.'}
+                body={
+                  hasSignals
+                    ? 'Clear the filters to return to the full ranked feed.'
+                    : 'The 28 adapters are linked. Authenticate a session, then wait for the next 30-minute cycle to populate the feed.'
+                }
+                action={
+                  hasSignals ? (
+                    <button
+                      type="button"
+                      className="button-ghost"
+                      onClick={() => {
+                        setCategory('all')
+                        setQuery('')
+                        clearPlatform()
+                      }}
+                    >
+                      Clear filters
+                    </button>
+                  ) : (
+                    <Link to="/setup" className="button-primary">
+                      <Radar size={13} /> Connect session
+                    </Link>
+                  )
+                }
+              />
             )}
             <div className="flex items-center justify-between border-t border-white/5 px-4 py-2.5">
-              <span className="text-[0.58rem] text-[#7e93b5]">
-                Showing {Math.min(24, filtered.length)} · dedupe and expiring filters applied
+              <span className="text-[0.68rem] text-[#7e93b5]">
+                {hasSignals ? `Showing ${Math.min(24, filtered.length)} · dedupe and expiring filters applied` : 'No signals indexed yet'}
               </span>
-              <span className="flex items-center gap-1.5 text-[0.58rem] text-[#6f86a8]">
-                <span className="live-dot" /> next cycle in {nextSweep}m
+              <span className="flex items-center gap-1.5 text-[0.68rem] text-[#6f86a8]">
+                <span className="live-dot" /> {hasSignals ? nextCycle : `${state.platforms.length} adapters linked`}
               </span>
             </div>
           </Panel>
@@ -547,10 +579,10 @@ export function Opportunities() {
             <Panel className="p-4">
               <SectionHeading label="Cycle geometry" title="Discovery cadence" hint="30-minute bot cycle" />
               <div className="mt-4 flex items-center gap-4">
-                <Ring value={state.system.cycle.selfChecks.length === 0 ? 0 : (state.system.cycle.selfChecks.filter((check) => check.pass).length / state.system.cycle.selfChecks.length) * 100} size={88} stroke={5} color="#3db7ff">
+                <Ring value={state.system.cycle.authenticated > 0 ? 100 : 0} size={88} stroke={5} color="#3db7ff">
                   <div className="text-center">
-                    <div className="num text-[0.98rem] font-semibold text-[#eff8ff]">28</div>
-                    <div className="text-[0.44rem] uppercase tracking-[0.14em] text-[#6f86a8]">rails</div>
+                    <div className="num text-[0.98rem] font-semibold text-[#eff8ff]">{state.system.cycle.authenticated}</div>
+                    <div className="text-[0.72rem] uppercase tracking-[0.14em] text-[#6f86a8]">auth</div>
                   </div>
                 </Ring>
                 <div className="flex-1 space-y-2">
@@ -560,7 +592,7 @@ export function Opportunities() {
                     { label: 'Dedupe mode', value: 'on' },
                     { label: 'Listing lag', value: state.opportunities.length > 0 ? 'live' : '—' },
                   ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
+                    <div key={row.label} className="flex items-center justify-between text-[0.72rem]">
                       <span className="text-[#7e93b5]">{row.label}</span>
                       <span className="num text-[#d3e2f6]">{row.value}</span>
                     </div>
@@ -572,7 +604,7 @@ export function Opportunities() {
                   <Sparkles size={12} className="text-mint" />
                   <span className="text-[0.64rem] font-semibold text-[#c9ffe4]">Dry-run now, live on session</span>
                 </div>
-                <p className="mt-1 text-[0.6rem] leading-relaxed text-[#7f9a92]">
+                <p className="mt-1 text-[0.7rem] leading-relaxed text-[#7f9a92]">
                   {state.system.cycle.authenticated === 0
                     ? 'Add one storage-state session and the next cycle rotates across any rails you authenticate.'
                     : 'The live cycle rotates across authenticated rails. No agent waits on a dry rail.'}
@@ -607,7 +639,7 @@ export function Opportunities() {
                   </div>
                   <div className="flex-1 space-y-1.5">
                     {state.categoryShare.slice(0, 5).map((entry) => (
-                      <div key={entry.name} className="flex items-center gap-1.5 text-[0.58rem]">
+                      <div key={entry.name} className="flex items-center gap-1.5 text-[0.68rem]">
                         <span className="h-1.5 w-1.5 rounded-full" style={{ background: entry.color }} />
                         <span className="flex-1 text-[#8ea3c2]">{entry.name}</span>
                         <span className="num text-[#cfe0f6]">{entry.value}%</span>
@@ -619,7 +651,7 @@ export function Opportunities() {
                 <div className="mt-2 flex h-[124px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015] text-center">
                   <div>
                     <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No category data yet</div>
-                    <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">Populates from discovered opportunities.</div>
+                    <div className="mt-0.5 text-[0.66rem] text-[#7e93b5]">Populates from discovered opportunities.</div>
                   </div>
                 </div>
               )}
@@ -637,15 +669,15 @@ export function Opportunities() {
                   ['Profile match', 'hard screeners filtered', 'mint'],
                 ].map(([label, value, tone]) => (
                   <div key={label} className="flex items-center justify-between rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2">
-                    <span className="flex items-center gap-1.5 text-[0.62rem] text-[#8ea3c2]">
+                    <span className="flex items-center gap-1.5 text-[0.72rem] text-[#8ea3c2]">
                       <StatusDot tone={tone} />
                       {label}
                     </span>
-                    <span className="text-[0.6rem] font-semibold text-[#d3e2f6]">{value}</span>
+                    <span className="text-[0.7rem] font-semibold text-[#d3e2f6]">{value}</span>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.58rem]">
+              <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.68rem]">
                 <span className="text-[#7e93b5]">Queue depth</span>
                 <span className="num text-mint">{num(statusCounts.queued)} queued now</span>
               </div>

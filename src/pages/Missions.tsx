@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Badge,
   FadeIn,
@@ -24,8 +25,9 @@ import {
   StatusDot,
   Tabs,
 } from '../components/ui'
+import { EmptyState } from '../components/EmptyState'
 import { BOT_WORKFLOW_URL } from '../lib/config'
-import { cn, money, num, pct, statusTone, timeAgo } from '../lib/format'
+import { cn, cycleLabel, money, num, pct, statusTone, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import type { Mission, Platform } from '../lib/types'
 
@@ -59,16 +61,16 @@ function MissionCard({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone={mission.status === 'completing' ? 'electric' : 'mint'}>{mission.status}</Badge>
-              <span className="font-mono text-[0.56rem] text-[#7e93b5]">{mission.id}</span>
+              <span className="font-mono text-[0.66rem] text-[#7e93b5]">{mission.id}</span>
             </div>
             <div className="mt-1.5 truncate text-[0.78rem] font-semibold text-[#d8e7fb]">{mission.title}</div>
-            <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">
+            <div className="mt-0.5 text-[0.68rem] text-[#7e93b5]">
               {platform?.name} · {mission.category} · {mission.minutes}m elapsed
             </div>
           </div>
           <div className="text-right">
             <div className="num text-[0.82rem] font-semibold text-mint">{money(mission.reward)}</div>
-            <div className="mt-0.5 flex items-center justify-end gap-1 font-mono text-[0.54rem] text-[#6f86a8]">
+            <div className="mt-0.5 flex items-center justify-end gap-1 font-mono text-[0.64rem] text-[#6f86a8]">
               <Bot size={9} /> {mission.workerId}
             </div>
           </div>
@@ -87,18 +89,18 @@ function MissionCard({
               />
             ))}
           </div>
-          <span className="num shrink-0 text-[0.56rem] text-[#7e93b5]">{Math.round(progress)}%</span>
+          <span className="num shrink-0 text-[0.66rem] text-[#7e93b5]">{Math.round(progress)}%</span>
         </div>
 
         <div className="mt-2.5 flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[0.6rem] text-[#8ea3c2]">
+          <span className="flex items-center gap-1.5 text-[0.7rem] text-[#8ea3c2]">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-electric" />
             </span>
             {activeStep?.label ?? 'Reward confirmation'}
           </span>
-          <span className="flex items-center gap-1 text-[0.58rem] text-[#7e93b5]">
+          <span className="flex items-center gap-1 text-[0.68rem] text-[#7e93b5]">
             <ShieldCheck size={10} className="text-mint" /> {mission.attentionPassed}/{mission.attentionTotal} checks
             <ChevronDown size={11} className={cn('ml-1 transition-transform', expanded && 'rotate-180')} />
           </span>
@@ -128,13 +130,13 @@ function MissionCard({
                   <div className="min-w-0">
                     <div
                       className={cn(
-                        'text-[0.62rem] font-semibold',
+                        'text-[0.72rem] font-semibold',
                         i <= mission.step ? 'text-[#cfe0f6]' : 'text-[#7e93b5]',
                       )}
                     >
                       {step.label}
                     </div>
-                    <div className="text-[0.55rem] text-[#5c7394]">{step.detail}</div>
+                    <div className="text-[0.64rem] text-[#5c7394]">{step.detail}</div>
                   </div>
                 </div>
               ))}
@@ -146,7 +148,7 @@ function MissionCard({
                   <Ring value={mission.confidence} size={68} stroke={4} color="#5dffb2">
                     <span className="num text-[0.72rem] font-semibold text-[#effff9]">{mission.confidence.toFixed(1)}</span>
                   </Ring>
-                  <div className="space-y-1.5 text-[0.58rem]">
+                  <div className="space-y-1.5 text-[0.68rem]">
                     <div className="flex items-center gap-1.5 text-[#8ea3c2]">
                       <ScanFace size={10} className="text-mint" /> Cadence entropy locked
                     </div>
@@ -161,12 +163,12 @@ function MissionCard({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="panel-flat px-2.5 py-2">
-                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">Started</div>
-                  <div className="num mt-0.5 text-[0.62rem] text-[#cfe0f6]">{timeAgo(mission.startedAt)}</div>
+                  <div className="text-[0.7rem] uppercase tracking-[0.12em] text-[#7e93b5]">Started</div>
+                  <div className="num mt-0.5 text-[0.72rem] text-[#cfe0f6]">{timeAgo(mission.startedAt)}</div>
                 </div>
                 <div className="panel-flat px-2.5 py-2">
-                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">Thread</div>
-                  <div className="num mt-0.5 text-[0.62rem] text-[#cfe0f6]">T-{mission.workerId.slice(-2)}·04</div>
+                  <div className="text-[0.7rem] uppercase tracking-[0.12em] text-[#7e93b5]">Thread</div>
+                  <div className="num mt-0.5 text-[0.72rem] text-[#cfe0f6]">T-{mission.workerId.slice(-2)}·04</div>
                 </div>
               </div>
             </div>
@@ -195,7 +197,7 @@ export function Missions() {
   const captchaBlocks = state.events.filter((event) => /captcha/i.test(event.message)).length
   const manualReviews = state.events.filter((event) => /manual review|manual-review|reviewed manually/i.test(event.message)).length
   const sessionRetries = state.events.filter((event) => /retry|retries|retrying/i.test(event.message)).length
-  const nextSweep = Math.max(0, Math.ceil((new Date(state.system.nextSweep).getTime() - now) / 60000))
+  const nextCycle = cycleLabel(state.system.nextSweep, state.system.cycle.authenticated, now)
 
   return (
     <div className="space-y-5">
@@ -220,7 +222,7 @@ export function Missions() {
               <Rocket size={13} className="text-mint" />
               <div>
                 <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">{active.length} in flight</div>
-                <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">0 waiting</div>
+                <div className="text-[0.7rem] uppercase tracking-[0.13em] text-[#6e8da4]">0 waiting</div>
               </div>
             </div>
             <a href={BOT_WORKFLOW_URL} target="_blank" rel="noreferrer noopener" className="button-ghost">
@@ -246,7 +248,7 @@ export function Missions() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.35rem] font-semibold text-[#f0f7ff]">{item.value}</div>
-                  <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.68rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -275,8 +277,8 @@ export function Missions() {
                   { value: 'history', label: 'History', count: history.length },
                 ]}
               />
-              <div className="flex items-center gap-2 text-[0.58rem] text-[#6f86a8]">
-                <span className="live-dot" /> next cycle in {nextSweep}m
+              <div className="flex items-center gap-2 text-[0.68rem] text-[#6f86a8]">
+                <span className="live-dot" /> {nextCycle}
               </div>
             </div>
 
@@ -314,7 +316,7 @@ export function Missions() {
                               <div className="max-w-[230px] truncate text-[0.7rem] font-semibold text-[#d3e2f6]">
                                 {mission.title}
                               </div>
-                              <div className="mt-0.5 font-mono text-[0.54rem] text-[#7e93b5]">{mission.id}</div>
+                              <div className="mt-0.5 font-mono text-[0.64rem] text-[#7e93b5]">{mission.id}</div>
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
@@ -322,17 +324,17 @@ export function Missions() {
                                 <span className="text-[0.64rem] text-[#a9bdd8]">{platform?.name}</span>
                               </div>
                             </td>
-                            <td className="px-4 py-3 font-mono text-[0.6rem] text-[#8ea3c2]">{mission.workerId}</td>
+                            <td className="px-4 py-3 font-mono text-[0.7rem] text-[#8ea3c2]">{mission.workerId}</td>
                             <td className="px-4 py-3 num text-[0.7rem] font-semibold text-mint">{money(mission.reward)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-1.5">
-                                <span className="num text-[0.6rem] text-[#cfe0f6]">{mission.confidence.toFixed(1)}</span>
+                                <span className="num text-[0.7rem] text-[#cfe0f6]">{mission.confidence.toFixed(1)}</span>
                                 <div className="w-10">
                                   <Progress value={mission.confidence} height={3} />
                                 </div>
                               </div>
                             </td>
-                            <td className="px-4 py-3 text-[0.58rem] text-[#7e93b5]">
+                            <td className="px-4 py-3 text-[0.68rem] text-[#7e93b5]">
                               {mission.completedAt ? timeAgo(mission.completedAt, now) : '—'}
                             </td>
                             <td className="px-4 py-3">
@@ -346,14 +348,23 @@ export function Missions() {
                     </tbody>
                   </table>
                 </div>
-                <div className="px-4 py-2.5 text-[0.58rem] text-[#7e93b5]">
+                <div className="px-4 py-2.5 text-[0.68rem] text-[#7e93b5]">
                   {history.length} completed missions · all entries sourced from the live event ledger
                 </div>
               </Panel>
             )}
             {tab === 'active' && active.length === 0 && (
-              <Panel className="p-10 text-center text-[#8ea3c2]">
-                No missions in flight. Add an authenticated storage state so the next live cycle can claim work.
+              <Panel className="p-4">
+                <EmptyState
+                  icon={Rocket}
+                  title="No missions in flight."
+                  body="Add an authenticated storage state and the next live cycle will claim the highest-fit work."
+                  action={
+                    <Link to="/setup" className="button-primary">
+                      Connect session
+                    </Link>
+                  }
+                />
               </Panel>
             )}
           </div>
@@ -374,12 +385,12 @@ export function Missions() {
                   ['07', 'Reward confirmation', 'Posted to the platform ledger'],
                 ].map(([n, label, detail]) => (
                   <div key={n} className="flex gap-2.5">
-                    <span className="num mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border border-mint/20 bg-mint/[0.06] text-[0.52rem] text-mint">
+                    <span className="num mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border border-mint/20 bg-mint/[0.06] text-[0.72rem] text-mint">
                       {n}
                     </span>
                     <div>
                       <div className="text-[0.64rem] font-semibold text-[#cdddf2]">{label}</div>
-                      <div className="text-[0.55rem] leading-relaxed text-[#7e93b5]">{detail}</div>
+                      <div className="text-[0.64rem] leading-relaxed text-[#7e93b5]">{detail}</div>
                     </div>
                   </div>
                 ))}
@@ -397,7 +408,7 @@ export function Missions() {
                   { label: 'Completion trust', value: state.profile.completionTrust, color: '#a06bff' },
                 ].map((row) => (
                   <div key={row.label}>
-                    <div className="flex items-center justify-between text-[0.62rem]">
+                    <div className="flex items-center justify-between text-[0.72rem]">
                       <span className="text-[#8ea3c2]">{row.label}</span>
                       <span className="num text-[#d3e2f6]">{row.value > 0 ? pct(row.value) : '—'}</span>
                     </div>
@@ -405,7 +416,7 @@ export function Missions() {
                   </div>
                 ))}
                 {state.stats.completedLifetime === 0 && (
-                  <div className="text-[0.56rem] text-[#7e93b5]">
+                  <div className="text-[0.66rem] text-[#7e93b5]">
                     No sessions yet — quality values populate from real completions.
                   </div>
                 )}
@@ -418,7 +429,7 @@ export function Missions() {
                   { label: 'Session retries', value: num(sessionRetries) },
                 ].map((item) => (
                   <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2">
-                    <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
+                    <div className="text-[0.7rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
                     <div className="num mt-0.5 text-[0.72rem] text-[#d3e2f6]">{item.value}</div>
                   </div>
                 ))}
@@ -434,10 +445,10 @@ export function Missions() {
                   { icon: Bot, label: 'Active agents', value: `${state.stats.workersOnline}/${state.stats.workersConfigured}` },
                   { icon: Timer, label: 'Avg mission time', value: `${state.stats.avgMinutes}m` },
                   { icon: Gauge, label: 'Throughput', value: `${state.stats.throughputHour.toFixed(1)}/hr` },
-                  { icon: Clock3, label: 'Next cycle', value: `${nextSweep}m` },
+                  { icon: Clock3, label: 'Next cycle', value: nextCycle },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-[0.62rem] text-[#8ea3c2]">
+                    <span className="flex items-center gap-2 text-[0.72rem] text-[#8ea3c2]">
                       <row.icon size={11} className="text-[#6f86a8]" /> {row.label}
                     </span>
                     <span className="num text-[0.64rem] text-[#d3e2f6]">{row.value}</span>
@@ -446,7 +457,7 @@ export function Missions() {
               </div>
               <div className="mt-3 flex items-center gap-1.5 border-t border-white/5 pt-2.5">
                 <StatusDot tone="mint" pulse />
-                <span className="text-[0.58rem] text-[#7f9a92]">
+                <span className="text-[0.68rem] text-[#7f9a92]">
                   {state.system.status.toUpperCase()} · {state.system.cycle.authenticated} authenticated · {state.system.cycle.mode}
                 </span>
               </div>

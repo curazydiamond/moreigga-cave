@@ -107,3 +107,15 @@ export function statusTone(status: string) {
       return 'steel'
   }
 }
+
+
+export function cycleMinutes(iso: string, authenticated: number, now = Date.now()): number | null {
+  if (authenticated === 0) return null
+  return Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 60_000))
+}
+
+export function cycleLabel(iso: string, authenticated: number, now = Date.now()): string {
+  if (authenticated === 0) return 'waiting for session'
+  const minutes = cycleMinutes(iso, authenticated, now)
+  return minutes === null || minutes <= 0 ? 'cycle due' : `next cycle in ${minutes}m`
+}
