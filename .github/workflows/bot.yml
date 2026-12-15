@@ -83,7 +83,7 @@ jobs:
           # Rebase before every push attempt so the bot never force-pushes or
           # overwrites a human commit. A conflicted rebase is aborted and retried.
           for attempt in 1 2 3; do
-            if ! git pull --rebase origin main; then
+            if ! git pull --rebase -X theirs origin main; then
               echo "Rebase attempt ${attempt} failed; aborting and retrying"
               git rebase --abort || true
               if [ "${attempt}" -eq 3 ]; then

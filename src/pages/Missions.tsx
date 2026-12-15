@@ -25,7 +25,7 @@ import {
   Tabs,
 } from '../components/ui'
 import { BOT_WORKFLOW_URL } from '../lib/config'
-import { cn, money, num, pct, timeAgo } from '../lib/format'
+import { cn, money, num, pct, statusTone, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import type { Mission, Platform } from '../lib/types'
 
@@ -336,7 +336,7 @@ export function Missions() {
                               {mission.completedAt ? timeAgo(mission.completedAt, now) : '—'}
                             </td>
                             <td className="px-4 py-3">
-                              <Badge tone={mission.status === 'disqualified' ? 'coral' : mission.status === 'pending' ? 'amber' : 'mint'}>
+                              <Badge tone={statusTone(mission.status)}>
                                 {mission.status}
                               </Badge>
                             </td>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { RefreshCw } from 'lucide-react'
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { CaveBackground } from './components/CaveBackground'
 import { CaveMark } from './components/CaveMark'
@@ -16,26 +16,6 @@ const Analytics = lazy(() => import('./pages/Analytics').then((module) => ({ def
 const Fleet = lazy(() => import('./pages/Fleet').then((module) => ({ default: module.Fleet })))
 const Profile = lazy(() => import('./pages/Profile').then((module) => ({ default: module.Profile })))
 
-function RouteFallback() {
-  return (
-    <div className="space-y-4">
-      <div className="panel h-28 animate-pulse p-5">
-        <div className="h-2 w-28 rounded bg-white/10" />
-        <div className="mt-4 h-5 w-64 rounded bg-white/10" />
-        <div className="mt-3 h-2 w-96 max-w-full rounded bg-white/5" />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="panel h-24 animate-pulse p-4">
-            <div className="h-2 w-20 rounded bg-white/10" />
-            <div className="mt-3 h-6 w-28 rounded bg-white/10" />
-          </div>
-        ))}
-      </div>
-      <div className="panel h-72 animate-pulse" />
-    </div>
-  )
-}
 
 function BootGate() {
   const { state, loading, error, refresh, refreshing } = useData()
@@ -78,8 +58,7 @@ function BootGate() {
 
   return (
     <HashRouter>
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
+      <Routes>
         <Route element={<Layout />}>
           <Route index element={<Command />} />
           <Route path="opportunities" element={<Opportunities />} />
@@ -105,8 +84,7 @@ function BootGate() {
             }
           />
           </Route>
-        </Routes>
-      </Suspense>
+      </Routes>
     </HashRouter>
   )
 }

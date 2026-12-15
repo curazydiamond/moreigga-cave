@@ -15,13 +15,14 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { clock, cn, money, pct, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import { useModalFocus } from '../lib/useModalFocus'
 import { CaveBackground } from './CaveBackground'
 import { CaveMark } from './CaveMark'
+import { RouteFallback } from './RouteFallback'
 import { Progress, StatusDot } from './ui'
 
 const navGroups = [
@@ -448,6 +449,11 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
   )
 }
 
+function LedgerAge({ iso }: { iso: string }) {
+  const now = useNow(30_000)
+  return <>{timeAgo(iso, now)}</>
+}
+
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -536,7 +542,9 @@ export function Layout() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <Outlet />
+                  <Suspense fallback={<RouteFallback />}>
+                    <Outlet />
+                  </Suspense>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -544,8 +552,10 @@ export function Layout() {
               <span>MOREIGGA CAVE · AUTONOMOUS RESEARCH OPERATIONS</span>
               <span className="font-mono normal-case tracking-normal">
                 {state
-                  ? `${state.system.cycle.authenticated} AUTHENTICATED · ${state.stats.workersConfigured} CONFIGURED · ${source === 'remote' ? 'REMOTE' : 'BUNDLED'} LEDGER · ${timeAgo(state.system.lastSync)} · ${state.system.cycle.mode.toUpperCase()}`
+                  ? `${state.system.cycle.authenticated} AUTHENTICATED · ${state.stats.workersConfigured} CONFIGURED · ${source === 'remote' ? 'REMOTE' : 'BUNDLED'} LEDGER · `
                   : 'LEDGER SYNC'}
+                {state && <LedgerAge iso={state.system.lastSync} />}
+                {state && ` · ${state.system.cycle.mode.toUpperCase()}`}
               </span>
             </footer>
           </main>
