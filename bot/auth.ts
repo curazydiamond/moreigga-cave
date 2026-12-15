@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { PLATFORMS } from '../scripts/registry.ts'
 
 export interface StorageState {
@@ -45,7 +46,8 @@ function isOrigin(value: unknown): value is Record<string, unknown> {
 
 function parseStorageState(raw: string, source: string): StorageState | null {
   try {
-    const parsed = JSON.parse(raw) as { cookies?: unknown; origins?: unknown }
+    const json = raw.startsWith('gz:') ? gunzipSync(Buffer.from(raw.slice(3), 'base64')).toString('utf8') : raw
+    const parsed = JSON.parse(json) as { cookies?: unknown; origins?: unknown }
     if (!Array.isArray(parsed.cookies)) return null
     if (parsed.origins !== undefined && !Array.isArray(parsed.origins)) return null
     const cookies = parsed.cookies.filter(isCookie)

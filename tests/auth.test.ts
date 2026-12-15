@@ -1,4 +1,5 @@
 import { mkdirSync, rmSync, rmdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   getAuthenticatedPlatformIds,
@@ -65,6 +66,15 @@ describe('storage state parsing', () => {
       cookies: [{ name: 'session', value: 'abc' }],
     })
     expect(readStorageState('prolific')).toBeNull()
+  })
+
+  it('accepts gzip-compressed session payloads', () => {
+    const compressed = `gz:${gzipSync(Buffer.from(validState)).toString('base64')}`
+    process.env[sessionEnvKey('prolific')] = compressed
+
+    const state = readStorageState('prolific')
+    expect(state?.cookies).toHaveLength(1)
+    expect(hasAuthenticatedSession('prolific')).toBe(true)
   })
 
   it('drops invalid origins while preserving valid cookies', () => {
