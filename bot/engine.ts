@@ -237,7 +237,7 @@ interface Listing {
 }
 
 async function discover(page: Page, adapter: PlatformAdapter): Promise<Listing[]> {
-  await page.goto(adapter.discovery.url, { waitUntil: 'domcontentloaded', timeout: 45000 })
+  const response = await page.goto(adapter.discovery.url, { waitUntil: 'domcontentloaded', timeout: 45000 })
   await page.waitForTimeout(1800)
 
   if (adapter.listingMode === 'survey-buttons') {
@@ -246,6 +246,10 @@ async function discover(page: Page, adapter: PlatformAdapter): Promise<Listing[]
       if (count > 0) break
       await page.waitForTimeout(1000)
     }
+    const startCount = await page.getByRole('button', { name: /^start survey$/i }).count().catch(() => 0)
+    const petCount = await page.locator('input[name="Pets"]').count().catch(() => 0)
+    const preview = (await bodyText(page)).replace(/\s+/g, ' ').slice(0, 180)
+    console.log(`[discover] ${adapter.id} status=${response?.status() ?? 'n/a'} url=${page.url()} start=${startCount} pets=${petCount} body=${preview}`)
     return page.evaluate(() => {
       const buttons = Array.from(document.querySelectorAll('button')).filter(
         (button) =>
