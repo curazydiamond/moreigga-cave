@@ -5,5 +5,14 @@
   "opportunities": [],
   "payouts": [],
   "events": [],
-  "platformMeta": {}
+  "platformMeta": {
+    "survey-junkie": {
+      "lastSync": "2026-12-15T16:11:40.146Z",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "approvalRate": 0,
+      "surveysToday": 0
+    }
+  }
 }
