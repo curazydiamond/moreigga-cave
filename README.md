@@ -25,7 +25,7 @@ The value must be a JSON storage state such as:
 { "cookies": [{ "name": "...", "value": "...", "domain": "...", "path": "/" }], "origins": [] }
 ```
 
-`cookies` must contain at least one valid cookie (`name`, `value`, `domain`, `path`); `origins` is optional and, if present, must be an array. Do not commit session cookies. With one or more valid sessions, the next cycle runs live. In Actions, live runs also need repository variable `MOREIGGA_LIVE=true`, which installs Playwright Chromium; the variable gates the browser install, not the mode (session count determines the mode). If a session exists but the variable is unset, Playwright cannot launch Chromium and the cycle records a `live-cycle` failure.
+`cookies` must contain at least one valid cookie (`name`, `value`, `domain`, `path`); `origins` is optional and, if present, must be an array. Do not commit session cookies. To capture one locally, run `npm run session -- <platform-id>`; the helper opens a headed browser, waits for you to log in and press Enter, then writes `.sessions/<id>.json`. The Setup page lists every platform ID and copies its secret name. With one or more valid sessions, the next cycle runs live. In Actions, live runs also need repository variable `MOREIGGA_LIVE=true`, which installs Playwright Chromium; the variable gates the browser install, not the mode (session count determines the mode). If a session exists but the variable is unset, Playwright cannot launch Chromium and the cycle records a `live-cycle` failure.
 
 ## Bot cycle
 
