@@ -3,11 +3,12 @@ export interface PlatformAdapter {
   discovery: { url: string }
   payout: { balanceSelector: string }
   limits: { maxPerHour: number }
+  listingMode?: 'links' | 'survey-buttons'
 }
 
 export const PLATFORM_ADAPTERS: PlatformAdapter[] = [
   { id: 'prolific', discovery: { url: 'https://app.prolific.com/studies' }, payout: { balanceSelector: '[data-testid="account-balance"]' }, limits: { maxPerHour: 4 } },
-  { id: 'survey-junkie', discovery: { url: 'https://www.surveyjunkie.com/surveys' }, payout: { balanceSelector: '.points-balance' }, limits: { maxPerHour: 8 } },
+  { id: 'survey-junkie', discovery: { url: 'https://app.surveyjunkie.com/' }, payout: { balanceSelector: '.points-balance' }, limits: { maxPerHour: 8 }, listingMode: 'survey-buttons' },
   { id: 'swagbucks', discovery: { url: 'https://www.swagbucks.com/survey' }, payout: { balanceSelector: '.sb-balance' }, limits: { maxPerHour: 6 } },
   { id: 'branded', discovery: { url: 'https://surveys.gobranded.com/dashboard' }, payout: { balanceSelector: '.balance-display' }, limits: { maxPerHour: 6 } },
   { id: 'inboxdollars', discovery: { url: 'https://www.inboxdollars.com/surveys' }, payout: { balanceSelector: '.earnings-balance' }, limits: { maxPerHour: 4 } },

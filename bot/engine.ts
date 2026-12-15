@@ -229,9 +229,55 @@ async function fillOpenText(page: Page): Promise<number> {
   return filled
 }
 
-async function discover(page: Page, adapter: PlatformAdapter): Promise<Array<{ url: string; title: string; reward: number }>> {
+interface Listing {
+  url: string
+  title: string
+  reward: number
+  surveyId?: string
+}
+
+async function discover(page: Page, adapter: PlatformAdapter): Promise<Listing[]> {
   await page.goto(adapter.discovery.url, { waitUntil: 'domcontentloaded', timeout: 45000 })
   await page.waitForTimeout(1800)
+
+  if (adapter.listingMode === 'survey-buttons') {
+    for (let wait = 0; wait < 10; wait++) {
+      const count = await page.getByRole('button', { name: /^start survey$/i }).count().catch(() => 0)
+      if (count > 0) break
+      await page.waitForTimeout(1000)
+    }
+    return page.evaluate(() => {
+      const buttons = Array.from(document.querySelectorAll('button')).filter(
+        (button) =>
+          (button as HTMLElement).getClientRects().length > 0 &&
+          /^start survey$/i.test((button.textContent || '').trim()),
+      )
+      const seen = new Set<string>()
+      const out: Array<{ url: string; title: string; reward: number; surveyId: string }> = []
+      for (const button of buttons) {
+        let card: Element | null = button.parentElement
+        let text = ''
+        for (let depth = 0; depth < 7 && card; depth++) {
+          text = (card.textContent || '').replace(/\s+/g, ' ').trim()
+          if (/Survey ID/i.test(text)) break
+          card = card.parentElement
+        }
+        const surveyId = text.match(/Survey ID\s+(\d+)/i)?.[1]
+        if (!surveyId || seen.has(surveyId)) continue
+        seen.add(surveyId)
+        const points = Number(text.match(/(\d+)\s*pts/i)?.[1] ?? '0')
+        const minutes = Number(text.match(/(\d+)\s*min/i)?.[1] ?? '0')
+        out.push({
+          url: `https://app.surveyjunkie.com/survey/${surveyId}`,
+          title: `Survey ${surveyId} · ${points} pts · ${minutes} min`,
+          reward: Math.round((points / 100) * 100) / 100,
+          surveyId,
+        })
+        if (out.length >= 6) break
+      }
+      return out
+    })
+  }
 
   const anchors = await page.evaluate(() => {
     const list = Array.from(document.querySelectorAll('a[href]')) as HTMLAnchorElement[]
@@ -243,10 +289,11 @@ async function discover(page: Page, adapter: PlatformAdapter): Promise<Array<{ u
   })
 
   const seen = new Set<string>()
-  const results: Array<{ url: string; title: string; reward: number }> = []
+  const results: Listing[] = []
   for (const anchor of anchors) {
     if (!/^https?:/i.test(anchor.href)) continue
-    if (/login|signin|sign-in|signup|register|about|help|faq|blog|privacy|terms|support|contact/i.test(anchor.href)) continue
+    if (/login|signin|sign-in|signup|register|about|help|faq|blog|privacy|terms|support|contact|homepage/i.test(anchor.href)) continue
+    if (/homepage/i.test(anchor.text)) continue
     if (seen.has(anchor.href)) continue
     seen.add(anchor.href)
     const reward = parseMoney(`${anchor.text} ${anchor.card}`)
@@ -257,10 +304,72 @@ async function discover(page: Page, adapter: PlatformAdapter): Promise<Array<{ u
   return results
 }
 
+async function clickModalPrimary(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const modals = Array.from(document.querySelectorAll('div')).filter((element) => {
+      const style = getComputedStyle(element)
+      const rect = element.getBoundingClientRect()
+      return style.position === 'fixed' && parseInt(style.zIndex || '0', 10) >= 100 && rect.width > 200 && rect.height > 80
+    })
+    for (const modal of modals) {
+      const buttons = Array.from(modal.querySelectorAll('button, a')).filter(
+        (element) => (element as HTMLElement).getClientRects().length > 0 && !(element as HTMLButtonElement).disabled,
+      )
+      const target = buttons.find((element) => /^(continue|proceed|start|begin|take survey|ok|yes)/i.test((element.textContent || '').trim()))
+      if (target) {
+        ;(target as HTMLElement).click()
+        return (target.textContent || '').trim()
+      }
+    }
+    return ''
+  })
+}
+
+async function openSurvey(page: Page, adapter: PlatformAdapter, listing: Listing): Promise<{ page: Page; popup: Page | null }> {
+  if (listing.surveyId) {
+    await page.goto(adapter.discovery.url, { waitUntil: 'domcontentloaded', timeout: 45000 })
+    await page.waitForTimeout(2500)
+    let index = -1
+    for (let wait = 0; wait < 10; wait++) {
+      index = await page.evaluate((surveyId) => {
+        const buttons = Array.from(document.querySelectorAll('button')).filter(
+          (button) =>
+            (button as HTMLElement).getClientRects().length > 0 &&
+            /^start survey$/i.test((button.textContent || '').trim()),
+        )
+        return buttons.findIndex((button) => {
+          let card: Element | null = button.parentElement
+          for (let depth = 0; depth < 7 && card; depth++) {
+            if (new RegExp(`Survey ID\\s+${surveyId}\\b`, 'i').test(card.textContent || '')) return true
+            card = card.parentElement
+          }
+          return false
+        })
+      }, listing.surveyId)
+      if (index >= 0) break
+      await page.waitForTimeout(1000)
+    }
+    if (index < 0) throw new Error(`Survey ${listing.surveyId} not found on dashboard`)
+    const popupPromise = page.context().waitForEvent('page', { timeout: 15000 }).catch(() => null)
+    await page.getByRole('button', { name: /^start survey$/i }).nth(index).click({ timeout: 8000 })
+    await page.waitForTimeout(1000)
+    await clickModalPrimary(page)
+    const popup = await popupPromise
+    if (popup) {
+      await popup.waitForLoadState('domcontentloaded').catch(() => null)
+      return { page: popup, popup }
+    }
+    return { page, popup: null }
+  }
+  await page.goto(listing.url, { waitUntil: 'domcontentloaded', timeout: 60000 })
+  return { page, popup: null }
+}
+
 async function completeSurvey(
   page: Page,
+  adapter: PlatformAdapter,
   platformId: string,
-  listing: { url: string; title: string; reward: number },
+  listing: Listing,
   workerId: string,
 ): Promise<{ mission: Mission; status: 'completed' | 'disqualified' | 'captcha' | 'error' }> {
   const platform = PLATFORM_BY_ID.get(platformId)
@@ -272,26 +381,27 @@ async function completeSurvey(
   let checksPassed = 0
   let status: 'completed' | 'disqualified' | 'captcha' | 'error' = 'error'
 
-  await page.goto(listing.url, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForTimeout(1800)
+  const opened = await openSurvey(page, adapter, listing)
+  const surveyPage = opened.page
+  await surveyPage.waitForTimeout(1800)
   for (let wait = 0; wait < 7; wait++) {
-    if ((await readQuestionGroups(page)).length > 0) break
-    await page.waitForTimeout(1000)
+    if ((await readQuestionGroups(surveyPage)).length > 0) break
+    await surveyPage.waitForTimeout(1000)
   }
 
   for (let step = 0; step < 30; step++) {
-    const text = await bodyText(page)
+    const text = await bodyText(surveyPage)
     const outcome = classifySurveyOutcome(text)
     if (outcome) {
       status = outcome
       break
     }
-    if (await page.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], .g-recaptcha, .h-captcha, [class*="captcha"]').count()) {
+    if (await surveyPage.locator('iframe[src*="recaptcha"], iframe[src*="hcaptcha"], .g-recaptcha, .h-captcha, [class*="captcha"]').count()) {
       status = 'captcha'
       break
     }
 
-    const groups = await readQuestionGroups(page)
+    const groups = await readQuestionGroups(surveyPage)
     for (const group of groups) {
       const labels = group.options.map((option) => option.label)
       const result = answerQuestion(group.question, labels, priorAnswers, questions, Math.max(1, groups.length))
@@ -299,18 +409,18 @@ async function completeSurvey(
       if (result.isTrap) checks++
       if (isPassedAttentionResponse(result)) checksPassed++
       if (result.answerIndex === null || result.action === 'leaveBlank') continue
-      await clickOption(page, group.options[result.answerIndex].globalIndex)
+      await clickOption(surveyPage, group.options[result.answerIndex].globalIndex)
       if (result.answerText) priorAnswers.set(group.question, result.answerText)
-      await page.waitForTimeout(Math.max(350, Math.min(2600, result.dwellMs)))
+      await surveyPage.waitForTimeout(Math.max(350, Math.min(2600, result.dwellMs)))
     }
 
-    await fillOpenText(page)
+    await fillOpenText(surveyPage)
 
-    if (!(await clickAdvance(page))) break
-    await page.waitForTimeout(1400 + Math.round(Math.random() * 1200))
+    if (!(await clickAdvance(surveyPage))) break
+    await surveyPage.waitForTimeout(1400 + Math.round(Math.random() * 1200))
   }
 
-  const finalText = await bodyText(page)
+  const finalText = await bodyText(surveyPage)
   if (status === 'error') {
     const finalOutcome = classifySurveyOutcome(finalText)
     if (finalOutcome) status = finalOutcome
@@ -336,6 +446,8 @@ async function completeSurvey(
     minutes: Math.max(1, Math.round((finishedAt.getTime() - startedAt.getTime()) / 60000)),
   }
 
+  if (opened.popup && opened.popup !== surveyPage) await opened.popup.close().catch(() => null)
+  if (opened.popup) await opened.popup.close().catch(() => null)
   return { mission, status }
 }
 
@@ -426,7 +538,7 @@ async function runAdapter(
       result.events.push(event('discovery', `Opportunity discovered · ${platform.name}`, platformId, 'info'))
       result.events.push(event('assignment', `${workerId} claimed mission · ${platform.name}`, platformId, 'info'))
 
-      const finished = await completeSurvey(page, platformId, listing, workerId)
+      const finished = await completeSurvey(page, adapter, platformId, listing, workerId)
       result.missions.push(finished.mission)
       if (finished.status === 'completed' || finished.status === 'disqualified') result.completedKeys.push(key)
       if (finished.status === 'completed') {
