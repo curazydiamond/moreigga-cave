@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { RefreshCw } from 'lucide-react'
 import { lazy } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
@@ -23,35 +22,20 @@ function BootGate() {
 
   if (!state) {
     return (
-      <div className="relative grid min-h-screen place-items-center overflow-hidden px-6">
+      <div className="relative grid min-h-screen place-items-center px-6">
         <CaveBackground />
         <div className="relative z-10 flex flex-col items-center text-center">
-          <div className="relative grid h-28 w-28 place-items-center">
-            <span className="absolute inset-0 rounded-full border border-mint/20" />
-            <span className="absolute inset-2 rounded-full border border-dashed border-electric/25 [animation:spin-slow_18s_linear_infinite]" />
-            <span className="absolute inset-6 rounded-full border border-plasma/20" />
-            <CaveMark className="h-14 w-14" />
-          </div>
-          <div className="brand-word mt-6 text-[1.7rem]">MOREIGGA</div>
-          <div className="brand-cave mt-1.5 text-[0.7rem]">CAVE</div>
-          <div className="mt-5 flex items-center gap-2">
-            {loading ? <span className="live-dot" /> : <span className="h-1.5 w-1.5 rounded-full bg-coral" />}
-            <span className="hud-label">
-              {loading ? 'Synchronizing cave ledger' : error ?? 'Ledger unavailable'}
-            </span>
+          <CaveMark className="h-12 w-12" />
+          <div className="brand-word mt-4 text-[1.55rem]">MOREIGGA</div>
+          <div className="brand-cave mt-1 text-[0.62rem]">CAVE</div>
+          <div className="mt-5 text-[0.72rem] text-[#7e93b5]">
+            {loading ? 'Loading ledger…' : error ?? 'Ledger unavailable'}
           </div>
           {!loading && (
             <button type="button" className="button-ghost mt-4" onClick={refresh}>
-              <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} /> Retry sync
+              <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} /> Retry
             </button>
           )}
-          <div className="mt-8 flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-[#6f86a8]">
-            <span>28 adapters</span>
-            <span>·</span>
-            <span>14 configured</span>
-            <span>·</span>
-            <span>dry-run</span>
-          </div>
         </div>
       </div>
     )
@@ -72,20 +56,15 @@ function BootGate() {
           <Route
             path="*"
             element={
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="panel mx-auto mt-20 max-w-lg p-8 text-center"
-              >
-                <div className="hud-label">Signal lost</div>
-                <div className="display mt-2 text-[1.4rem] font-semibold text-[#eef6ff]">This deck does not exist.</div>
-                <a href="#/" className="button-primary mt-5">
-                  Return to command
+              <div className="panel mx-auto mt-20 max-w-md p-8 text-center">
+                <div className="display text-[1.2rem] font-semibold text-[#eef6ff]">Page not found</div>
+                <a href="#/" className="button-primary mt-4">
+                  Back to command
                 </a>
-              </motion.div>
+              </div>
             }
           />
-          </Route>
+        </Route>
       </Routes>
     </HashRouter>
   )

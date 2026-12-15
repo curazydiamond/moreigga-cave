@@ -69,19 +69,6 @@ export function dateTime(iso: string) {
   })
 }
 
-export function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
-}
-
-export function clamp(n: number, min = 0, max = 100) {
-  return Math.min(max, Math.max(min, n))
-}
-
 export function statusTone(status: string) {
   switch (status) {
     case 'authenticated':
