@@ -8,14 +8,16 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { DATA_URL } from './config'
 import type { State } from './types'
 
-const REMOTE_URL =
-  'https://raw.githubusercontent.com/curazydiamond/moreigga-cave/main/data/state.json'
 const LOCAL_URL = `${import.meta.env.BASE_URL}data/state.json`
+
+export type DataSource = 'remote' | 'bundled'
 
 interface DataContextValue {
   state: State | null
+  source: DataSource | null
   loading: boolean
   refreshing: boolean
   error: string | null
@@ -25,26 +27,35 @@ interface DataContextValue {
 
 const DataContext = createContext<DataContextValue | null>(null)
 
-async function loadState(): Promise<State> {
+function isCurrentState(value: unknown): value is State {
+  if (!value || typeof value !== 'object') return false
+  const state = value as { system?: { cycle?: unknown; status?: unknown }; stats?: { workersConfigured?: unknown } }
+  return Boolean(state.system?.cycle && state.system?.status && typeof state.stats?.workersConfigured === 'number')
+}
+
+async function readState(url: string): Promise<State> {
+  const res = await fetch(url, { cache: 'no-store' })
+  if (!res.ok) throw new Error(`State ${res.status}`)
+  const value: unknown = await res.json()
+  if (!isCurrentState(value)) throw new Error('State schema is older than this build')
+  return value
+}
+
+async function loadState(): Promise<{ state: State; source: DataSource }> {
   const local = `${LOCAL_URL}?t=${Date.now()}`
   if (import.meta.env.DEV) {
-    const res = await fetch(local, { cache: 'no-store' })
-    if (!res.ok) throw new Error(`Local state ${res.status}`)
-    return (await res.json()) as State
+    return { state: await readState(local), source: 'bundled' }
   }
   try {
-    const res = await fetch(`${REMOTE_URL}?t=${Date.now()}`, { cache: 'no-store' })
-    if (!res.ok) throw new Error(`Remote state ${res.status}`)
-    return (await res.json()) as State
+    return { state: await readState(`${DATA_URL}?t=${Date.now()}`), source: 'remote' }
   } catch {
-    const res = await fetch(local, { cache: 'no-store' })
-    if (!res.ok) throw new Error(`Bundled state ${res.status}`)
-    return (await res.json()) as State
+    return { state: await readState(local), source: 'bundled' }
   }
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State | null>(null)
+  const [source, setSource] = useState<DataSource | null>(null)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -57,7 +68,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setRefreshing(true)
     try {
       const next = await loadState()
-      setState(next)
+      setState(next.state)
+      setSource(next.source)
       setError(null)
       setLastFetch(Date.now())
     } catch (err) {
@@ -70,14 +82,24 @@ export function DataProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    void refresh()
-    const timer = window.setInterval(() => void refresh(), 45_000)
-    return () => window.clearInterval(timer)
+    const initial = window.setTimeout(() => void refresh(), 0)
+    const timer = window.setInterval(() => {
+      if (!document.hidden) void refresh()
+    }, 120_000)
+    const onVisible = () => {
+      if (!document.hidden) void refresh()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearTimeout(initial)
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [refresh])
 
   const value = useMemo(
-    () => ({ state, loading, refreshing, error, lastFetch, refresh }),
-    [state, loading, refreshing, error, lastFetch, refresh],
+    () => ({ state, source, loading, refreshing, error, lastFetch, refresh }),
+    [state, source, loading, refreshing, error, lastFetch, refresh],
   )
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>

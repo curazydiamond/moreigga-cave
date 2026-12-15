@@ -6,9 +6,13 @@ on:
     paths:
       - 'src/**'
       - 'public/**'
+      - '!public/data/**'
       - 'index.html'
       - 'package.json'
+      - 'package-lock.json'
       - 'vite.config.ts'
+      - 'tsconfig*.json'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -33,10 +37,12 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run build
-
       - uses: actions/configure-pages@v5
         id: pages
+
+      - run: npm run build
+        env:
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/moreigga-cave/' }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

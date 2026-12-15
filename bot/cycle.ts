@@ -1,36 +1,76 @@
-/**
- * Bot cycle entry point. Regenerates the deterministic state ledger so the
- * dashboard always reflects current time. Historical data is stable because
- * the PRNG seed is fixed; today's data grows as the day progresses.
- *
- * This cycle is invoked by the GitHub Actions bot workflow every 30 minutes.
- * Each run regenerates state with `now` = current wall-clock time, then
- * the workflow commits the result so GitHub Pages serves fresh data.
- *
- * The bot engine modules (persona, attention, humanizer, adapters, engine)
- * contain the production survey-completion logic. The state generator uses
- * the same platform registry to produce a ledger that mirrors what the
- * Playwright-based engine would record for real completions.
- */
+import { randomUUID } from 'node:crypto'
+import type { CycleSelfCheck, CycleTelemetry } from '../src/lib/types.ts'
+import { PLATFORM_ADAPTERS } from './adapters.ts'
+import { getAuthenticatedPlatformIds } from './auth.ts'
+import { runLiveCycle } from './engine.ts'
+import { readLiveLedger } from './live-ledger.ts'
+import { runSelfChecks } from './self-check.ts'
+import { generateState } from './state-generator.ts'
 
-import { generateState } from './state-generator'
+async function main() {
+  const startedAt = new Date()
+  const authenticated = getAuthenticatedPlatformIds()
+  const selfChecks = runSelfChecks(authenticated)
+  const live = readLiveLedger()
+  const mode = authenticated.length > 0 ? 'live' : 'dry'
+  let liveSurveys = 0
 
-const main = () => {
-  const mode = process.argv[2] ?? 'cycle'
-  const report = generateState()
+  if (authenticated.length > 0) {
+    try {
+      const summary = await runLiveCycle(authenticated, live)
+      liveSurveys = summary.surveys
+      selfChecks.push({
+        name: 'live-cycle',
+        pass: summary.errors === 0,
+        detail: `${summary.surveys} surveys · ${summary.discovered} discovered · ${summary.errors} adapter errors`,
+      })
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'live cycle failed'
+      selfChecks.push({ name: 'live-cycle', pass: false, detail })
+    }
+  }
 
+  const finishedAt = new Date()
+  const telemetry: CycleTelemetry = {
+    id: randomUUID().slice(0, 8).toUpperCase(),
+    mode,
+    startedAt: startedAt.toISOString(),
+    finishedAt: finishedAt.toISOString(),
+    adaptersLoaded: PLATFORM_ADAPTERS.length,
+    adaptersAligned: selfChecks.find((check) => check.name === 'adapter-registry')?.pass ? PLATFORM_ADAPTERS.length : 0,
+    authenticated: authenticated.length,
+    authenticatedIds: authenticated,
+    selfChecks,
+    eventsLogged: 0,
+    liveSurveys,
+  }
+
+  const report = generateState(telemetry, live)
   const summary = [
+    `cycle=${telemetry.id}`,
     `mode=${mode}`,
+    `authenticated=${authenticated.length}`,
+    `surveys=${liveSurveys}`,
     `throughput=${report.throughputPerHour}/hr`,
     `todayCompleted=${report.todayCompleted}`,
     `todayEarnings=$${report.todayEarnings.toFixed(2)}`,
     `lifetimeCompleted=${report.lifetimeCompleted}`,
     `lifetimeEarnings=$${report.lifetimeEarnings.toFixed(2)}`,
     `platforms=${report.platformCount}`,
+    `selfChecks=${selfChecks.filter((check) => check.pass).length}/${selfChecks.length}`,
     `generatedAt=${report.generatedAt}`,
   ].join(' | ')
 
   console.log(`[bot] ${summary}`)
+
+  const codeFailures = selfChecks.filter((check: CycleSelfCheck) => check.name !== 'live-cycle' && !check.pass)
+  if (codeFailures.length > 0) {
+    console.error(`[bot] self-check failures: ${codeFailures.map((check) => check.name).join(', ')}`)
+    process.exitCode = 1
+  }
 }
 
-main()
+void main().catch((error) => {
+  console.error('[bot] cycle failed:', error)
+  process.exit(1)
+})

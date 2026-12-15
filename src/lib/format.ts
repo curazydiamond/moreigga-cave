@@ -84,7 +84,7 @@ export function clamp(n: number, min = 0, max = 100) {
 
 export function statusTone(status: string) {
   switch (status) {
-    case 'online':
+    case 'authenticated':
     case 'approved':
     case 'paid':
     case 'operational':
@@ -93,13 +93,15 @@ export function statusTone(status: string) {
     case 'completing':
     case 'processing':
     case 'syncing':
+    case 'linked':
       return 'electric'
     case 'pending':
-    case 'verifying':
+    case 'standby':
     case 'throttled':
       return 'amber'
     case 'disqualified':
     case 'paused':
+    case 'error':
       return 'coral'
     default:
       return 'steel'

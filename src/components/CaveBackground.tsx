@@ -1,5 +1,5 @@
-import nebula from '../assets/nebula.jpg'
-import servers from '../assets/servers.jpg'
+import nebula from '../assets/nebula.webp'
+import servers from '../assets/servers.webp'
 import { Starfield } from './Starfield'
 
 export function CaveBackground() {

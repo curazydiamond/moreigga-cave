@@ -32,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="pointer-events-none fixed bottom-4 right-4 z-[90] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2">
+      <div aria-live="polite" aria-atomic="true" className="pointer-events-none fixed bottom-4 right-4 z-[90] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2">
         <AnimatePresence>
           {items.map((item) => {
             const Icon = item.tone === 'warn' ? TriangleAlert : item.tone === 'info' ? Info : CheckCircle2
@@ -44,6 +44,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                role="status"
                 className="pointer-events-auto panel flex items-start gap-3 p-3.5"
               >
                 <span
@@ -58,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 </div>
                 <button
                   type="button"
-                  className="text-[#607595] transition-colors hover:text-[#d6e5f8]"
+                  className="text-[#7e93b5] transition-colors hover:text-[#d6e5f8]"
                   onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
                   aria-label="Dismiss"
                 >

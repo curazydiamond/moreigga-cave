@@ -20,8 +20,8 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react'
-import { useState } from 'react'
 import { useToast } from '../components/Toast'
+import { useLocalSetting } from '../lib/useLocalSetting'
 import {
   Badge,
   FadeIn,
@@ -37,7 +37,7 @@ const directiveSeed = [
   {
     id: 'discovery',
     title: 'Continuous discovery',
-    detail: 'Sweep all 28 rails every 90 seconds; never let the queue go dry.',
+    detail: 'Run the 30-minute cycle across all 28 adapters; never let the queue go dry.',
     icon: Radar,
     tone: '#5dffb2',
   },
@@ -65,14 +65,14 @@ const directiveSeed = [
   {
     id: 'dispatch',
     title: 'Autonomous dispatch',
-    detail: 'Claim the highest-fit mission without waiting for approval. Zero idle agents.',
+    detail: 'Claim the highest-fit mission without waiting for approval.',
     icon: Zap,
     tone: '#5ce1e6',
   },
   {
     id: 'rotate',
     title: 'Session rotation',
-    detail: 'Rotate residential egress and fingerprint every session; no repeat patterns.',
+    detail: 'Rotate fingerprint and use configured proxy egress per session; no repeat patterns.',
     icon: Fingerprint,
     tone: '#ff9f5a',
   },
@@ -99,7 +99,8 @@ const openTextSamples = [
 export function Profile() {
   const { state } = useData()
   const { push } = useToast()
-  const [directives, setDirectives] = useState<Record<string, boolean>>(
+  const [directives, setDirectives] = useLocalSetting<Record<string, boolean>>(
+    'moreigga.directives',
     Object.fromEntries(directiveSeed.map((d) => [d.id, true])),
   )
   if (!state) return null
@@ -149,7 +150,24 @@ export function Profile() {
             <button
               type="button"
               className="button-primary"
-              onClick={() => push('Profile re-verified', 'Demographic and lifestyle answers are consistent across all 28 rails.', 'ok')}
+              onClick={() => {
+                const birth = new Date(profile.birthDate)
+                const now = new Date()
+                let age = now.getFullYear() - birth.getFullYear()
+                if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) age--
+                const incomeValues = profile.income.match(/[\d,]+/g)?.map((value) => Number(value.replace(/,/g, ''))) ?? []
+                const checks = [
+                  { name: 'age', pass: age === profile.age },
+                  { name: 'income bracket', pass: incomeValues.length >= 2 && incomeValues[0] < incomeValues[1] },
+                  { name: 'session count', pass: profile.surveysAnswered === state.stats.completedLifetime },
+                ]
+                const failed = checks.filter((check) => !check.pass)
+                push(
+                  failed.length === 0 ? 'Profile consistency passed' : 'Profile consistency issue',
+                  failed.length === 0 ? 'Age, income bracket, and session count agree with the ledger.' : failed.map((check) => check.name).join(', '),
+                  failed.length === 0 ? 'ok' : 'warn',
+                )
+              }}
             >
               <ShieldCheck size={13} /> Verify consistency
             </button>
@@ -172,7 +190,7 @@ export function Profile() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="display text-[1.35rem] font-semibold text-[#f0f7ff]">{profile.fullName}</h2>
-                    <Badge tone="mint">verified identity</Badge>
+                    <Badge tone="mint">stable identity</Badge>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.64rem] text-[#7e93b5]">
                     <span className="flex items-center gap-1">
@@ -199,7 +217,7 @@ export function Profile() {
                   ].map((m) => (
                     <div key={m.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-1.5 text-center sm:text-right">
                       <div className="num text-[0.66rem] font-semibold text-[#d3e2f6]">{m.value}</div>
-                      <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#52698a]">{m.label}</div>
+                      <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#6f86a8]">{m.label}</div>
                     </div>
                   ))}
                 </div>
@@ -211,7 +229,7 @@ export function Profile() {
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {demographicRows.map((row) => (
                   <div key={row.label} className="rounded-lg border border-white/6 bg-white/[0.018] px-2.5 py-2">
-                    <div className="flex items-center gap-1.5 text-[0.48rem] uppercase tracking-[0.12em] text-[#52698a]">
+                    <div className="flex items-center gap-1.5 text-[0.48rem] uppercase tracking-[0.12em] text-[#6f86a8]">
                       <row.icon size={9} /> {row.label}
                     </div>
                     <div className="mt-0.5 truncate text-[0.62rem] font-semibold text-[#cfe0f6]" title={row.value}>
@@ -264,7 +282,7 @@ export function Profile() {
                 ))}
               </div>
               {profile.surveysAnswered === 0 && (
-                <div className="mt-2 text-center text-[0.54rem] text-[#617a9c]">
+                <div className="mt-2 text-center text-[0.54rem] text-[#7e93b5]">
                   No sessions yet — quality values populate after the first live completion.
                 </div>
               )}
@@ -286,7 +304,7 @@ export function Profile() {
 
           <FadeIn delay={0.14}>
             <Panel className="p-4">
-              <SectionHeading label="Automation directives" title="What the cave may do" hint="Always-on by default" />
+              <SectionHeading label="Automation directives" title="What the cave may do" hint="Saved locally · engine policy in workflow" />
               <div className="mt-3 space-y-2">
                 {directiveSeed.map((directive) => {
                   const on = directives[directive.id]
@@ -294,11 +312,12 @@ export function Profile() {
                     <button
                       key={directive.id}
                       type="button"
+                      aria-pressed={on}
                       onClick={() => {
-                        setDirectives((prev) => ({ ...prev, [directive.id]: !prev[directive.id] }))
+                        setDirectives({ ...directives, [directive.id]: !on })
                         push(
-                          `${directive.title} ${on ? 'paused' : 'armed'}`,
-                          directive.detail,
+                          `${directive.title} ${on ? 'off' : 'on'}`,
+                          `${directive.detail} Saved locally; engine policy lives in the bot workflow.`,
                           on ? 'warn' : 'ok',
                         )
                       }}
@@ -330,7 +349,7 @@ export function Profile() {
                             />
                           </span>
                         </span>
-                        <span className="mt-0.5 block text-[0.54rem] leading-relaxed text-[#617a9c]">{directive.detail}</span>
+                        <span className="mt-0.5 block text-[0.54rem] leading-relaxed text-[#7e93b5]">{directive.detail}</span>
                       </span>
                     </button>
                   )
@@ -345,14 +364,14 @@ export function Profile() {
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {[
                   { label: 'Coverage', value: '24 / 7' },
-                  { label: 'Agents', value: `${state.stats.workersTotal}` },
-                  { label: 'Concurrency', value: '16 threads' },
-                  { label: 'Sweep', value: '90 sec' },
+                  { label: 'Agents', value: `${state.stats.workersConfigured} configured` },
+                  { label: 'Concurrency', value: '4 adapters' },
+                  { label: 'Cycle', value: '30 min' },
                   { label: 'Daily cap', value: 'None' },
                   { label: 'Interventions', value: '0' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.018] px-2.5 py-2">
-                    <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#52698a]">{item.label}</div>
+                    <div className="text-[0.46rem] uppercase tracking-[0.12em] text-[#6f86a8]">{item.label}</div>
                     <div className="num mt-0.5 text-[0.64rem] font-semibold text-[#cfe0f6]">{item.value}</div>
                   </div>
                 ))}
@@ -360,7 +379,7 @@ export function Profile() {
               <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-mint/15 bg-mint/[0.04] p-2.5">
                 <Sparkles size={11} className="shrink-0 text-mint" />
                 <span className="text-[0.55rem] leading-relaxed text-[#7f9a92]">
-                  Changes apply to the next mission. Active sessions keep the profile they started with.
+                  These are browser previews. The bot workflow reads sessions and environment policy, not localStorage.
                 </span>
               </div>
             </Panel>
@@ -384,14 +403,14 @@ export function Profile() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[0.6rem] font-semibold text-[#cfe0f6]">{row.label}</div>
-                      <div className="font-mono text-[0.54rem] text-[#617a9c]">{row.value}</div>
+                      <div className="font-mono text-[0.54rem] text-[#7e93b5]">{row.value}</div>
                     </div>
                     <StatusDot tone="mint" />
                   </div>
                 ))}
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.54rem]">
-                <span className="text-[#617a9c]">Withdrawals</span>
+                <span className="text-[#7e93b5]">Withdrawals</span>
                 <span className="text-[#8ea3c2]">opened by you on the provider rail</span>
               </div>
             </Panel>
@@ -418,10 +437,10 @@ export function Profile() {
             ))}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-2.5">
-            <span className="text-[0.56rem] text-[#617a9c]">
+            <span className="text-[0.56rem] text-[#7e93b5]">
               Answers are selected by question intent, then varied for cadence — never copy-pasted.
             </span>
-            <span className="num text-[0.56rem] text-mint">consistency mesh · active</span>
+            <span className="num text-[0.56rem] text-mint">consistency mesh · armed</span>
           </div>
         </Panel>
       </FadeIn>

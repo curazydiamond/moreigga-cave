@@ -35,18 +35,20 @@ import {
   Tabs,
 } from '../components/ui'
 import { cn, dateTime, money, num, shortDate, timeAgo } from '../lib/format'
+import { useLocalSetting } from '../lib/useLocalSetting'
 import { useData } from '../lib/store'
 import type { Payout, Platform } from '../lib/types'
 
 type LedgerFilter = 'all' | 'paid' | 'processing' | 'available' | 'pending'
 
-const methodIcon = (method: string) => {
-  if (method.toLowerCase().includes('paypal')) return Wallet
-  if (method.toLowerCase().includes('bank')) return Landmark
-  if (method.toLowerCase().includes('card')) return CreditCard
-  if (method.toLowerCase().includes('crypto')) return Coins
-  if (method.toLowerCase().includes('gift')) return Gift
-  return Send
+function MethodIcon({ method }: { method: string }) {
+  const value = method.toLowerCase()
+  if (value.includes('paypal')) return <Wallet size={9} />
+  if (value.includes('bank')) return <Landmark size={9} />
+  if (value.includes('card')) return <CreditCard size={9} />
+  if (value.includes('crypto')) return <Coins size={9} />
+  if (value.includes('gift')) return <Gift size={9} />
+  return <Send size={9} />
 }
 
 const payoutTone: Record<Payout['status'], 'mint' | 'electric' | 'amber' | 'coral'> = {
@@ -57,20 +59,19 @@ const payoutTone: Record<Payout['status'], 'mint' | 'electric' | 'amber' | 'cora
 }
 
 function ClaimCard({ platform, onClaim }: { platform: Platform; onClaim: () => void }) {
-  const Icon = methodIcon(platform.methods[0])
   return (
     <div className="rounded-xl border border-white/6 bg-white/[0.018] p-3 transition-colors hover:border-mint/20 hover:bg-mint/[0.025]">
       <div className="flex items-center gap-2.5">
         <PlatformGlyph short={platform.short} color={platform.color} size={32} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[0.72rem] font-semibold text-[#d3e2f6]">{platform.name}</div>
-          <div className="flex items-center gap-1 text-[0.54rem] text-[#617a9c]">
-            <Icon size={9} /> {platform.methods[0]} · min {platform.minPayout}
+          <div className="flex items-center gap-1 text-[0.54rem] text-[#7e93b5]">
+            <MethodIcon method={platform.methods[0]} /> {platform.methods[0]} · min {platform.minPayout}
           </div>
         </div>
         <div className="text-right">
           <div className="num text-[0.78rem] font-semibold text-mint">{money(platform.available)}</div>
-          <div className="text-[0.5rem] uppercase tracking-[0.1em] text-[#617a9c]">available</div>
+          <div className="text-[0.5rem] uppercase tracking-[0.1em] text-[#7e93b5]">available</div>
         </div>
       </div>
       <div className="mt-2.5 flex items-center gap-2">
@@ -78,7 +79,12 @@ function ClaimCard({ platform, onClaim }: { platform: Platform; onClaim: () => v
           <Progress value={100} height={3} color={platform.color} />
         </div>
         <span className="font-mono text-[0.52rem] text-[#6f86a8]">{platform.payoutWindow}</span>
-        <button type="button" className="button-ghost !px-2 !py-1 !text-[0.55rem]" onClick={onClaim}>
+        <button
+          type="button"
+          className="button-ghost !px-2 !py-1 !text-[0.55rem]"
+          onClick={onClaim}
+          aria-label={`Open ${platform.name} cashout`}
+        >
           <ArrowUpRight size={10} /> claim
         </button>
       </div>
@@ -90,7 +96,7 @@ export function Payouts() {
   const { state } = useData()
   const { push } = useToast()
   const [filter, setFilter] = useState<LedgerFilter>('all')
-  const [autoClaim, setAutoClaim] = useState(true)
+  const [autoClaim, setAutoClaim] = useLocalSetting('moreigga.payoutWatch', true)
   if (!state) return null
 
   const { stats } = state
@@ -120,33 +126,50 @@ export function Payouts() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              aria-pressed={autoClaim}
               className={cn(
                 'inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-[0.64rem] font-bold uppercase tracking-[0.09em]',
                 autoClaim ? 'border-mint/25 bg-mint/[0.07] text-[#c9ffe4]' : 'border-white/10 bg-white/[0.02] text-[#8ea3c2]',
               )}
               onClick={() => {
-                setAutoClaim((v) => !v)
+                const next = !autoClaim
+                setAutoClaim(next)
                 push(
-                  autoClaim ? 'Payout watch paused' : 'Payout watch armed',
-                  autoClaim ? 'Balances will still update, but claim alerts are muted.' : 'The vault will flag every balance that clears its minimum.',
-                  autoClaim ? 'warn' : 'ok',
+                  next ? 'Payout watch preview on' : 'Payout watch preview off',
+                  'Saved locally. The bot cycle still tracks balances and payout status.',
+                  next ? 'ok' : 'warn',
                 )
               }}
             >
-              <ShieldCheck size={13} /> payout watch {autoClaim ? 'on' : 'off'}
+              <ShieldCheck size={13} /> payout watch preview {autoClaim ? 'on' : 'off'}
             </button>
             <button
               type="button"
               className="button-primary"
-              onClick={() =>
-                push(
-                  'Claim sheet prepared',
-                  `${claimable.length} platforms hold ${money(stats.availableToClaim)}. Open each official rail below to withdraw.`,
-                  'ok',
-                )
-              }
+              onClick={() => {
+                if (claimable.length === 0) {
+                  push('No claimable balances', 'Complete surveys and wait for provider approval before preparing a claim sheet.', 'info')
+                  return
+                }
+                const header = ['platform', 'available_usd', 'minimum', 'methods', 'payout_url']
+                const rows = claimable.map((platform) => [
+                  platform.name,
+                  platform.available.toFixed(2),
+                  platform.minPayout,
+                  platform.methods.join(' / '),
+                  platform.payoutUrl,
+                ])
+                const csv = [header, ...rows].map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n')
+                const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+                const anchor = document.createElement('a')
+                anchor.href = url
+                anchor.download = 'moreigga-claim-sheet.csv'
+                anchor.click()
+                URL.revokeObjectURL(url)
+                push('Claim sheet downloaded', `${claimable.length} rails · ${money(stats.availableToClaim)} ready.`, 'ok')
+              }}
             >
-              <Zap size={13} /> Prepare claim sheet
+              <Zap size={13} /> Download claim sheet
             </button>
           </div>
         </div>
@@ -169,7 +192,7 @@ export function Payouts() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.3rem] font-semibold text-[#f0f7ff]">{money(item.value)}</div>
-                  <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -211,14 +234,14 @@ export function Payouts() {
                 ))
               ) : (
                 <div className="col-span-full rounded-xl border border-white/6 bg-white/[0.018] py-8 text-center">
-                  <Wallet size={20} className="mx-auto text-[#52698a]" />
+                  <Wallet size={20} className="mx-auto text-[#6f86a8]" />
                   <div className="mt-2 text-[0.72rem] font-semibold text-[#a9bdd8]">No claimable balances yet</div>
-                  <div className="mt-1 text-[0.62rem] text-[#617a9c]">Rewards appear here as surveys are completed and approved.</div>
+                  <div className="mt-1 text-[0.62rem] text-[#7e93b5]">Rewards appear here as surveys are completed and approved.</div>
                 </div>
               )}
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-3">
-              <span className="text-[0.6rem] text-[#617a9c]">
+              <span className="text-[0.6rem] text-[#7e93b5]">
                 Showing {Math.min(8, claimable.length)} of {claimable.length} claimable rails
               </span>
               <button
@@ -235,7 +258,7 @@ export function Payouts() {
         <div className="space-y-3 xl:col-span-4">
           <FadeIn delay={0.16}>
             <Panel className="p-4">
-              <SectionHeading label="Earnings cadence" title="What the cave has earned" hint="Ledger-verified totals" />
+              <SectionHeading label="Earnings cadence" title="What the cave has earned" hint="Totals from the cave ledger" />
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {[
                   { label: 'Today', value: stats.todayEarnings, accent: '#5dffb2' },
@@ -244,7 +267,7 @@ export function Payouts() {
                   { label: 'Lifetime', value: stats.lifetimeEarnings, accent: '#ffd166' },
                 ].map((item) => (
                   <div key={item.label} className="rounded-xl border border-white/6 bg-white/[0.018] px-2.5 py-2">
-                    <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#617a9c]">{item.label}</div>
+                    <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
                     <div className="num mt-1 text-[0.78rem] font-semibold" style={{ color: item.accent }}>
                       {money(item.value)}
                     </div>
@@ -264,7 +287,7 @@ export function Payouts() {
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-              <div className="mt-1 flex items-center justify-between text-[0.54rem] text-[#617a9c]">
+              <div className="mt-1 flex items-center justify-between text-[0.54rem] text-[#7e93b5]">
                 <span>{state.daily[0].label}</span>
                 <span>today</span>
               </div>
@@ -301,7 +324,7 @@ export function Payouts() {
                 <div className="mt-2 flex h-[114px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015]">
                   <div className="text-center">
                     <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No payout distribution yet</div>
-                    <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates after the first settlement.</div>
+                    <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">Populates after the first settlement.</div>
                   </div>
                 </div>
               )}
@@ -329,7 +352,7 @@ export function Payouts() {
                           {platform && <PlatformGlyph short={platform.short} color={platform.color} size={24} />}
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-[0.64rem] font-semibold text-[#cdddf2]">{platform?.name}</div>
-                            <div className="text-[0.52rem] text-[#617a9c]">
+                            <div className="text-[0.52rem] text-[#7e93b5]">
                               {payout.method} · {shortDate(payout.requestedAt)}
                             </div>
                           </div>
@@ -338,11 +361,11 @@ export function Payouts() {
                       )
                     })
                 ) : (
-                  <div className="py-4 text-center text-[0.64rem] text-[#617a9c]">No settlements recorded yet.</div>
+                  <div className="py-4 text-center text-[0.64rem] text-[#7e93b5]">No settlements recorded yet.</div>
                 )}
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5">
-                <span className="text-[0.56rem] text-[#617a9c]">Recent paid total</span>
+                <span className="text-[0.56rem] text-[#7e93b5]">Recent paid total</span>
                 <span className="num text-[0.68rem] text-[#cfe0f6]">{money(paidLifetime)}</span>
               </div>
             </Panel>
@@ -356,7 +379,7 @@ export function Payouts() {
             <SectionHeading
               label="Reward rails"
               title="Every platform holding a balance"
-              hint="Verified payout terms · official destinations"
+              hint="Provider payout terms · official destinations"
             />
             <div className="flex items-center gap-2">
               <span className="chip chip-mint">{state.platforms.length} platforms</span>
@@ -382,8 +405,8 @@ export function Payouts() {
                         <PlatformGlyph short={platform.short} color={platform.color} size={25} />
                         <div>
                           <div className="text-[0.66rem] font-semibold text-[#d3e2f6]">{platform.name}</div>
-                          <div className="flex items-center gap-1 text-[0.52rem] text-[#617a9c]">
-                            <StatusDot tone={platform.status === 'online' ? 'mint' : 'amber'} />
+                          <div className="flex items-center gap-1 text-[0.52rem] text-[#7e93b5]">
+                            <StatusDot tone={platform.authState === 'authenticated' ? 'mint' : 'electric'} />
                             {platform.focus}
                           </div>
                         </div>
@@ -425,8 +448,8 @@ export function Payouts() {
               </tbody>
             </table>
           </div>
-          <div className="px-4 py-2.5 text-[0.56rem] text-[#617a9c]">
-            Terms verified from provider payout pages. Balances reflect actual completion events in the cave ledger.
+          <div className="px-4 py-2.5 text-[0.56rem] text-[#7e93b5]">
+            Payout URLs are link-checked in CI. Terms are compiled from provider pages; re-check before cashout. Balances reflect completion events in the cave ledger.
           </div>
         </Panel>
       </FadeIn>
@@ -491,12 +514,12 @@ export function Payouts() {
             ) : (
               <div className="px-4 py-10 text-center">
                 <div className="text-[0.72rem] font-semibold text-[#a9bdd8]">No payout records yet</div>
-                <div className="mt-1 text-[0.62rem] text-[#617a9c]">Settlements appear here as rewards are withdrawn through official provider rails.</div>
+                <div className="mt-1 text-[0.62rem] text-[#7e93b5]">Settlements appear here as rewards are withdrawn through official provider rails.</div>
               </div>
             )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-            <span className="text-[0.56rem] text-[#617a9c]">Official mechanisms only · no arbitrary destinations</span>
+            <span className="text-[0.56rem] text-[#7e93b5]">Official mechanisms only · no arbitrary destinations</span>
             <span className="flex items-center gap-1.5 text-[0.56rem] text-[#6f86a8]">
               <CheckCircle2 size={10} className="text-mint" /> ledger reconciled · no invented payouts
             </span>

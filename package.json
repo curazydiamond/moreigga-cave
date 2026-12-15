@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "bot": "tsx bot/cycle.ts cycle",
-    "state": "tsx scripts/generate-state.ts"
+    "state": "tsx bot/cycle.ts cycle",
+    "test": "vitest run",
+    "typecheck:bot": "tsc --noEmit -p tsconfig.bot.json",
+    "check:links": "tsx scripts/check-links.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -32,6 +35,7 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   }
 }

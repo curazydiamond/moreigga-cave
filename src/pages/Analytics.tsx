@@ -170,7 +170,7 @@ export function Analytics() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.3rem] font-semibold text-[#f0f7ff]">{item.value}</div>
-                  <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -268,7 +268,7 @@ export function Analytics() {
             </div>
             <div className="mt-5 space-y-2.5">
               {[
-                { label: 'Gap to objective', value: `+${gap.toFixed(1)}/hr`, tone: '#ffd166' },
+                { label: 'Gap to objective', value: `${gap.toFixed(1)}/hr`, tone: '#ffd166' },
                 { label: 'Peak observed', value: `${stats.throughputPeak.toFixed(0)}/hr`, tone: '#5dffb2' },
                 { label: 'Surveys today', value: num(stats.completedToday), tone: '#3db7ff' },
                 { label: 'Queued now', value: num(stats.queuedOpportunities), tone: '#a06bff' },
@@ -288,7 +288,7 @@ export function Analytics() {
               <p className="mt-1 text-[0.56rem] leading-relaxed text-[#7f9a92]">
                 {stats.completedLifetime > 0
                   ? 'Throughput is sustained by rotation, not by idling. Each agent move lands on a fresh rail.'
-                  : 'The fleet is armed across 28 rails. Connect platform credentials to begin live completions.'}
+                  : 'Twenty-eight adapters are linked. Add a storage-state session to begin live completions.'}
               </p>
             </div>
           </Panel>
@@ -306,7 +306,7 @@ export function Analytics() {
                     <PlatformGlyph short={platform.short} color={platform.color} size={22} />
                     <span className="flex-1 text-[0.64rem] text-[#a9bdd8]">{platform.name}</span>
                     <span className="num text-[0.62rem] font-semibold text-[#d3e2f6]">{money(platform.month)}</span>
-                    <span className="w-9 text-right font-mono text-[0.52rem] text-[#617a9c]">
+                    <span className="w-9 text-right font-mono text-[0.52rem] text-[#7e93b5]">
                       {pct((platform.month / Math.max(1, maxPlatform)) * 100, 0)}
                     </span>
                   </div>
@@ -364,7 +364,7 @@ export function Analytics() {
               <div className="mt-2 flex h-[236px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015] text-center">
                 <div>
                   <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No category data yet</div>
-                  <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates from completed surveys.</div>
+                  <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">Populates from completed surveys.</div>
                 </div>
               </div>
             )}
@@ -383,7 +383,7 @@ export function Analytics() {
               ].map((item) => (
                 <div key={item.label} className="rounded-xl border border-white/6 bg-white/[0.018] p-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[0.52rem] uppercase tracking-[0.1em] text-[#617a9c]">{item.label}</span>
+                    <span className="text-[0.52rem] uppercase tracking-[0.1em] text-[#7e93b5]">{item.label}</span>
                     <span className="num text-[0.64rem] font-semibold" style={{ color: item.color }}>
                       {item.value > 0 ? `${item.value.toFixed(1)}%` : '—'}
                     </span>
@@ -396,8 +396,8 @@ export function Analytics() {
               {[
                 { label: 'Disqualification', value: stats.completedToday > 0 ? pct(stats.disqualificationRate) : '—', icon: Percent },
                 { label: 'Avg latency', value: stats.avgLatency > 0 ? `${stats.avgLatency}ms` : '—', icon: Clock3 },
-                { label: 'Fleet uptime', value: pct(stats.uptime, 2), icon: ShieldCheck },
-                { label: 'Surveys / agent', value: num(Math.round(stats.completedToday / Math.max(1, stats.workersOnline))), icon: TrendingUp },
+                { label: 'Scheduler uptime', value: pct(stats.uptime, 2), icon: ShieldCheck },
+                { label: 'Surveys / active agent', value: stats.workersOnline > 0 ? num(Math.round(stats.completedToday / stats.workersOnline)) : '—', icon: TrendingUp },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-[0.6rem] text-[#7e93b5]">
@@ -417,8 +417,12 @@ export function Analytics() {
             <SectionHeading
               label="Attention cadence"
               title="Trap checks by hour"
-              hint="Pass rate stays above the flag threshold"
-              actions={<Badge tone="mint">0 failures today</Badge>}
+              hint="Populated by real attention checks"
+              actions={
+                <Badge tone={stats.completedToday > 0 ? 'mint' : 'amber'}>
+                  {stats.completedToday > 0 ? `${stats.attentionPassRate.toFixed(1)}% pass` : 'awaiting checks'}
+                </Badge>
+              }
             />
             <div className="mt-3 h-[160px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -483,7 +487,7 @@ export function Analytics() {
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/5 p-4">
             <SectionHeading label="Platform scorecard" title="Provider-level performance" hint="All rails · 30-day actuals" />
             <div className="flex items-center gap-2">
-              <span className="chip chip-electric">{state.platforms.length} integrated</span>
+              <span className="chip chip-electric">{state.platforms.length} linked</span>
               <span className="chip chip-mint">{num(stats.completedMonth)} completed</span>
             </div>
           </div>
@@ -506,14 +510,14 @@ export function Analytics() {
                         <PlatformGlyph short={platform.short} color={platform.color} size={24} />
                         <div>
                           <div className="text-[0.64rem] font-semibold text-[#d3e2f6]">{platform.name}</div>
-                          <div className="text-[0.52rem] text-[#617a9c]">{platform.focus}</div>
+                          <div className="text-[0.52rem] text-[#7e93b5]">{platform.focus}</div>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-2.5 text-right num text-[0.66rem] text-mint">{money(platform.month)}</td>
                     <td className="px-4 py-2.5 text-right num text-[0.62rem] text-[#a9bdd8]">{num(platform.surveysToday)}</td>
                     <td className="px-4 py-2.5 text-right">
-                      <span className={cn('num text-[0.62rem]', platform.surveysToday === 0 ? 'text-[#617a9c]' : platform.approvalRate > 92 ? 'text-mint' : 'text-amber')}>
+                      <span className={cn('num text-[0.62rem]', platform.surveysToday === 0 ? 'text-[#7e93b5]' : platform.approvalRate > 92 ? 'text-mint' : 'text-amber')}>
                         {platform.surveysToday > 0 ? pct(platform.approvalRate) : '—'}
                       </span>
                     </td>
@@ -528,8 +532,8 @@ export function Analytics() {
                     </td>
                     <td className="px-4 py-2.5">
                       <span className="flex items-center gap-1.5 text-[0.58rem] text-[#8ea3c2]">
-                        <StatusDot tone={platform.status === 'online' ? 'mint' : 'amber'} />
-                        {platform.status}
+                        <StatusDot tone={platform.authState === 'authenticated' ? 'mint' : 'electric'} />
+                        {platform.authState}
                       </span>
                     </td>
                   </tr>

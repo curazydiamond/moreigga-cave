@@ -1,4 +1,4 @@
-export type EngineStatus = 'online' | 'throttled' | 'verifying' | 'paused'
+export type EngineStatus = 'authenticated' | 'linked' | 'throttled' | 'paused' | 'error'
 export type WorkerStatus = 'running' | 'syncing' | 'standby' | 'cooldown'
 export type OpportunityStatus = 'queued' | 'assigned' | 'running' | 'expired'
 export type MissionStatus =
@@ -8,6 +8,7 @@ export type MissionStatus =
   | 'approved'
   | 'paid'
   | 'disqualified'
+  | 'error'
 export type EventType =
   | 'discovery'
   | 'assignment'
@@ -32,6 +33,7 @@ export interface Platform {
   supply: 'high' | 'medium' | 'low'
   avgMinutes: number
   status: EngineStatus
+  authState: 'authenticated' | 'unauthenticated'
   connected: boolean
   verified: string
   balance: number
@@ -158,6 +160,7 @@ export interface Stats {
   activeMissions: number
   queuedOpportunities: number
   workersOnline: number
+  workersConfigured: number
   workersTotal: number
   throughputHour: number
   throughputPeak: number
@@ -208,14 +211,35 @@ export interface Profile {
   groups: { label: string; values: string[] }[]
 }
 
+export interface CycleSelfCheck {
+  name: string
+  pass: boolean
+  detail: string
+}
+
+export interface CycleTelemetry {
+  id: string
+  mode: 'dry' | 'live'
+  startedAt: string
+  finishedAt: string
+  adaptersLoaded: number
+  adaptersAligned: number
+  authenticated: number
+  authenticatedIds: string[]
+  selfChecks: CycleSelfCheck[]
+  eventsLogged: number
+  liveSurveys: number
+}
+
 export interface SystemState {
-  status: 'operational' | 'degraded'
+  status: 'operational' | 'standby' | 'degraded'
   version: string
   startedAt: string
   lastSync: string
   nextSweep: string
   region: string
   note: string
+  cycle: CycleTelemetry
 }
 
 export interface State {

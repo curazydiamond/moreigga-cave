@@ -4,9 +4,8 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock3,
+  ExternalLink,
   Gauge,
-  Pause,
-  Play,
   Rocket,
   ScanFace,
   ShieldCheck,
@@ -14,7 +13,6 @@ import {
   Zap,
 } from 'lucide-react'
 import { useState } from 'react'
-import { useToast } from '../components/Toast'
 import {
   Badge,
   FadeIn,
@@ -26,6 +24,7 @@ import {
   StatusDot,
   Tabs,
 } from '../components/ui'
+import { BOT_WORKFLOW_URL } from '../lib/config'
 import { cn, money, num, pct, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
 import type { Mission, Platform } from '../lib/types'
@@ -60,10 +59,10 @@ function MissionCard({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone={mission.status === 'completing' ? 'electric' : 'mint'}>{mission.status}</Badge>
-              <span className="font-mono text-[0.56rem] text-[#617a9c]">{mission.id}</span>
+              <span className="font-mono text-[0.56rem] text-[#7e93b5]">{mission.id}</span>
             </div>
             <div className="mt-1.5 truncate text-[0.78rem] font-semibold text-[#d8e7fb]">{mission.title}</div>
-            <div className="mt-0.5 text-[0.58rem] text-[#617a9c]">
+            <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">
               {platform?.name} · {mission.category} · {mission.minutes}m elapsed
             </div>
           </div>
@@ -99,7 +98,7 @@ function MissionCard({
             </span>
             {activeStep?.label ?? 'Reward confirmation'}
           </span>
-          <span className="flex items-center gap-1 text-[0.58rem] text-[#617a9c]">
+          <span className="flex items-center gap-1 text-[0.58rem] text-[#7e93b5]">
             <ShieldCheck size={10} className="text-mint" /> {mission.attentionPassed}/{mission.attentionTotal} checks
             <ChevronDown size={11} className={cn('ml-1 transition-transform', expanded && 'rotate-180')} />
           </span>
@@ -130,7 +129,7 @@ function MissionCard({
                     <div
                       className={cn(
                         'text-[0.62rem] font-semibold',
-                        i <= mission.step ? 'text-[#cfe0f6]' : 'text-[#617a9c]',
+                        i <= mission.step ? 'text-[#cfe0f6]' : 'text-[#7e93b5]',
                       )}
                     >
                       {step.label}
@@ -162,11 +161,11 @@ function MissionCard({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="panel-flat px-2.5 py-2">
-                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#617a9c]">Started</div>
+                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">Started</div>
                   <div className="num mt-0.5 text-[0.62rem] text-[#cfe0f6]">{timeAgo(mission.startedAt)}</div>
                 </div>
                 <div className="panel-flat px-2.5 py-2">
-                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#617a9c]">Thread</div>
+                  <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">Thread</div>
                   <div className="num mt-0.5 text-[0.62rem] text-[#cfe0f6]">T-{mission.workerId.slice(-2)}·04</div>
                 </div>
               </div>
@@ -180,11 +179,9 @@ function MissionCard({
 
 export function Missions() {
   const { state } = useData()
-  const { push } = useToast()
-  const now = useNow(1000)
+  const now = useNow(30_000)
   const [tab, setTab] = useState<Tab>('active')
   const [expanded, setExpanded] = useState<string | null>(null)
-  const [running, setRunning] = useState(true)
   if (!state) return null
 
   const platformMap = new Map(state.platforms.map((p) => [p.id, p]))
@@ -194,6 +191,10 @@ export function Missions() {
   const checks = active.reduce((s, m) => s + m.attentionPassed, 0)
   const checksTotal = active.reduce((s, m) => s + m.attentionTotal, 0)
   const completed24 = state.hourly.reduce((s, p) => s + p.completed, 0)
+  const trapFails = state.missions.reduce((s, m) => s + Math.max(0, m.attentionTotal - m.attentionPassed), 0)
+  const captchaBlocks = state.events.filter((event) => /captcha/i.test(event.message)).length
+  const manualReviews = state.events.filter((event) => /manual review|manual-review|reviewed manually/i.test(event.message)).length
+  const sessionRetries = state.events.filter((event) => /retry|retries|retrying/i.test(event.message)).length
   const nextSweep = Math.max(0, Math.ceil((new Date(state.system.nextSweep).getTime() - now) / 60000))
 
   return (
@@ -206,7 +207,7 @@ export function Missions() {
               <span className="hud-label hud-label-mint">Mission control</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              {active.length > 0 ? `${active.length} surveys in motion.` : 'The fleet is standing by.'}
+              {active.length > 0 ? `${active.length} surveys in motion.` : state.system.cycle.authenticated > 0 ? 'The fleet is ready.' : 'The fleet is standing by.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
               Each mission will run the full protocol: fingerprint handshake, screener logic, consent,
@@ -222,23 +223,12 @@ export function Missions() {
                 <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">0 waiting</div>
               </div>
             </div>
-            <button
-              type="button"
-              className="button-ghost"
-              onClick={() => {
-                setRunning((v) => !v)
-                push(
-                  running ? 'Fleet paused' : 'Fleet resumed',
-                  running ? 'Active sessions will finish; new dispatches are held.' : 'All 14 agents are accepting new routes.',
-                  running ? 'warn' : 'ok',
-                )
-              }}
-            >
-              {running ? <Pause size={13} /> : <Play size={13} />} {running ? 'Pause fleet' : 'Resume fleet'}
-            </button>
-            <button type="button" className="button-primary" onClick={() => push('Sweep queued', 'Discovery pass scheduled across all 28 rails.', 'info')}>
-              <Activity size={13} /> Trigger sweep
-            </button>
+            <a href={BOT_WORKFLOW_URL} target="_blank" rel="noreferrer noopener" className="button-ghost">
+              <ExternalLink size={13} /> Bot workflow
+            </a>
+            <a href={BOT_WORKFLOW_URL} target="_blank" rel="noreferrer noopener" className="button-primary">
+              <Activity size={13} /> Run bot cycle
+            </a>
           </div>
         </div>
       </FadeIn>
@@ -246,9 +236,9 @@ export function Missions() {
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
           { label: 'Active missions', value: num(active.length), hint: 'all autonomous', icon: Rocket, accent: '#5dffb2' },
-          { label: 'Session trust', value: pct(avgConfidence), hint: 'avg confidence', icon: ScanFace, accent: '#3db7ff' },
-          { label: 'Attention checks', value: `${checks}/${checksTotal}`, hint: 'trap clear', icon: ShieldCheck, accent: '#a06bff' },
-          { label: 'Completed 24h', value: num(completed24), hint: 'verified ledger', icon: CheckCircle2, accent: '#ffd166' },
+          { label: 'Session trust', value: active.length > 0 ? pct(avgConfidence) : '—', hint: 'avg confidence', icon: ScanFace, accent: '#3db7ff' },
+          { label: 'Attention checks', value: checksTotal > 0 ? `${checks}/${checksTotal}` : '—', hint: 'trap clear', icon: ShieldCheck, accent: '#a06bff' },
+          { label: 'Completed 24h', value: num(completed24), hint: 'cycle ledger', icon: CheckCircle2, accent: '#ffd166' },
         ].map((item, i) => (
           <FadeIn key={item.label} delay={i * 0.03}>
             <Panel className="p-4">
@@ -256,7 +246,7 @@ export function Missions() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.35rem] font-semibold text-[#f0f7ff]">{item.value}</div>
-                  <div className="mt-0.5 text-[0.58rem] text-[#617a9c]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -286,7 +276,7 @@ export function Missions() {
                 ]}
               />
               <div className="flex items-center gap-2 text-[0.58rem] text-[#6f86a8]">
-                <span className="live-dot" /> ledger streaming · sweep in {nextSweep}m
+                <span className="live-dot" /> next cycle in {nextSweep}m
               </div>
             </div>
 
@@ -324,7 +314,7 @@ export function Missions() {
                               <div className="max-w-[230px] truncate text-[0.7rem] font-semibold text-[#d3e2f6]">
                                 {mission.title}
                               </div>
-                              <div className="mt-0.5 font-mono text-[0.54rem] text-[#617a9c]">{mission.id}</div>
+                              <div className="mt-0.5 font-mono text-[0.54rem] text-[#7e93b5]">{mission.id}</div>
                             </td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
@@ -356,13 +346,15 @@ export function Missions() {
                     </tbody>
                   </table>
                 </div>
-                <div className="px-4 py-2.5 text-[0.58rem] text-[#617a9c]">
+                <div className="px-4 py-2.5 text-[0.58rem] text-[#7e93b5]">
                   {history.length} completed missions · all entries sourced from the live event ledger
                 </div>
               </Panel>
             )}
             {tab === 'active' && active.length === 0 && (
-              <Panel className="p-10 text-center text-[#8ea3c2]">No missions in flight. The sweep will fill the queue shortly.</Panel>
+              <Panel className="p-10 text-center text-[#8ea3c2]">
+                No missions in flight. Add an authenticated storage state so the next live cycle can claim work.
+              </Panel>
             )}
           </div>
         </FadeIn>
@@ -373,7 +365,7 @@ export function Missions() {
               <SectionHeading label="Protocol" title="Seven-stage completion" hint="Applied to every mission" />
               <div className="mt-3 space-y-2.5">
                 {[
-                  ['01', 'Session handshake', 'Residential egress · fingerprint rotation'],
+                  ['01', 'Session handshake', 'Storage state · fingerprint/viewport rotation'],
                   ['02', 'Eligibility screening', 'Profile logic answers screeners consistently'],
                   ['03', 'Consent & permissions', 'Timers and required fields respected'],
                   ['04', 'Attention verification', 'Trap questions detected and resolved'],
@@ -387,7 +379,7 @@ export function Missions() {
                     </span>
                     <div>
                       <div className="text-[0.64rem] font-semibold text-[#cdddf2]">{label}</div>
-                      <div className="text-[0.55rem] leading-relaxed text-[#617a9c]">{detail}</div>
+                      <div className="text-[0.55rem] leading-relaxed text-[#7e93b5]">{detail}</div>
                     </div>
                   </div>
                 ))}
@@ -397,7 +389,7 @@ export function Missions() {
 
           <FadeIn delay={0.19}>
             <Panel className="p-4">
-              <SectionHeading label="Quality mesh" title="Anti-flag posture" hint="Live across all threads" />
+              <SectionHeading label="Quality mesh" title="Anti-flag posture" hint="Armed across all threads" />
               <div className="mt-3 space-y-3">
                 {[
                   { label: 'Answer consistency', value: state.profile.consistency, color: '#5dffb2' },
@@ -413,20 +405,20 @@ export function Missions() {
                   </div>
                 ))}
                 {state.stats.completedLifetime === 0 && (
-                  <div className="text-[0.56rem] text-[#617a9c]">
+                  <div className="text-[0.56rem] text-[#7e93b5]">
                     No sessions yet — quality values populate from real completions.
                   </div>
                 )}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2">
                 {[
-                  { label: 'Trap fails', value: '0' },
-                  { label: 'Captcha blocks', value: '0' },
-                  { label: 'Manual reviews', value: '0' },
-                  { label: 'Session retries', value: '2' },
+                  { label: 'Trap fails', value: num(trapFails) },
+                  { label: 'Captcha blocks', value: num(captchaBlocks) },
+                  { label: 'Manual reviews', value: num(manualReviews) },
+                  { label: 'Session retries', value: num(sessionRetries) },
                 ].map((item) => (
                   <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2.5 py-2">
-                    <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#617a9c]">{item.label}</div>
+                    <div className="text-[0.5rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
                     <div className="num mt-0.5 text-[0.72rem] text-[#d3e2f6]">{item.value}</div>
                   </div>
                 ))}
@@ -436,13 +428,13 @@ export function Missions() {
 
           <FadeIn delay={0.22}>
             <Panel className="p-4">
-              <SectionHeading label="Runtime" title="Fleet cadence" hint="No idle agents" />
+              <SectionHeading label="Runtime" title="Fleet cadence" hint="Authenticated sessions only" />
               <div className="mt-3 space-y-2.5">
                 {[
-                  { icon: Bot, label: 'Agents linked', value: `${state.stats.workersOnline}/${state.stats.workersTotal}` },
+                  { icon: Bot, label: 'Active agents', value: `${state.stats.workersOnline}/${state.stats.workersConfigured}` },
                   { icon: Timer, label: 'Avg mission time', value: `${state.stats.avgMinutes}m` },
                   { icon: Gauge, label: 'Throughput', value: `${state.stats.throughputHour.toFixed(1)}/hr` },
-                  { icon: Clock3, label: 'Next sweep', value: `${nextSweep}m` },
+                  { icon: Clock3, label: 'Next cycle', value: `${nextSweep}m` },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center justify-between">
                     <span className="flex items-center gap-2 text-[0.62rem] text-[#8ea3c2]">
@@ -454,7 +446,9 @@ export function Missions() {
               </div>
               <div className="mt-3 flex items-center gap-1.5 border-t border-white/5 pt-2.5">
                 <StatusDot tone="mint" pulse />
-                <span className="text-[0.58rem] text-[#7f9a92]">Autopilot engaged · all rails nominal</span>
+                <span className="text-[0.58rem] text-[#7f9a92]">
+                  {state.system.status.toUpperCase()} · {state.system.cycle.authenticated} authenticated · {state.system.cycle.mode}
+                </span>
               </div>
             </Panel>
           </FadeIn>

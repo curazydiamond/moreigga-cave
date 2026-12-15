@@ -15,7 +15,7 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { useToast } from '../components/Toast'
@@ -31,7 +31,9 @@ import {
   Tabs,
 } from '../components/ui'
 import { cn, money, num, timeAgo } from '../lib/format'
+import { useLocalSetting } from '../lib/useLocalSetting'
 import { useData, useNow } from '../lib/store'
+import { useModalFocus } from '../lib/useModalFocus'
 import type { Opportunity, Platform } from '../lib/types'
 
 type StatusFilter = 'all' | 'queued' | 'assigned' | 'running'
@@ -54,7 +56,18 @@ function OpportunityDetail({
 }) {
   const { push } = useToast()
   const now = useNow(1000)
+  const drawerRef = useRef<HTMLElement>(null)
   const expiring = Math.max(0, Math.round((new Date(opportunity.expiresAt).getTime() - now) / 60000))
+  useModalFocus(drawerRef, true, onClose)
+
+  useEffect(() => {
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [])
+
   return (
     <AnimatePresence>
       <motion.div
@@ -65,6 +78,10 @@ function OpportunityDetail({
         onClick={onClose}
       >
         <motion.aside
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Opportunity dossier"
           initial={{ x: 460 }}
           animate={{ x: 0 }}
           exit={{ x: 470 }}
@@ -77,7 +94,7 @@ function OpportunityDetail({
               <span className="hud-label">Opportunity dossier</span>
               <Badge tone={statusTone[opportunity.status]}>{opportunity.status}</Badge>
             </div>
-            <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
+            <button type="button" className="icon-button" onClick={onClose} aria-label="Close opportunity dossier">
               <X size={15} />
             </button>
           </div>
@@ -97,7 +114,7 @@ function OpportunityDetail({
               { label: 'Expires', value: `${expiring}m`, tone: '#ffd166' },
             ].map((item) => (
               <div key={item.label} className="panel-flat px-3 py-2.5">
-                <div className="text-[0.52rem] uppercase tracking-[0.13em] text-[#617a9c]">{item.label}</div>
+                <div className="text-[0.52rem] uppercase tracking-[0.13em] text-[#7e93b5]">{item.label}</div>
                 <div className="num mt-1 text-[0.88rem] font-semibold" style={{ color: item.tone }}>
                   {item.value}
                 </div>
@@ -143,8 +160,8 @@ function OpportunityDetail({
           <div className="mt-6 space-y-2.5">
             {[
               { icon: ShieldCheck, label: 'Attention checks detected', value: `${opportunity.attentionChecks} traps`, detail: 'Trap guard will resolve before submission.' },
-              { icon: Crosshair, label: 'Assignment', value: opportunity.workerId ?? 'Unassigned', detail: opportunity.workerId ? 'Agent is holding the route.' : 'Auto-dispatch will claim on next sweep.' },
-              { icon: Zap, label: 'Discovery', value: timeAgo(opportunity.discoveredAt), detail: 'Indexed by the always-on sweep mesh.' },
+              { icon: Crosshair, label: 'Assignment', value: opportunity.workerId ?? 'Unassigned', detail: opportunity.workerId ? 'Agent is holding the route.' : 'Copy a dispatch request for the next live cycle.' },
+              { icon: Zap, label: 'Discovery', value: timeAgo(opportunity.discoveredAt), detail: 'Indexed by the last live cycle.' },
             ].map((row) => (
               <div key={row.label} className="flex items-start gap-3 rounded-xl border border-white/6 bg-white/[0.02] p-3">
                 <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/8 bg-white/[0.03] text-[#8fa5c4]">
@@ -155,7 +172,7 @@ function OpportunityDetail({
                     <span className="text-[0.66rem] text-[#8ea3c2]">{row.label}</span>
                     <span className="text-[0.66rem] font-semibold text-[#d9e8fb]">{row.value}</span>
                   </div>
-                  <div className="mt-0.5 text-[0.6rem] leading-relaxed text-[#617a9c]">{row.detail}</div>
+                  <div className="mt-0.5 text-[0.6rem] leading-relaxed text-[#7e93b5]">{row.detail}</div>
                 </div>
               </div>
             ))}
@@ -165,12 +182,23 @@ function OpportunityDetail({
             <button
               type="button"
               className="button-primary flex-1"
-              onClick={() => {
-                push('Mission dispatched', `${platform?.name ?? 'Provider'} · ${opportunity.title} assigned to ORION.`, 'ok')
+              onClick={async () => {
+                const request = {
+                  opportunityId: opportunity.id,
+                  platformId: opportunity.platformId,
+                  workerId: opportunity.workerId ?? 'auto',
+                  requestedAt: new Date().toISOString(),
+                }
+                try {
+                  await navigator.clipboard.writeText(JSON.stringify(request, null, 2))
+                  push('Dispatch request copied', 'Paste it into the bot control flow. The static hub does not write to the queue.', 'info')
+                } catch {
+                  push('Clipboard unavailable', 'Open the provider rail and claim the survey there.', 'warn')
+                }
                 onClose()
               }}
             >
-              <Zap size={13} /> Dispatch now
+              <Zap size={13} /> Copy dispatch request
             </button>
             {platform && (
               <a href={platform.url} target="_blank" rel="noreferrer noopener" className="button-ghost">
@@ -178,8 +206,8 @@ function OpportunityDetail({
               </a>
             )}
           </div>
-          <p className="mt-2 text-center text-[0.55rem] text-[#52698a]">
-            Auto-dispatch policy checked · profile fingerprint consistent · no intervention required
+          <p className="mt-2 text-center text-[0.55rem] text-[#6f86a8]">
+            Static hub: copies a dispatch request; the bot cycle performs the claim
           </p>
         </motion.aside>
       </motion.div>
@@ -190,19 +218,15 @@ function OpportunityDetail({
 export function Opportunities() {
   const { state, refresh, refreshing } = useData()
   const { push } = useToast()
-  const now = useNow(1000)
+  const now = useNow(30_000)
   const [params, setParams] = useSearchParams()
   const [status, setStatus] = useState<StatusFilter>('all')
-  const [platformId, setPlatformId] = useState(params.get('platform') ?? 'all')
+  const platformId = params.get('platform') ?? 'all'
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
-  const [autoDispatch, setAutoDispatch] = useState(true)
+  const [autoDispatch, setAutoDispatch] = useLocalSetting('moreigga.autoDispatchPreview', false)
   const [selected, setSelected] = useState<Opportunity | null>(null)
-
-  useEffect(() => {
-    const p = params.get('platform')
-    if (p) setPlatformId(p)
-  }, [params])
+  const closeSelected = useCallback(() => setSelected(null), [])
 
   if (!state) return null
 
@@ -223,16 +247,15 @@ export function Opportunities() {
     return true
   })
 
-  const avgFit = Math.round(
-    state.opportunities.reduce((s, o) => s + o.fit, 0) / Math.max(1, state.opportunities.length),
-  )
+  const avgFit = state.opportunities.length === 0
+    ? '—'
+    : String(Math.round(state.opportunities.reduce((s, o) => s + o.fit, 0) / state.opportunities.length))
   const expiringSoon = state.opportunities.filter(
     (o) => new Date(o.expiresAt).getTime() - now < 25 * 60_000,
   ).length
   const nextSweep = Math.max(0, Math.ceil((new Date(state.system.nextSweep).getTime() - now) / 60000))
 
   const clearPlatform = () => {
-    setPlatformId('all')
     const next = new URLSearchParams(params)
     next.delete('platform')
     setParams(next)
@@ -248,22 +271,24 @@ export function Opportunities() {
               <span className="hud-label hud-label-mint">Opportunity radar</span>
             </div>
             <h1 className="display mt-2 text-[2rem] font-semibold leading-[1.02] text-[#eef6ff] sm:text-[2.35rem]">
-              {state.opportunities.length > 0 ? 'Every open survey, already ranked.' : 'The radar is live.'}
+              {state.opportunities.length > 0 ? 'Every open survey, already ranked.' : 'The radar is armed.'}
             </h1>
             <p className="mt-2 max-w-2xl text-[0.8rem] leading-relaxed text-[#8ea3c2]">
-              The sweep mesh is linked to 28 provider rails and ready to deduplicate, score, and dispatch.
-              Connect platform credentials to start indexing live opportunities.
+              Twenty-eight adapters are linked. {state.system.cycle.authenticated} sessions are authenticated, so the
+              hub is in {state.system.cycle.mode}-run. Add a storage-state session to let the live cycle index and claim.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              aria-pressed={autoDispatch}
               onClick={() => {
-                setAutoDispatch((v) => !v)
+                const next = !autoDispatch
+                setAutoDispatch(next)
                 push(
-                  autoDispatch ? 'Auto-dispatch paused' : 'Auto-dispatch armed',
-                  autoDispatch ? 'Queued opportunities will wait for manual selection.' : 'The fleet will claim the highest-fit missions on the next sweep.',
-                  autoDispatch ? 'warn' : 'ok',
+                  next ? 'Auto-dispatch preview on' : 'Auto-dispatch preview off',
+                  'Saved locally. The engine dispatch policy is configured in the bot workflow, not this static page.',
+                  next ? 'ok' : 'warn',
                 )
               }}
               className={cn(
@@ -274,17 +299,17 @@ export function Opportunities() {
               )}
             >
               <span className={cn('h-1.5 w-1.5 rounded-full', autoDispatch ? 'bg-mint shadow-[0_0_8px_rgba(93,255,178,0.9)]' : 'bg-steel')} />
-              auto-dispatch {autoDispatch ? 'on' : 'off'}
+              auto-dispatch preview {autoDispatch ? 'on' : 'off'}
             </button>
             <button
               type="button"
               className="button-ghost"
               onClick={() => {
                 refresh()
-                push('Sweep triggered', 'All 28 rails are being re-indexed in the background.', 'info')
+                push('Ledger refreshed', 'Fetched the latest committed state ledger.', 'info')
               }}
             >
-              <RefreshCw size={13} className={cn(refreshing && 'animate-spin')} /> Scan all rails
+              <RefreshCw size={13} className={cn(refreshing && 'animate-spin')} /> Refresh feed
             </button>
             <Link to="/missions" className="button-primary">
               <Radar size={13} /> Mission control
@@ -297,7 +322,7 @@ export function Opportunities() {
         {[
           { label: 'In queue', value: num(statusCounts.queued), hint: 'auto-ranked', icon: Radar, accent: '#3db7ff' },
           { label: 'Agent-held', value: num(statusCounts.assigned + statusCounts.running), hint: 'routes locked', icon: Bot, accent: '#a06bff' },
-          { label: 'Avg fit score', value: `${avgFit}`, hint: 'profile match', icon: Target, accent: '#5dffb2' },
+          { label: 'Avg fit score', value: avgFit, hint: 'profile match', icon: Target, accent: '#5dffb2' },
           { label: 'Expiring soon', value: num(expiringSoon), hint: 'under 25 minutes', icon: Clock3, accent: '#ffd166' },
         ].map((item, i) => (
           <FadeIn key={item.label} delay={0.03 * i}>
@@ -306,7 +331,7 @@ export function Opportunities() {
                 <div>
                   <div className="hud-label">{item.label}</div>
                   <div className="num mt-1.5 text-[1.35rem] font-semibold text-[#f0f7ff]">{item.value}</div>
-                  <div className="mt-0.5 text-[0.58rem] text-[#617a9c]">{item.hint}</div>
+                  <div className="mt-0.5 text-[0.58rem] text-[#7e93b5]">{item.hint}</div>
                 </div>
                 <span
                   className="grid h-8 w-8 place-items-center rounded-xl border"
@@ -347,14 +372,16 @@ export function Opportunities() {
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
+                    aria-label="Search survey titles"
                     placeholder="Search survey titles…"
-                    className="w-full bg-transparent text-[0.72rem] text-[#d8e7fb] outline-none placeholder:text-[#52698a]"
+                    className="w-full bg-transparent text-[0.72rem] text-[#d8e7fb] outline-none placeholder:text-[#6f86a8]"
                   />
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="relative">
                     <Filter size={12} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#6f86a8]" />
                     <select
+                      aria-label="Filter by category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                       className="h-[34px] appearance-none rounded-xl border border-white/8 bg-[#070d16] pl-7 pr-7 text-[0.66rem] text-[#a9bdd8] outline-none"
@@ -368,8 +395,13 @@ export function Opportunities() {
                     <ChevronRight size={11} className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-[#6f86a8]" />
                   </div>
                   <select
+                    aria-label="Filter by platform"
                     value={platformId}
-                    onChange={(e) => setPlatformId(e.target.value)}
+                    onChange={(e) => {
+                      const next = new URLSearchParams(params)
+                      next.set('platform', e.target.value)
+                      setParams(next)
+                    }}
                     className="h-[34px] max-w-[150px] rounded-xl border border-white/8 bg-[#070d16] px-2.5 text-[0.66rem] text-[#a9bdd8] outline-none"
                   >
                     <option value="all">All platforms</option>
@@ -425,8 +457,16 @@ export function Opportunities() {
                     return (
                       <tr
                         key={o.id}
-                        className="table-row cursor-pointer border-b border-white/[0.035]"
+                        tabIndex={0}
+                        aria-label={`Open ${o.title}`}
+                        className="table-row cursor-pointer border-b border-white/[0.035] focus-visible:outline focus-visible:outline-2 focus-visible:outline-mint/60"
                         onClick={() => setSelected(o)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            setSelected(o)
+                          }
+                        }}
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2.5">
@@ -435,7 +475,7 @@ export function Opportunities() {
                               <div className="max-w-[250px] truncate text-[0.72rem] font-semibold text-[#d3e2f6]">
                                 {o.title}
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1.5 text-[0.55rem] text-[#617a9c]">
+                              <div className="mt-0.5 flex items-center gap-1.5 text-[0.55rem] text-[#7e93b5]">
                                 <span>{o.category}</span>
                                 <span>·</span>
                                 <span>{o.minutes} min</span>
@@ -447,18 +487,18 @@ export function Opportunities() {
                         </td>
                         <td className="px-4 py-3">
                           <div className="text-[0.66rem] text-[#a9bdd8]">{platform?.name}</div>
-                          <div className="mt-0.5 flex items-center gap-1 text-[0.54rem] text-[#617a9c]">
-                            <StatusDot tone={platform?.status === 'online' ? 'mint' : 'amber'} />
+                          <div className="mt-0.5 flex items-center gap-1 text-[0.54rem] text-[#7e93b5]">
+                            <StatusDot tone={platform?.authState === 'authenticated' ? 'mint' : 'electric'} />
                             <span className="max-w-[130px] truncate">{platform?.focus}</span>
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="num text-[0.74rem] font-semibold text-mint">{money(o.reward)}</div>
-                          <div className="text-[0.52rem] text-[#617a9c]">{o.attentionChecks} checks</div>
+                          <div className="text-[0.52rem] text-[#7e93b5]">{o.attentionChecks} checks</div>
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="num text-[0.68rem] text-[#c8d8ed]">{minutesLeft}m</div>
-                          <div className="text-[0.52rem] text-[#617a9c]">to expiry</div>
+                          <div className="text-[0.52rem] text-[#7e93b5]">to expiry</div>
                         </td>
                         <td className="px-4 py-3">
                           <div className="mx-auto w-[58px]">
@@ -476,7 +516,7 @@ export function Opportunities() {
                         </td>
                         <td className="px-4 py-3 text-right">
                           <div className="font-mono text-[0.6rem] text-[#a9bdd8]">{o.workerId ?? '—'}</div>
-                          <div className="text-[0.52rem] text-[#617a9c]">{o.workerId ? 'route locked' : 'open'}</div>
+                          <div className="text-[0.52rem] text-[#7e93b5]">{o.workerId ? 'route locked' : 'open'}</div>
                         </td>
                       </tr>
                     )
@@ -486,17 +526,17 @@ export function Opportunities() {
             </div>
             {filtered.length === 0 && (
               <div className="px-4 py-14 text-center">
-                <Radar size={22} className="mx-auto text-[#52698a]" />
+                <Radar size={22} className="mx-auto text-[#6f86a8]" />
                 <div className="mt-2 text-[0.78rem] font-semibold text-[#a9bdd8]">No opportunities match this filter.</div>
-                <div className="mt-1 text-[0.66rem] text-[#617a9c]">The sweep mesh will add new signals on the next pass.</div>
+                <div className="mt-1 text-[0.66rem] text-[#7e93b5]">The next live cycle will add new signals.</div>
               </div>
             )}
             <div className="flex items-center justify-between border-t border-white/5 px-4 py-2.5">
-              <span className="text-[0.58rem] text-[#617a9c]">
+              <span className="text-[0.58rem] text-[#7e93b5]">
                 Showing {Math.min(24, filtered.length)} · dedupe and expiring filters applied
               </span>
               <span className="flex items-center gap-1.5 text-[0.58rem] text-[#6f86a8]">
-                <span className="live-dot" /> sweep in {nextSweep}m
+                <span className="live-dot" /> next cycle in {nextSweep}m
               </span>
             </div>
           </Panel>
@@ -505,9 +545,9 @@ export function Opportunities() {
         <div className="space-y-3 xl:col-span-4">
           <FadeIn delay={0.15}>
             <Panel className="p-4">
-              <SectionHeading label="Sweep geometry" title="Discovery cadence" hint="Always-on, idle-free" />
+              <SectionHeading label="Cycle geometry" title="Discovery cadence" hint="30-minute bot cycle" />
               <div className="mt-4 flex items-center gap-4">
-                <Ring value={96} size={88} stroke={5} color="#3db7ff">
+                <Ring value={state.system.cycle.selfChecks.length === 0 ? 0 : (state.system.cycle.selfChecks.filter((check) => check.pass).length / state.system.cycle.selfChecks.length) * 100} size={88} stroke={5} color="#3db7ff">
                   <div className="text-center">
                     <div className="num text-[0.98rem] font-semibold text-[#eff8ff]">28</div>
                     <div className="text-[0.44rem] uppercase tracking-[0.14em] text-[#6f86a8]">rails</div>
@@ -516,8 +556,8 @@ export function Opportunities() {
                 <div className="flex-1 space-y-2">
                   {[
                     { label: 'Rails linked', value: `${state.platforms.length}/${state.platforms.length}` },
-                    { label: 'Sweep interval', value: '90 sec' },
-                    { label: 'Dedupe mode', value: 'armed' },
+                    { label: 'Cycle interval', value: '30 min' },
+                    { label: 'Dedupe mode', value: 'on' },
                     { label: 'Listing lag', value: state.opportunities.length > 0 ? 'live' : '—' },
                   ].map((row) => (
                     <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
@@ -530,10 +570,12 @@ export function Opportunities() {
               <div className="mt-4 rounded-xl border border-mint/15 bg-mint/[0.04] p-3">
                 <div className="flex items-center gap-1.5">
                   <Sparkles size={12} className="text-mint" />
-                  <span className="text-[0.64rem] font-semibold text-[#c9ffe4]">Queue never sleeps</span>
+                  <span className="text-[0.64rem] font-semibold text-[#c9ffe4]">Dry-run now, live on session</span>
                 </div>
                 <p className="mt-1 text-[0.6rem] leading-relaxed text-[#7f9a92]">
-                  When a rail runs dry, the mesh rotates to the next provider. No agent waits on a single site.
+                  {state.system.cycle.authenticated === 0
+                    ? 'Add one storage-state session and the next cycle rotates across any rails you authenticate.'
+                    : 'The live cycle rotates across authenticated rails. No agent waits on a dry rail.'}
                 </p>
               </div>
             </Panel>
@@ -577,7 +619,7 @@ export function Opportunities() {
                 <div className="mt-2 flex h-[124px] items-center justify-center rounded-xl border border-white/6 bg-white/[0.015] text-center">
                   <div>
                     <div className="text-[0.66rem] font-semibold text-[#a9bdd8]">No category data yet</div>
-                    <div className="mt-0.5 text-[0.56rem] text-[#617a9c]">Populates from discovered opportunities.</div>
+                    <div className="mt-0.5 text-[0.56rem] text-[#7e93b5]">Populates from discovered opportunities.</div>
                   </div>
                 </div>
               )}
@@ -586,7 +628,7 @@ export function Opportunities() {
 
           <FadeIn delay={0.21}>
             <Panel className="p-4">
-              <SectionHeading label="Dispatch doctrine" title="Auto-selection rules" hint="Prioritized per sweep" />
+              <SectionHeading label="Dispatch doctrine" title="Configured selection rules" hint="Applied by the live engine" />
               <div className="mt-3 space-y-2">
                 {[
                   ['Fit score', '≥ 82 required', 'mint'],
@@ -604,8 +646,8 @@ export function Opportunities() {
                 ))}
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 text-[0.58rem]">
-                <span className="text-[#617a9c]">Queue velocity</span>
-                <span className="num text-mint">+{num(statusCounts.queued)} in 90m</span>
+                <span className="text-[#7e93b5]">Queue depth</span>
+                <span className="num text-mint">{num(statusCounts.queued)} queued now</span>
               </div>
             </Panel>
           </FadeIn>
@@ -616,7 +658,7 @@ export function Opportunities() {
         <OpportunityDetail
           opportunity={selected}
           platform={platformMap.get(selected.platformId)}
-          onClose={() => setSelected(null)}
+          onClose={closeSelected}
         />
       )}
     </div>

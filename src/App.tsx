@@ -1,18 +1,41 @@
 import { motion } from 'framer-motion'
 import { RefreshCw } from 'lucide-react'
+import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { CaveBackground } from './components/CaveBackground'
 import { CaveMark } from './components/CaveMark'
 import { Layout } from './components/Layout'
 import { ToastProvider } from './components/Toast'
 import { DataProvider, useData } from './lib/store'
-import { Analytics } from './pages/Analytics'
-import { Command } from './pages/Command'
-import { Fleet } from './pages/Fleet'
-import { Missions } from './pages/Missions'
-import { Opportunities } from './pages/Opportunities'
-import { Payouts } from './pages/Payouts'
-import { Profile } from './pages/Profile'
+
+const Command = lazy(() => import('./pages/Command').then((module) => ({ default: module.Command })))
+const Opportunities = lazy(() => import('./pages/Opportunities').then((module) => ({ default: module.Opportunities })))
+const Missions = lazy(() => import('./pages/Missions').then((module) => ({ default: module.Missions })))
+const Payouts = lazy(() => import('./pages/Payouts').then((module) => ({ default: module.Payouts })))
+const Analytics = lazy(() => import('./pages/Analytics').then((module) => ({ default: module.Analytics })))
+const Fleet = lazy(() => import('./pages/Fleet').then((module) => ({ default: module.Fleet })))
+const Profile = lazy(() => import('./pages/Profile').then((module) => ({ default: module.Profile })))
+
+function RouteFallback() {
+  return (
+    <div className="space-y-4">
+      <div className="panel h-28 animate-pulse p-5">
+        <div className="h-2 w-28 rounded bg-white/10" />
+        <div className="mt-4 h-5 w-64 rounded bg-white/10" />
+        <div className="mt-3 h-2 w-96 max-w-full rounded bg-white/5" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div key={index} className="panel h-24 animate-pulse p-4">
+            <div className="h-2 w-20 rounded bg-white/10" />
+            <div className="mt-3 h-6 w-28 rounded bg-white/10" />
+          </div>
+        ))}
+      </div>
+      <div className="panel h-72 animate-pulse" />
+    </div>
+  )
+}
 
 function BootGate() {
   const { state, loading, error, refresh, refreshing } = useData()
@@ -41,12 +64,12 @@ function BootGate() {
               <RefreshCw size={12} className={refreshing ? 'animate-spin' : ''} /> Retry sync
             </button>
           )}
-          <div className="mt-8 flex items-center gap-3 font-mono text-[0.52rem] uppercase tracking-[0.16em] text-[#52698a]">
-            <span>28 rails</span>
+          <div className="mt-8 flex items-center gap-3 font-mono text-[0.52rem] uppercase tracking-[0.16em] text-[#6f86a8]">
+            <span>28 adapters</span>
             <span>·</span>
-            <span>14 agents</span>
+            <span>14 configured</span>
             <span>·</span>
-            <span>0 interventions</span>
+            <span>dry-run</span>
           </div>
         </div>
       </div>
@@ -55,7 +78,8 @@ function BootGate() {
 
   return (
     <HashRouter>
-      <Routes>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
         <Route element={<Layout />}>
           <Route index element={<Command />} />
           <Route path="opportunities" element={<Opportunities />} />
@@ -80,8 +104,9 @@ function BootGate() {
               </motion.div>
             }
           />
-        </Route>
-      </Routes>
+          </Route>
+        </Routes>
+      </Suspense>
     </HashRouter>
   )
 }

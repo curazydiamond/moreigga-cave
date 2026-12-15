@@ -24,7 +24,7 @@ export interface Persona {
   politicalLean: string
   religion: string
   health: { rating: string; conditions: string[]; smoker: boolean; exercise: string; sleepHours: string; wearables: string[] }
-  tech: { devices: string[]; os: string; earlyAdopter: boolean; onlineHours: number }
+  tech: { devices: string[]; os: string; earlyAdopter: boolean; onlineHours: string }
   shopping: { groceries: string; bigBox: string; amazonFrequency: string; delivery: string }
   media: { streaming: string[]; music: string[]; gaming: string[]; socials: string[]; news: string[] }
   travel: { frequency: string; domestic: number; international: number; loyalty: string[]; bookingMethod: string }
@@ -135,27 +135,27 @@ export const OPEN_TEXT = {
  * responses. Every answer is derived from the persona so no contradiction
  * can ever appear across providers.
  */
-export const SCREENER_MAP: Array<{ match: RegExp; answer: () => string }> = [
-  { match: /\b(age|how old)\b/i, answer: () => '34' },
-  { match: /\b(zip ?code|zip)\b/i, answer: () => '78704' },
-  { match: /\b(gender|sex)\b/i, answer: () => 'Male' },
-  { match: /\b(married|marital|relationship status)\b/i, answer: () => 'Married' },
-  { match: /\b(children|kids|dependents)\b/i, answer: () => 'None' },
-  { match: /\b(household size)\b/i, answer: () => '2' },
-  { match: /\b(income|salary|earn)\b/i, answer: () => '$95,000 – $124,999' },
-  { match: /\b(education|degree|education level)\b/i, answer: () => "Bachelor's degree" },
-  { match: /\b(employ(ed|ment)|job|occupation)\b/i, answer: () => 'Employed full-time' },
-  { match: /\b(industry|sector|what industry)\b/i, answer: () => 'Software & technology' },
-  { match: /\b(own|rent)\b.*\b(home|house|apartment)\b/i, answer: () => 'Own' },
-  { match: /\b(state|which state|where do you live)\b/i, answer: () => 'Texas' },
-  { match: /\b(hispanic|latino)\b/i, answer: () => 'No, not of Hispanic, Latino, or Spanish origin' },
-  { match: /\b(race|ethnicity|origin)\b/i, answer: () => 'White / Caucasian' },
-  { match: /\b(smoke|cigarette|vape|tobacco)\b/i, answer: () => 'No, I do not use any tobacco products' },
-  { match: /\b(vehicle|car|drive|automobile)\b/i, answer: () => 'SUV / crossover' },
-  { match: /\b(dog|cat|pet)\b/i, answer: () => 'Dog' },
-  { match: /\b(streaming|netflix|watch)\b/i, answer: () => 'Yes, I subscribe to 3 or more streaming services' },
-  { match: /\b(shop|shopping|online shop)\b/i, answer: () => 'Online, several times per week' },
-  { match: /\b(smartphone|phone|mobile device)\b/i, answer: () => 'iPhone' },
-  { match: /\b(computer|laptop|desktop)\b/i, answer: () => 'MacBook laptop' },
-  { match: /\b(exercise|workout|fitness|gym)\b/i, answer: () => '3–4 times per week' },
+export const SCREENER_MAP: Array<{ match: RegExp; answers: string[] }> = [
+  { match: /\b(children|child|kids?|dependents?)\b/i, answers: ['None', 'No children', '0'] },
+  { match: /\b(age|how old)\b/i, answers: ['34', '34 years old'] },
+  { match: /\b(zip ?code|zip|postal code)\b/i, answers: ['78704', '78704-'] },
+  { match: /\b(gender|sex)\b/i, answers: ['Male', 'Man'] },
+  { match: /\b(married|marital|relationship status)\b/i, answers: ['Married'] },
+  { match: /\b(household size)\b/i, answers: ['2', 'Two'] },
+  { match: /\b(income|salary|earn)\b/i, answers: ['$95,000 – $124,999', '$95,000-$124,999', '$100,000-$124,999', '$95,000 to $124,999'] },
+  { match: /\b(education|degree|education level)\b/i, answers: ["Bachelor's degree", "Bachelor's", 'College graduate', '4-year degree'] },
+  { match: /\b(employ(ed|ment)|job|occupation)\b/i, answers: ['Employed full-time', 'Full-time employed', 'Employed'] },
+  { match: /\b(industry|sector|what industry)\b/i, answers: ['Software & technology', 'Software', 'Technology', 'Information technology'] },
+  { match: /\b(own|rent)\b.*\b(home|house|apartment)\b/i, answers: ['Own', 'Own home', 'Homeowner'] },
+  { match: /\b(state|which state|where do you live)\b/i, answers: ['Texas', 'TX'] },
+  { match: /\b(hispanic|latino)\b/i, answers: ['No', 'No, not of Hispanic, Latino, or Spanish origin'] },
+  { match: /\b(race|ethnicity|origin)\b/i, answers: ['White', 'Caucasian', 'White / Caucasian'] },
+  { match: /\b(smoke|cigarette|vape|tobacco)\b/i, answers: ['No', 'Non-smoker', 'No, I do not use any tobacco products'] },
+  { match: /\b(vehicle|car|drive|automobile)\b/i, answers: ['SUV', 'SUV / crossover', 'Crossover'] },
+  { match: /\b(dog|cat|pet)\b/i, answers: ['Dog', 'Dog owner', 'Yes, dog'] },
+  { match: /\b(streaming|netflix|watch)\b/i, answers: ['Yes', '3 or more', 'Yes, I subscribe to 3 or more streaming services'] },
+  { match: /\b(shop|shopping|online shop)\b/i, answers: ['Online', 'Online, several times per week', 'Several times per week'] },
+  { match: /\b(smartphone|phone|mobile device)\b/i, answers: ['iPhone', 'Apple'] },
+  { match: /\b(computer|laptop|desktop)\b/i, answers: ['MacBook', 'Mac', 'Laptop', 'MacBook laptop'] },
+  { match: /\b(exercise|workout|fitness|gym)\b/i, answers: ['3–4 times per week', '3-4 times per week', '3–4 times'] },
 ]

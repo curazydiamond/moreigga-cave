@@ -15,10 +15,11 @@ import {
   Wallet,
   X,
 } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { clock, cn, money, pct, timeAgo } from '../lib/format'
 import { useData, useNow } from '../lib/store'
+import { useModalFocus } from '../lib/useModalFocus'
 import { CaveBackground } from './CaveBackground'
 import { CaveMark } from './CaveMark'
 import { Progress, StatusDot } from './ui'
@@ -75,6 +76,8 @@ function Logo({ compact = false }: { compact?: boolean }) {
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { state } = useData()
+  const systemStatus = state?.system.status ?? 'standby'
+  const statusTone = systemStatus === 'operational' ? 'mint' : systemStatus === 'degraded' ? 'coral' : 'amber'
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-6 pt-5">
@@ -109,7 +112,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   )}
                   <ChevronRight
                     size={12}
-                    className="shrink-0 text-[#52698a] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                    className="shrink-0 text-[#6f86a8] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
                   />
                 </NavLink>
               ))}
@@ -122,7 +125,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <div className="panel-flat scan-line overflow-hidden p-3.5">
           <div className="flex items-center justify-between">
             <span className="hud-label">Cave core</span>
-            <StatusDot tone="mint" pulse />
+            <StatusDot tone={statusTone} pulse={systemStatus === 'operational'} />
           </div>
           <div className="mt-3 flex items-center gap-3">
             <div className="relative grid h-12 w-12 place-items-center">
@@ -132,19 +135,24 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             </div>
             <div className="min-w-0">
               <div className="font-mono text-[0.72rem] font-semibold text-[#d9f8ec]">
-                {state ? `${state.stats.workersOnline}/${state.stats.workersTotal}` : '—'} agents
+                {state ? `${state.stats.workersOnline} active` : '— active'}
+                <span className="text-[#7187a7]"> / {state?.stats.workersConfigured ?? 14} configured</span>
               </div>
-              <div className="text-[0.62rem] text-[#7187a7]">0 idle · all rails live</div>
+              <div className="text-[0.62rem] text-[#7187a7]">
+                {state ? state.system.note : 'Connecting to ledger'}
+              </div>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between text-[0.6rem]">
-            <span className="text-[#7187a7]">Uplink</span>
+            <span className="text-[#7187a7]">Scheduler</span>
             <span className="num text-mint">{state ? pct(state.stats.uptime, 2) : '—'}</span>
           </div>
           <Progress value={state?.stats.uptime ?? 0} height={3} className="mt-1.5" />
           <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5">
-            <span className="text-[0.58rem] uppercase tracking-[0.16em] text-[#5f7697]">CAVE-OS 4.2.1</span>
-            <span className="font-mono text-[0.58rem] text-[#6f86a8]">NOMINAL</span>
+            <span className="text-[0.58rem] uppercase tracking-[0.16em] text-[#6f86a8]">
+              {state?.system.version ?? 'CAVE-OS'}
+            </span>
+            <span className="font-mono text-[0.58rem] text-[#6f86a8]">{systemStatus.toUpperCase()}</span>
           </div>
         </div>
       </div>
@@ -155,7 +163,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { state, refresh } = useData()
   const navigate = useNavigate()
+  const panelRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
+  useModalFocus(panelRef, open, onClose)
   const items = useMemo(() => {
     const pages = [
       { id: 'command', label: 'Command deck', hint: 'Overview', to: '/', icon: LayoutDashboard },
@@ -181,20 +191,20 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
   }, [query, state])
 
   useEffect(() => {
-    if (!open) setQuery('')
-  }, [open])
-
-  useEffect(() => {
     if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'Enter' && items[0]) {
+      if (e.key === 'Enter' && items[0] && document.activeElement?.tagName === 'INPUT') {
         navigate(items[0].to)
         onClose()
       }
     }
     window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', handler)
+    }
   }, [open, items, navigate, onClose])
 
   return (
@@ -208,10 +218,14 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: -12, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.99 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command index"
             className="panel w-full max-w-xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
@@ -221,8 +235,9 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search command index"
                 placeholder="Search decks, platforms, signals…"
-                className="flex-1 bg-transparent text-[0.82rem] text-[#e5f1ff] outline-none placeholder:text-[#5f7697]"
+                className="flex-1 bg-transparent text-[0.82rem] text-[#e5f1ff] outline-none placeholder:text-[#6f86a8]"
               />
               <kbd className="rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[0.58rem] text-[#6f86a8]">
                 ESC
@@ -254,7 +269,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
               )}
             </div>
             <div className="flex items-center justify-between border-t border-white/5 px-4 py-2">
-              <span className="text-[0.6rem] text-[#5f7697]">MOREIGGA CAVE · COMMAND INDEX</span>
+              <span className="text-[0.6rem] text-[#6f86a8]">MOREIGGA CAVE · COMMAND INDEX</span>
               <button
                 type="button"
                 onClick={() => {
@@ -311,14 +326,37 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
         </button>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <div className="flex items-center gap-1.5 rounded-full border border-mint/20 bg-mint/[0.06] px-2.5 py-1">
-            <StatusDot tone="mint" pulse />
-            <span className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-[#afffda]">Autopilot</span>
+          <div
+            className={cn(
+              'flex items-center gap-1.5 rounded-full border px-2.5 py-1',
+              state?.system.status === 'operational'
+                ? 'border-mint/20 bg-mint/[0.06]'
+                : state?.system.status === 'degraded'
+                  ? 'border-coral/25 bg-coral/[0.06]'
+                  : 'border-amber/20 bg-amber/[0.05]',
+            )}
+          >
+            <StatusDot
+              tone={state?.system.status === 'operational' ? 'mint' : state?.system.status === 'degraded' ? 'coral' : 'amber'}
+              pulse={state?.system.status === 'operational'}
+            />
+            <span
+              className={cn(
+                'text-[0.56rem] font-bold uppercase tracking-[0.16em]',
+                state?.system.status === 'operational'
+                  ? 'text-[#afffda]'
+                  : state?.system.status === 'degraded'
+                    ? 'text-[#ffc4ce]'
+                    : 'text-[#ffe7ad]',
+              )}
+            >
+              {state?.system.status === 'operational' ? 'Autopilot' : state?.system.status === 'degraded' ? 'Degraded' : 'Standby'}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 rounded-full border border-white/8 bg-white/[0.02] px-2.5 py-1">
             <Activity size={10} className="text-electric" />
             <span className="font-mono text-[0.58rem] text-[#8fa5c4]">
-              {state ? `${state.stats.workersOnline}/${state.stats.workersTotal} agents` : '— agents'}
+              {state ? `${state.stats.workersOnline} active` : '— active'}
             </span>
           </div>
         </div>
@@ -336,7 +374,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
         <div className="hidden items-center gap-2 border-l border-white/8 pl-3 sm:flex">
           <div className="text-right">
             <div className="num text-[0.7rem] text-[#cfe0f6]">{clock(new Date(now))}</div>
-            <div className="text-[0.54rem] uppercase tracking-[0.14em] text-[#607595]">
+            <div className="text-[0.54rem] uppercase tracking-[0.14em] text-[#7e93b5]">
               {state ? timeAgo(state.system.lastSync, now) : 'syncing'}
             </div>
           </div>
@@ -361,6 +399,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
             className="icon-button"
             onClick={() => setNotify((v) => !v)}
             aria-label="Signals"
+            aria-expanded={notify}
           >
             <Bell size={14} />
             <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_8px_rgba(93,255,178,0.9)]" />
@@ -375,8 +414,8 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
                 className="panel absolute right-0 top-11 w-[290px] p-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="hud-label">Signal log</span>
-                  <span className="chip chip-mint">live</span>
+                  <span className="hud-label">Cycle log</span>
+                  <span className="chip chip-electric">{state?.system.cycle.mode ?? 'dry'}</span>
                 </div>
                 <div className="mt-3 space-y-2.5">
                   {state?.events.slice(0, 3).map((event) => (
@@ -384,7 +423,7 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
                       <StatusDot tone={event.severity === 'warn' ? 'amber' : 'mint'} />
                       <div className="min-w-0">
                         <div className="truncate text-[0.68rem] text-[#c7d8ee]">{event.message}</div>
-                        <div className="mt-0.5 font-mono text-[0.56rem] text-[#607595]">{timeAgo(event.ts, now)}</div>
+                        <div className="mt-0.5 font-mono text-[0.56rem] text-[#7e93b5]">{timeAgo(event.ts, now)}</div>
                       </div>
                     </div>
                   ))}
@@ -412,9 +451,10 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const { state } = useData()
-  const now = useNow(1000)
+  const mobileNavRef = useRef<HTMLElement>(null)
+  const { state, source } = useData()
   const location = useLocation()
+  useModalFocus(mobileNavRef, menuOpen, () => setMenuOpen(false))
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -428,16 +468,24 @@ export function Layout() {
   }, [])
 
   useEffect(() => {
-    setMenuOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [location.pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [menuOpen])
 
   return (
     <div className="relative min-h-screen">
       <CaveBackground />
 
       <div className="relative z-10 flex min-h-screen">
-        <aside className="fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-[rgba(130,163,220,0.1)] bg-[rgba(5,9,16,0.62)] backdrop-blur-2xl lg:block">
+        <aside aria-label="Primary navigation" className="fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-[rgba(130,163,220,0.1)] bg-[rgba(5,9,16,0.62)] backdrop-blur-2xl lg:block">
           <Sidebar />
         </aside>
 
@@ -451,6 +499,10 @@ export function Layout() {
               onClick={() => setMenuOpen(false)}
             >
               <motion.aside
+                ref={mobileNavRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Navigation menu"
                 initial={{ x: -280 }}
                 animate={{ x: 0 }}
                 exit={{ x: -280 }}
@@ -488,10 +540,12 @@ export function Layout() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <footer className="mx-auto mt-12 flex w-full max-w-[1480px] flex-col items-start justify-between gap-2 border-t border-white/5 pt-4 text-[0.58rem] uppercase tracking-[0.14em] text-[#52698a] sm:flex-row sm:items-center">
+            <footer className="mx-auto mt-12 flex w-full max-w-[1480px] flex-col items-start justify-between gap-2 border-t border-white/5 pt-4 text-[0.58rem] uppercase tracking-[0.14em] text-[#6f86a8] sm:flex-row sm:items-center">
               <span>MOREIGGA CAVE · AUTONOMOUS RESEARCH OPERATIONS</span>
               <span className="font-mono normal-case tracking-normal">
-                {state ? `LEDGER ${state.system.version} · ${timeAgo(state.system.lastSync, now)}` : 'LEDGER SYNC'}
+                {state
+                  ? `${state.system.cycle.authenticated} AUTHENTICATED · ${state.stats.workersConfigured} CONFIGURED · ${source === 'remote' ? 'REMOTE' : 'BUNDLED'} LEDGER · ${timeAgo(state.system.lastSync)} · ${state.system.cycle.mode.toUpperCase()}`
+                  : 'LEDGER SYNC'}
               </span>
             </footer>
           </main>

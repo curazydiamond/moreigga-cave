@@ -148,15 +148,15 @@ function ChartTip({
   )
 }
 
-function CaveCore({ throughput, goal, peak, agents }: { throughput: number; goal: number; peak: number; agents: number }) {
+function CaveCore({ throughput, goal, peak, agents, configured }: { throughput: number; goal: number; peak: number; agents: number; configured: number }) {
   const ratio = Math.min(100, (throughput / goal) * 100)
   return (
     <Panel className="relative overflow-hidden p-4">
       <SectionHeading
         label="Autonomy core"
         title="Cave reactor"
-        hint={throughput > 0 ? "Self-directed survey execution" : "Armed — awaiting credentials"}
-        actions={<Badge tone="mint">nominal</Badge>}
+        hint={throughput > 0 ? 'Self-directed survey execution' : 'Dry-run — awaiting sessions'}
+        actions={<Badge tone={throughput > 0 ? 'mint' : 'amber'}>{throughput > 0 ? 'live' : 'standby'}</Badge>}
       />
       <div className="relative mx-auto mt-3 max-w-[230px]">
         <div className="orbit-wrap">
@@ -176,8 +176,8 @@ function CaveCore({ throughput, goal, peak, agents }: { throughput: number; goal
             </div>
           </div>
           <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/8 bg-[#070d16]/80 px-2 py-0.5">
-            <span className="live-dot" />
-            <span className="font-mono text-[0.52rem] text-[#8fa5c4]">{agents} agents linked</span>
+            <span className={throughput > 0 ? 'live-dot' : 'h-1.5 w-1.5 rounded-full bg-amber'} />
+            <span className="font-mono text-[0.52rem] text-[#8fa5c4]">{agents} active / {configured} configured</span>
           </div>
         </div>
       </div>
@@ -191,11 +191,11 @@ function CaveCore({ throughput, goal, peak, agents }: { throughput: number; goal
       <div className="mt-3 grid grid-cols-3 gap-2">
         {[
           { label: 'Peak', value: `${peak.toFixed(0)}/hr` },
-          { label: 'Idle', value: '0' },
-          { label: 'Handoffs', value: '0' },
+          { label: 'Active', value: String(agents) },
+          { label: 'Configured', value: String(configured) },
         ].map((item) => (
           <div key={item.label} className="rounded-lg border border-white/6 bg-white/[0.02] px-2 py-1.5">
-            <div className="text-[0.52rem] uppercase tracking-[0.12em] text-[#617a9c]">{item.label}</div>
+            <div className="text-[0.52rem] uppercase tracking-[0.12em] text-[#7e93b5]">{item.label}</div>
             <div className="num mt-0.5 text-[0.72rem] text-[#d7e6f9]">{item.value}</div>
           </div>
         ))}
@@ -226,7 +226,7 @@ function SignalRow({ event, now }: { event: LedgerEvent; now: number }) {
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-[0.68rem] leading-snug text-[#c2d4ea]">{event.message}</div>
-        <div className="mt-0.5 flex items-center gap-2 text-[0.56rem] text-[#5f7697]">
+        <div className="mt-0.5 flex items-center gap-2 text-[0.56rem] text-[#6f86a8]">
           <span className="font-mono uppercase">{event.type}</span>
           <span>·</span>
           <span>{timeAgo(event.ts, now)}</span>
@@ -245,7 +245,7 @@ function PayoutRail({ platform }: { platform: Platform }) {
       <PlatformGlyph short={platform.short} color={platform.color} size={27} />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[0.7rem] font-semibold text-[#ccdcf1]">{platform.name}</div>
-        <div className="text-[0.56rem] text-[#617a9c]">
+        <div className="text-[0.56rem] text-[#7e93b5]">
           {platform.minPayout} min · {platform.payoutWindow}
         </div>
       </div>
@@ -281,7 +281,7 @@ function MissionRow({ mission, platform }: { mission: Mission; platform?: Platfo
       </div>
       <div className="hidden text-right sm:block">
         <div className="num text-[0.68rem] text-mint">{money(mission.reward)}</div>
-        <div className="font-mono text-[0.52rem] text-[#607595]">{mission.workerId}</div>
+        <div className="font-mono text-[0.52rem] text-[#7e93b5]">{mission.workerId}</div>
       </div>
     </div>
   )
@@ -293,7 +293,7 @@ function OpportunityRow({ opportunity, platform }: { opportunity: Opportunity; p
       {platform && <PlatformGlyph short={platform.short} color={platform.color} size={27} />}
       <div className="min-w-0 flex-1">
         <div className="truncate text-[0.68rem] font-semibold text-[#c9d9ef] group-hover:text-mint">{opportunity.title}</div>
-        <div className="text-[0.55rem] text-[#617a9c]">
+        <div className="text-[0.55rem] text-[#7e93b5]">
           {platform?.name} · {opportunity.category} · {opportunity.minutes} min
         </div>
       </div>
@@ -301,14 +301,14 @@ function OpportunityRow({ opportunity, platform }: { opportunity: Opportunity; p
         <div className="num text-[0.68rem] text-mint">{money(opportunity.reward)}</div>
         <div className="font-mono text-[0.52rem] text-[#6f86a8]">fit {opportunity.fit}</div>
       </div>
-      <ChevronRight size={12} className="text-[#52698a] transition-transform group-hover:translate-x-0.5 group-hover:text-mint" />
+      <ChevronRight size={12} className="text-[#6f86a8] transition-transform group-hover:translate-x-0.5 group-hover:text-mint" />
     </Link>
   )
 }
 
 export function Command() {
   const { state } = useData()
-  const now = useNow(1000)
+  const now = useNow(30_000)
   const [range, setRange] = useState<'24h' | '7d' | '30d'>('24h')
   if (!state) return null
 
@@ -330,12 +330,15 @@ export function Command() {
           title={stats.completedToday > 0 ? 'The cave is working.' : 'The cave is armed.'}
           description={
             stats.completedToday > 0
-              ? 'Twenty-eight research rails are being swept, ranked, and completed by a synchronized agent fleet. No interventions open, no idle threads.'
-              : 'Twenty-eight research rails are linked and the 14-agent fleet is online. Connect platform credentials to start live completions — every metric below will populate from real survey events.'
+              ? `Twenty-eight adapters linked and ${state.system.cycle.authenticated} authenticated. The fleet is executing the current cycle ledger.`
+              : `Twenty-eight adapters linked and ${stats.workersConfigured} agents configured. ${state.system.cycle.authenticated} sessions are authenticated, so the cycle is dry-run. Add a storage-state session to start live completions.`
           }
           nextSweep={nextSweep}
           throughput={stats.throughputHour}
           completedToday={stats.completedToday}
+          authenticated={state.system.cycle.authenticated}
+          configured={stats.workersConfigured}
+          mode={state.system.cycle.mode}
         />
       </FadeIn>
 
@@ -427,7 +430,7 @@ export function Command() {
               />
               <div className="flex items-center gap-2">
                 <span className="hidden items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[#7e93b5] sm:flex">
-                  <span className="live-dot" /> streaming
+                  <span className="live-dot" /> ledger feed
                 </span>
                 <Tabs
                   value={range}
@@ -525,6 +528,7 @@ export function Command() {
             goal={stats.goalPerHour}
             peak={stats.throughputPeak}
             agents={state.stats.workersOnline}
+            configured={state.stats.workersConfigured}
           />
         </FadeIn>
       </div>
@@ -533,10 +537,10 @@ export function Command() {
         <FadeIn delay={0.2} className="lg:col-span-5">
           <Panel className="flex h-full flex-col p-4">
             <SectionHeading
-              label="Signal stream"
-              title="What the cave is doing"
-              hint={`${state.events.length} verified events · live ledger`}
-              actions={<Badge tone="mint">live</Badge>}
+              label="Cycle stream"
+              title="What the cycle did"
+              hint={`${state.events.length} cycle events · ledger`}
+              actions={<Badge tone={state.system.cycle.mode === 'live' ? 'mint' : 'amber'}>{state.system.cycle.mode}</Badge>}
             />
             <div className="mt-2 max-h-[310px] flex-1 divide-y divide-white/5 overflow-y-auto pr-1">
               {state.events.slice(0, 9).map((event) => (
@@ -570,7 +574,7 @@ export function Command() {
                   <PayoutRail key={platform.id} platform={platform} />
                 ))
               ) : (
-                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
+                <div className="py-6 text-center text-[0.68rem] text-[#7e93b5]">
                   No claimable balances yet. Rewards appear here as surveys are approved.
                 </div>
               )}
@@ -584,7 +588,7 @@ export function Command() {
 
         <FadeIn delay={0.26} className="lg:col-span-3">
           <Panel className="flex h-full flex-col p-4">
-            <SectionHeading label="Autonomy health" title={stats.completedToday > 0 ? "No interventions" : "Awaiting first mission"} hint="Self-correction online" />
+            <SectionHeading label="Autonomy health" title={stats.completedToday > 0 ? 'No interventions' : 'Awaiting first completion'} hint="Scheduler + self-checks" />
             <div className="mt-3 flex items-center justify-center">
               <Ring value={stats.attentionPassRate} size={104} stroke={6}>
                 <div className="text-center">
@@ -600,7 +604,7 @@ export function Command() {
                 { label: 'Approval rate', value: stats.approvalRate > 0 ? pct(stats.approvalRate) : '—' },
                 { label: 'Disqualification', value: stats.completedToday > 0 ? pct(stats.disqualificationRate) : '—' },
                 { label: 'Avg latency', value: stats.avgLatency > 0 ? `${stats.avgLatency}ms` : '—' },
-                { label: 'Uptime', value: pct(stats.uptime, 2) },
+                { label: 'Scheduler', value: pct(stats.uptime, 2) },
               ].map((row) => (
                 <div key={row.label} className="flex items-center justify-between text-[0.62rem]">
                   <span className="text-[#7e93b5]">{row.label}</span>
@@ -610,7 +614,7 @@ export function Command() {
             </div>
             <div className="mt-auto flex items-center gap-1.5 border-t border-white/5 pt-2.5">
               <ShieldCheck size={11} className="text-mint" />
-              <span className="text-[0.58rem] text-[#7f9a92]">Trap guard, cadence shield, consistency mesh active</span>
+              <span className="text-[0.58rem] text-[#7f9a92]">Trap guard, cadence shield, consistency mesh armed</span>
             </div>
           </Panel>
         </FadeIn>
@@ -638,8 +642,8 @@ export function Command() {
                   <MissionRow key={mission.id} mission={mission} platform={platformMap.get(mission.platformId)} />
                 ))
               ) : (
-                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
-                  No missions in flight. The fleet will claim the first opportunity when credentials are connected.
+                <div className="py-6 text-center text-[0.68rem] text-[#7e93b5]">
+                  No missions in flight. The fleet is configured; add an authenticated session to claim the first opportunity.
                 </div>
               )}
             </div>
@@ -660,8 +664,8 @@ export function Command() {
                   <OpportunityRow key={opportunity.id} opportunity={opportunity} platform={platformMap.get(opportunity.platformId)} />
                 ))
               ) : (
-                <div className="py-6 text-center text-[0.68rem] text-[#617a9c]">
-                  No opportunities indexed yet. The sweep mesh is linked and ready.
+                <div className="py-6 text-center text-[0.68rem] text-[#7e93b5]">
+                  No opportunities indexed yet. The live cycle will index them once a session is authenticated.
                 </div>
               )}
             </div>
@@ -684,12 +688,18 @@ function PageHeaderInline({
   nextSweep,
   throughput,
   completedToday,
+  authenticated,
+  configured,
+  mode,
 }: {
   title: string
   description: string
   nextSweep: number
   throughput: number
   completedToday: number
+  authenticated: number
+  configured: number
+  mode: 'dry' | 'live'
 }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -707,20 +717,20 @@ function PageHeaderInline({
         <div className="flex items-center gap-2 rounded-xl border border-mint/20 bg-mint/[0.05] px-3 py-2">
           <Sparkles size={13} className="text-mint" />
           <div>
-            <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">{throughput.toFixed(1)}/hr live</div>
-            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">autopilot engaged</div>
+            <div className="num text-[0.7rem] font-semibold text-[#c9ffe4]">{throughput.toFixed(1)}/hr</div>
+            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">{mode === 'live' ? 'live cycle' : 'dry-run'}</div>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2">
           <Clock3 size={13} className="text-electric" />
           <div>
-            <div className="num text-[0.7rem] font-semibold text-[#cfe0f6]">sweep in {nextSweep}m</div>
-            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">28 rails linked</div>
+            <div className="num text-[0.7rem] font-semibold text-[#cfe0f6]">next cycle {nextSweep}m</div>
+            <div className="text-[0.5rem] uppercase tracking-[0.13em] text-[#6e8da4]">28 adapters linked</div>
           </div>
         </div>
         <div className="hidden h-[34px] items-center gap-1.5 rounded-xl border border-white/8 bg-white/[0.02] px-3 xl:flex">
           <Bot size={13} className="text-plasma" />
-          <span className="font-mono text-[0.64rem] text-[#b9cbe5]">0 idle</span>
+          <span className="font-mono text-[0.64rem] text-[#b9cbe5]">{authenticated} auth / {configured} configured</span>
         </div>
         <div className="flex h-[34px] items-center gap-1.5 rounded-xl border border-white/8 bg-white/[0.02] px-3">
           <TrendingUp size={13} className="text-mint" />

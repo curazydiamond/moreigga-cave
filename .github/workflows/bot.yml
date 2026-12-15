@@ -16,10 +16,12 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # Full history so the pre-push rebase can replay the cycle commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -28,21 +30,78 @@ jobs:
 
       - run: npm ci
 
+      - name: Install Playwright Chromium (live mode only)
+        if: vars.MOREIGGA_LIVE == 'true'
+        run: npx playwright install --with-deps chromium
+
       - name: Run bot cycle
         run: npx tsx bot/cycle.ts cycle
         env:
           GITHUB_ACTIONS: 'true'
           TZ: 'America/Chicago'
+          MOREIGGA_SESSION_PROLIFIC: ${{ secrets.MOREIGGA_SESSION_PROLIFIC }}
+          MOREIGGA_SESSION_CLOUDRESEARCH: ${{ secrets.MOREIGGA_SESSION_CLOUDRESEARCH }}
+          MOREIGGA_SESSION_MTURK: ${{ secrets.MOREIGGA_SESSION_MTURK }}
+          MOREIGGA_SESSION_SURVEY_JUNKIE: ${{ secrets.MOREIGGA_SESSION_SURVEY_JUNKIE }}
+          MOREIGGA_SESSION_SWAGBUCKS: ${{ secrets.MOREIGGA_SESSION_SWAGBUCKS }}
+          MOREIGGA_SESSION_INBOXDOLLARS: ${{ secrets.MOREIGGA_SESSION_INBOXDOLLARS }}
+          MOREIGGA_SESSION_BRANDED: ${{ secrets.MOREIGGA_SESSION_BRANDED }}
+          MOREIGGA_SESSION_PINECONE: ${{ secrets.MOREIGGA_SESSION_PINECONE }}
+          MOREIGGA_SESSION_USERTESTING: ${{ secrets.MOREIGGA_SESSION_USERTESTING }}
+          MOREIGGA_SESSION_USERLYTICS: ${{ secrets.MOREIGGA_SESSION_USERLYTICS }}
+          MOREIGGA_SESSION_RESPONDENT: ${{ secrets.MOREIGGA_SESSION_RESPONDENT }}
+          MOREIGGA_SESSION_USER_INTERVIEWS: ${{ secrets.MOREIGGA_SESSION_USER_INTERVIEWS }}
+          MOREIGGA_SESSION_TOLUNA: ${{ secrets.MOREIGGA_SESSION_TOLUNA }}
+          MOREIGGA_SESSION_YOUGOV: ${{ secrets.MOREIGGA_SESSION_YOUGOV }}
+          MOREIGGA_SESSION_IPSOS: ${{ secrets.MOREIGGA_SESSION_IPSOS }}
+          MOREIGGA_SESSION_LIFEPOINTS: ${{ secrets.MOREIGGA_SESSION_LIFEPOINTS }}
+          MOREIGGA_SESSION_MYPOINTS: ${{ secrets.MOREIGGA_SESSION_MYPOINTS }}
+          MOREIGGA_SESSION_PRIZEREBEL: ${{ secrets.MOREIGGA_SESSION_PRIZEREBEL }}
+          MOREIGGA_SESSION_FREECASH: ${{ secrets.MOREIGGA_SESSION_FREECASH }}
+          MOREIGGA_SESSION_COINTIPLY: ${{ secrets.MOREIGGA_SESSION_COINTIPLY }}
+          MOREIGGA_SESSION_ATTAPOLL: ${{ secrets.MOREIGGA_SESSION_ATTAPOLL }}
+          MOREIGGA_SESSION_POLLPAY: ${{ secrets.MOREIGGA_SESSION_POLLPAY }}
+          MOREIGGA_SESSION_STREETBEES: ${{ secrets.MOREIGGA_SESSION_STREETBEES }}
+          MOREIGGA_SESSION_CLICKWORKER: ${{ secrets.MOREIGGA_SESSION_CLICKWORKER }}
+          MOREIGGA_SESSION_OPINION_OUTPOST: ${{ secrets.MOREIGGA_SESSION_OPINION_OUTPOST }}
+          MOREIGGA_SESSION_DYNATA: ${{ secrets.MOREIGGA_SESSION_DYNATA }}
+          MOREIGGA_SESSION_MOBROG: ${{ secrets.MOREIGGA_SESSION_MOBROG }}
+          MOREIGGA_SESSION_FIELD_AGENT: ${{ secrets.MOREIGGA_SESSION_FIELD_AGENT }}
 
       - name: Commit state if changed
         run: |
           git config user.name "moreigga-bot"
           git config user.email "bot@moreigga.cave"
-          git add data/state.json data/events.jsonl public/data/state.json
+          git add data/state.json data/events.jsonl public/data/state.json data/live-ledger.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
-          else
-            git commit -m "bot: ledger cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
-            echo "State committed and pushed"
+            exit 0
           fi
+
+          git commit -m "bot: ledger cycle $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+          # Rebase before every push attempt so the bot never force-pushes or
+          # overwrites a human commit. A conflicted rebase is aborted and retried.
+          for attempt in 1 2 3; do
+            if ! git pull --rebase origin main; then
+              echo "Rebase attempt ${attempt} failed; aborting and retrying"
+              git rebase --abort || true
+              if [ "${attempt}" -eq 3 ]; then
+                echo "Rebase failed after 3 attempts"
+                exit 1
+              fi
+              sleep $((attempt * 5))
+              continue
+            fi
+
+            if git push origin HEAD:main; then
+              echo "State committed and pushed"
+              exit 0
+            fi
+
+            echo "Push attempt ${attempt} rejected; rebasing and retrying"
+            sleep $((attempt * 5))
+          done
+
+          echo "Push failed after 3 attempts"
+          exit 1

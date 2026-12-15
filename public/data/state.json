@@ -1,13 +1,52 @@
 {
-  "generatedAt": "2026-12-14T22:05:04.422Z",
+  "generatedAt": "2026-12-14T23:50:28.870Z",
   "system": {
-    "status": "operational",
-    "version": "CAVE-OS 4.2.1",
+    "status": "standby",
+    "version": "CAVE-OS 4.3.0",
     "startedAt": "2026-12-14T00:00:00.000Z",
-    "lastSync": "2026-12-14T22:05:04.422Z",
-    "nextSweep": "2026-12-14T22:35:04.422Z",
+    "lastSync": "2026-12-14T23:50:28.870Z",
+    "nextSweep": "2026-12-15T00:20:28.870Z",
     "region": "us-east-1 · Austin edge",
-    "note": "All 28 research rails linked · 0 idle agents · awaiting platform credentials for live completions"
+    "note": "28 adapters linked · 0 authenticated · dry-run",
+    "cycle": {
+      "id": "56C1D746",
+      "mode": "dry",
+      "startedAt": "2026-12-14T23:50:28.868Z",
+      "finishedAt": "2026-12-14T23:50:28.870Z",
+      "adaptersLoaded": 28,
+      "adaptersAligned": 28,
+      "authenticated": 0,
+      "authenticatedIds": [],
+      "selfChecks": [
+        {
+          "name": "adapter-registry",
+          "pass": true,
+          "detail": "28/28 IDs aligned"
+        },
+        {
+          "name": "attention-matrix",
+          "pass": true,
+          "detail": "12/12 fixtures"
+        },
+        {
+          "name": "persona-invariants",
+          "pass": true,
+          "detail": "age=34/34 income=112000 vehicle=2022"
+        },
+        {
+          "name": "payout-url-contract",
+          "pass": true,
+          "detail": "28/28 HTTPS"
+        },
+        {
+          "name": "sessions",
+          "pass": true,
+          "detail": "0 authenticated · dry-run"
+        }
+      ],
+      "eventsLogged": 8,
+      "liveSurveys": 0
+    }
   },
   "stats": {
     "todayEarnings": 0,
@@ -25,7 +64,8 @@
     "completedLifetime": 0,
     "activeMissions": 0,
     "queuedOpportunities": 0,
-    "workersOnline": 14,
+    "workersOnline": 0,
+    "workersConfigured": 14,
     "workersTotal": 14,
     "throughputHour": 0,
     "throughputPeak": 0,
@@ -41,38 +81,6 @@
     "hourlyGoalPct": 0
   },
   "platforms": [
-    {
-      "id": "mturk",
-      "name": "Amazon Mechanical Turk",
-      "short": "MT",
-      "color": "#ff9900",
-      "url": "https://www.mturk.com/worker",
-      "payoutUrl": "https://www.mturk.com/worker/earnings",
-      "focus": "Microtasks & surveys",
-      "methods": [
-        "Amazon Payments",
-        "Bank"
-      ],
-      "minPayout": "$1.00",
-      "nativeCurrency": "USD",
-      "trust": 99,
-      "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:55.382Z",
-      "payoutWindow": "1 – 3 days"
-    },
     {
       "id": "prolific",
       "name": "Prolific",
@@ -90,8 +98,9 @@
       "trust": 98,
       "supply": "high",
       "avgMinutes": 13,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -102,7 +111,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:31.449Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "Instant – 3 days"
     },
     {
@@ -121,8 +130,9 @@
       "trust": 97,
       "supply": "high",
       "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -133,27 +143,29 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:22.058Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "2 – 5 days"
     },
     {
-      "id": "usertesting",
-      "name": "UserTesting",
-      "short": "UT",
-      "color": "#4f46e5",
-      "url": "https://www.usertesting.com",
-      "payoutUrl": "https://www.usertesting.com/get-paid",
-      "focus": "Website & product tests",
+      "id": "mturk",
+      "name": "Amazon Mechanical Turk",
+      "short": "MT",
+      "color": "#ff9900",
+      "url": "https://www.mturk.com/worker",
+      "payoutUrl": "https://worker.mturk.com/earnings",
+      "focus": "Microtasks & surveys",
       "methods": [
-        "PayPal"
+        "Amazon Payments",
+        "Bank"
       ],
-      "minPayout": "$10.00",
+      "minPayout": "$1.00",
       "nativeCurrency": "USD",
-      "trust": 97,
-      "supply": "medium",
-      "avgMinutes": 18,
-      "status": "online",
-      "connected": true,
+      "trust": 99,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -164,166 +176,8 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:16.576Z",
-      "payoutWindow": "7 days"
-    },
-    {
-      "id": "yougov",
-      "name": "YouGov",
-      "short": "YG",
-      "color": "#7c3aed",
-      "url": "https://yougov.com",
-      "payoutUrl": "https://account.yougov.com",
-      "focus": "Public opinion & politics",
-      "methods": [
-        "Bank",
-        "Gift cards"
-      ],
-      "minPayout": "5,000 pts",
-      "nativeCurrency": "USD",
-      "trust": 97,
-      "supply": "medium",
-      "avgMinutes": 7,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:16.615Z",
-      "payoutWindow": "4 – 8 weeks"
-    },
-    {
-      "id": "respondent",
-      "name": "Respondent",
-      "short": "RS",
-      "color": "#22c55e",
-      "url": "https://www.respondent.io",
-      "payoutUrl": "https://app.respondent.io/participant/payouts",
-      "focus": "Premium B2B research",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 96,
-      "supply": "low",
-      "avgMinutes": 45,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:25.387Z",
-      "payoutWindow": "5 – 10 days"
-    },
-    {
-      "id": "user-interviews",
-      "name": "User Interviews",
-      "short": "UI",
-      "color": "#8b5cf6",
-      "url": "https://www.userinterviews.com",
-      "payoutUrl": "https://www.userinterviews.com/account/payouts",
-      "focus": "Research interviews & studies",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 96,
-      "supply": "low",
-      "avgMinutes": 40,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:58.579Z",
-      "payoutWindow": "3 – 7 days"
-    },
-    {
-      "id": "pinecone",
-      "name": "Pinecone Research",
-      "short": "PC",
-      "color": "#7bd389",
-      "url": "https://www.pineconeresearch.com",
-      "payoutUrl": "https://www.pineconeresearch.com",
-      "focus": "Product testing & panels",
-      "methods": [
-        "PayPal",
-        "Check"
-      ],
-      "minPayout": "$3.00",
-      "nativeCurrency": "USD",
-      "trust": 95,
-      "supply": "medium",
-      "avgMinutes": 12,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:13.473Z",
-      "payoutWindow": "2 – 5 days"
-    },
-    {
-      "id": "field-agent",
-      "name": "Field Agent",
-      "short": "FA",
-      "color": "#4ade80",
-      "url": "https://www.fieldagent.net",
-      "payoutUrl": "https://www.fieldagent.net/earnings",
-      "focus": "Retail audit & field gigs",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$10.00",
-      "nativeCurrency": "USD",
-      "trust": 95,
-      "supply": "low",
-      "avgMinutes": 22,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:07.778Z",
-      "payoutWindow": "3 – 7 days"
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 3 days"
     },
     {
       "id": "survey-junkie",
@@ -331,7 +185,7 @@
       "short": "SJ",
       "color": "#2bd67b",
       "url": "https://www.surveyjunkie.com",
-      "payoutUrl": "https://www.surveyjunkie.com/rewards",
+      "payoutUrl": "https://app.surveyjunkie.com",
       "focus": "Consumer & lifestyle surveys",
       "methods": [
         "PayPal",
@@ -343,8 +197,9 @@
       "trust": 94,
       "supply": "high",
       "avgMinutes": 9,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -355,167 +210,8 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:01.751Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "1 – 3 days"
-    },
-    {
-      "id": "userlytics",
-      "name": "Userlytics",
-      "short": "UL",
-      "color": "#00c2b2",
-      "url": "https://www.userlytics.com",
-      "payoutUrl": "https://www.userlytics.com/participants/",
-      "focus": "UX & usability tests",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 94,
-      "supply": "medium",
-      "avgMinutes": 16,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:26.954Z",
-      "payoutWindow": "3 – 7 days"
-    },
-    {
-      "id": "dynata",
-      "name": "Dynata",
-      "short": "DY",
-      "color": "#a78bfa",
-      "url": "https://www.dynata.com",
-      "payoutUrl": "https://www.dynata.com/panelists/",
-      "focus": "Global consumer panels",
-      "methods": [
-        "Partner rewards"
-      ],
-      "minPayout": "Varies",
-      "nativeCurrency": "USD",
-      "trust": 94,
-      "supply": "medium",
-      "avgMinutes": 12,
-      "status": "verifying",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:32.961Z",
-      "payoutWindow": "1 – 4 weeks"
-    },
-    {
-      "id": "branded",
-      "name": "Branded Surveys",
-      "short": "BR",
-      "color": "#ff4d6d",
-      "url": "https://surveys.gobranded.com",
-      "payoutUrl": "https://surveys.gobranded.com/rewards",
-      "focus": "Brand & consumer research",
-      "methods": [
-        "PayPal",
-        "Bank",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 93,
-      "supply": "high",
-      "avgMinutes": 9,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:04.087Z",
-      "payoutWindow": "1 – 3 days"
-    },
-    {
-      "id": "ipsos",
-      "name": "Ipsos iSay",
-      "short": "IP",
-      "color": "#ec4899",
-      "url": "https://www.ipsosisay.com",
-      "payoutUrl": "https://www.ipsosisay.com/rewards",
-      "focus": "Market & social research",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "500 pts",
-      "nativeCurrency": "USD",
-      "trust": 93,
-      "supply": "high",
-      "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:16.446Z",
-      "payoutWindow": "1 – 4 weeks"
-    },
-    {
-      "id": "clickworker",
-      "name": "Clickworker",
-      "short": "CW",
-      "color": "#f97316",
-      "url": "https://www.clickworker.com",
-      "payoutUrl": "https://www.clickworker.com/clickworker/",
-      "focus": "Microtasks & short surveys",
-      "methods": [
-        "PayPal",
-        "Bank"
-      ],
-      "minPayout": "€5.00",
-      "nativeCurrency": "EUR",
-      "trust": 93,
-      "supply": "high",
-      "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:57.515Z",
-      "payoutWindow": "7 – 14 days"
     },
     {
       "id": "swagbucks",
@@ -534,8 +230,9 @@
       "trust": 92,
       "supply": "high",
       "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -546,72 +243,8 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:02.950Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "2 – 10 days"
-    },
-    {
-      "id": "attapoll",
-      "name": "AttaPoll",
-      "short": "AP",
-      "color": "#34d399",
-      "url": "https://attapoll.app",
-      "payoutUrl": "https://attapoll.app/withdraw",
-      "focus": "Mobile survey feed",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "£2.50",
-      "nativeCurrency": "GBP",
-      "trust": 92,
-      "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:05.361Z",
-      "payoutWindow": "Instant – 2 days"
-    },
-    {
-      "id": "opinion-outpost",
-      "name": "Opinion Outpost",
-      "short": "OO",
-      "color": "#38bdf8",
-      "url": "https://www.opinionoutpost.com",
-      "payoutUrl": "https://www.opinionoutpost.com/rewards",
-      "focus": "Consumer opinion surveys",
-      "methods": [
-        "PayPal",
-        "Gift cards"
-      ],
-      "minPayout": "$5.00",
-      "nativeCurrency": "USD",
-      "trust": 92,
-      "supply": "high",
-      "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:14.087Z",
-      "payoutWindow": "1 – 5 days"
     },
     {
       "id": "inboxdollars",
@@ -619,7 +252,7 @@
       "short": "ID",
       "color": "#ff6b35",
       "url": "https://www.inboxdollars.com",
-      "payoutUrl": "https://www.inboxdollars.com/redeem",
+      "payoutUrl": "https://www.inboxdollars.com",
       "focus": "Consumer surveys & offers",
       "methods": [
         "PayPal",
@@ -631,8 +264,9 @@
       "trust": 91,
       "supply": "high",
       "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -643,29 +277,30 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:16.711Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "5 – 10 days"
     },
     {
-      "id": "prizerebel",
-      "name": "PrizeRebel",
-      "short": "PZ",
-      "color": "#ef4444",
-      "url": "https://www.prizerebel.com",
-      "payoutUrl": "https://www.prizerebel.com/redeem",
-      "focus": "Survey walls & offers",
+      "id": "branded",
+      "name": "Branded Surveys",
+      "short": "BR",
+      "color": "#ff4d6d",
+      "url": "https://surveys.gobranded.com",
+      "payoutUrl": "https://surveys.gobranded.com/earn-gift-cards",
+      "focus": "Brand & consumer research",
       "methods": [
         "PayPal",
-        "Gift cards",
-        "Crypto"
+        "Bank",
+        "Gift cards"
       ],
       "minPayout": "$5.00",
       "nativeCurrency": "USD",
-      "trust": 91,
+      "trust": 93,
       "supply": "high",
-      "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
+      "avgMinutes": 9,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -676,27 +311,61 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:59.436Z",
-      "payoutWindow": "1 – 5 days"
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 3 days"
     },
     {
-      "id": "streetbees",
-      "name": "Streetbees",
-      "short": "ST",
-      "color": "#fbbf24",
-      "url": "https://streetbees.com",
-      "payoutUrl": "https://streetbees.com/rewards",
-      "focus": "In-context consumer gigs",
+      "id": "pinecone",
+      "name": "Pinecone Research",
+      "short": "PC",
+      "color": "#7bd389",
+      "url": "https://www.pineconeresearch.com",
+      "payoutUrl": "https://www.pineconeresearch.com",
+      "focus": "Product testing & panels",
+      "methods": [
+        "PayPal",
+        "Check"
+      ],
+      "minPayout": "$3.00",
+      "nativeCurrency": "USD",
+      "trust": 95,
+      "supply": "medium",
+      "avgMinutes": 12,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "2 – 5 days"
+    },
+    {
+      "id": "usertesting",
+      "name": "UserTesting",
+      "short": "UT",
+      "color": "#4f46e5",
+      "url": "https://www.usertesting.com",
+      "payoutUrl": "https://www.usertesting.com/get-paid-to-test",
+      "focus": "Website & product tests",
       "methods": [
         "PayPal"
       ],
-      "minPayout": "$1.00",
+      "minPayout": "$10.00",
       "nativeCurrency": "USD",
-      "trust": 91,
+      "trust": 97,
       "supply": "medium",
-      "avgMinutes": 14,
-      "status": "online",
-      "connected": true,
+      "avgMinutes": 18,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -707,8 +376,204 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:19.347Z",
-      "payoutWindow": "3 – 10 days"
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "7 days"
+    },
+    {
+      "id": "userlytics",
+      "name": "Userlytics",
+      "short": "UL",
+      "color": "#00c2b2",
+      "url": "https://www.userlytics.com",
+      "payoutUrl": "https://www.userlytics.com/participant/",
+      "focus": "UX & usability tests",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 94,
+      "supply": "medium",
+      "avgMinutes": 16,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "3 – 7 days"
+    },
+    {
+      "id": "respondent",
+      "name": "Respondent",
+      "short": "RS",
+      "color": "#22c55e",
+      "url": "https://www.respondent.io",
+      "payoutUrl": "https://app.respondent.io",
+      "focus": "Premium B2B research",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 96,
+      "supply": "low",
+      "avgMinutes": 45,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "5 – 10 days"
+    },
+    {
+      "id": "user-interviews",
+      "name": "User Interviews",
+      "short": "UI",
+      "color": "#8b5cf6",
+      "url": "https://www.userinterviews.com",
+      "payoutUrl": "https://www.userinterviews.com",
+      "focus": "Research interviews & studies",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 96,
+      "supply": "low",
+      "avgMinutes": 40,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "3 – 7 days"
+    },
+    {
+      "id": "toluna",
+      "name": "Toluna",
+      "short": "TO",
+      "color": "#e11d48",
+      "url": "https://www.toluna.com",
+      "payoutUrl": "https://www.toluna.com",
+      "focus": "Consumer opinion polls",
+      "methods": [
+        "Gift cards",
+        "PayPal"
+      ],
+      "minPayout": "30,000 pts",
+      "nativeCurrency": "USD",
+      "trust": 89,
+      "supply": "high",
+      "avgMinutes": 11,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "2 – 6 weeks"
+    },
+    {
+      "id": "yougov",
+      "name": "YouGov",
+      "short": "YG",
+      "color": "#7c3aed",
+      "url": "https://yougov.com",
+      "payoutUrl": "https://account.yougov.com",
+      "focus": "Public opinion & politics",
+      "methods": [
+        "Bank",
+        "Gift cards"
+      ],
+      "minPayout": "5,000 pts",
+      "nativeCurrency": "USD",
+      "trust": 97,
+      "supply": "medium",
+      "avgMinutes": 7,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "4 – 8 weeks"
+    },
+    {
+      "id": "ipsos",
+      "name": "Ipsos iSay",
+      "short": "IP",
+      "color": "#ec4899",
+      "url": "https://www.ipsosisay.com",
+      "payoutUrl": "https://www.ipsosisay.com/rewards",
+      "focus": "Market & social research",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "500 pts",
+      "nativeCurrency": "USD",
+      "trust": 93,
+      "supply": "high",
+      "avgMinutes": 10,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 4 weeks"
     },
     {
       "id": "lifepoints",
@@ -727,8 +592,9 @@
       "trust": 90,
       "supply": "high",
       "avgMinutes": 10,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -739,7 +605,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:11.953Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "1 – 3 weeks"
     },
     {
@@ -759,8 +625,9 @@
       "trust": 90,
       "supply": "high",
       "avgMinutes": 9,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -771,60 +638,30 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:55.888Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "2 – 10 days"
     },
     {
-      "id": "toluna",
-      "name": "Toluna",
-      "short": "TO",
-      "color": "#e11d48",
-      "url": "https://www.toluna.com",
-      "payoutUrl": "https://www.toluna.com/rewards",
-      "focus": "Consumer opinion polls",
-      "methods": [
-        "Gift cards",
-        "PayPal"
-      ],
-      "minPayout": "30,000 pts",
-      "nativeCurrency": "USD",
-      "trust": 89,
-      "supply": "high",
-      "avgMinutes": 11,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:59.212Z",
-      "payoutWindow": "2 – 6 weeks"
-    },
-    {
-      "id": "pollpay",
-      "name": "Poll Pay",
-      "short": "PP",
-      "color": "#60a5fa",
-      "url": "https://pollpay.app",
-      "payoutUrl": "https://pollpay.app/rewards",
-      "focus": "Mobile surveys & cashout",
+      "id": "prizerebel",
+      "name": "PrizeRebel",
+      "short": "PZ",
+      "color": "#ef4444",
+      "url": "https://www.prizerebel.com",
+      "payoutUrl": "https://www.prizerebel.com/redeem",
+      "focus": "Survey walls & offers",
       "methods": [
         "PayPal",
-        "Gift cards"
+        "Gift cards",
+        "Crypto"
       ],
       "minPayout": "$5.00",
       "nativeCurrency": "USD",
-      "trust": 89,
+      "trust": 91,
       "supply": "high",
       "avgMinutes": 8,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -835,8 +672,8 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:10.072Z",
-      "payoutWindow": "Instant – 3 days"
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 5 days"
     },
     {
       "id": "freecash",
@@ -856,8 +693,9 @@
       "trust": 88,
       "supply": "high",
       "avgMinutes": 6,
-      "status": "online",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -868,39 +706,8 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:04:26.890Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "Instant – 3 days"
-    },
-    {
-      "id": "mobrog",
-      "name": "Mobrog",
-      "short": "MB",
-      "color": "#fb7185",
-      "url": "https://www.mobrog.com",
-      "payoutUrl": "https://www.mobrog.com/rewards",
-      "focus": "International paid surveys",
-      "methods": [
-        "PayPal"
-      ],
-      "minPayout": "€5.00",
-      "nativeCurrency": "EUR",
-      "trust": 88,
-      "supply": "medium",
-      "avgMinutes": 9,
-      "status": "online",
-      "connected": true,
-      "verified": "2026-12-08",
-      "balance": 0,
-      "pending": 0,
-      "available": 0,
-      "lifetime": 0,
-      "today": 0,
-      "week": 0,
-      "month": 0,
-      "surveysToday": 0,
-      "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:58.183Z",
-      "payoutWindow": "1 – 4 weeks"
     },
     {
       "id": "cointiply",
@@ -918,8 +725,9 @@
       "trust": 85,
       "supply": "high",
       "avgMinutes": 7,
-      "status": "throttled",
-      "connected": true,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
       "verified": "2026-12-08",
       "balance": 0,
       "pending": 0,
@@ -930,8 +738,268 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-14T22:03:59.785Z",
+      "lastSync": "2026-12-14T23:50:28.870Z",
       "payoutWindow": "Instant – 2 days"
+    },
+    {
+      "id": "attapoll",
+      "name": "AttaPoll",
+      "short": "AP",
+      "color": "#34d399",
+      "url": "https://attapoll.app",
+      "payoutUrl": "https://attapoll.app/",
+      "focus": "Mobile survey feed",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "£2.50",
+      "nativeCurrency": "GBP",
+      "trust": 92,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "Instant – 2 days"
+    },
+    {
+      "id": "pollpay",
+      "name": "Poll Pay",
+      "short": "PP",
+      "color": "#60a5fa",
+      "url": "https://pollpay.app",
+      "payoutUrl": "https://pollpay.app/rewards",
+      "focus": "Mobile surveys & cashout",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 89,
+      "supply": "high",
+      "avgMinutes": 8,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "Instant – 3 days"
+    },
+    {
+      "id": "streetbees",
+      "name": "Streetbees",
+      "short": "ST",
+      "color": "#fbbf24",
+      "url": "https://streetbees.com",
+      "payoutUrl": "https://streetbees.com/",
+      "focus": "In-context consumer gigs",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$1.00",
+      "nativeCurrency": "USD",
+      "trust": 91,
+      "supply": "medium",
+      "avgMinutes": 14,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "3 – 10 days"
+    },
+    {
+      "id": "clickworker",
+      "name": "Clickworker",
+      "short": "CW",
+      "color": "#f97316",
+      "url": "https://www.clickworker.com",
+      "payoutUrl": "https://www.clickworker.com/clickworker/",
+      "focus": "Microtasks & short surveys",
+      "methods": [
+        "PayPal",
+        "Bank"
+      ],
+      "minPayout": "€5.00",
+      "nativeCurrency": "EUR",
+      "trust": 93,
+      "supply": "high",
+      "avgMinutes": 11,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "7 – 14 days"
+    },
+    {
+      "id": "opinion-outpost",
+      "name": "Opinion Outpost",
+      "short": "OO",
+      "color": "#38bdf8",
+      "url": "https://www.opinionoutpost.com",
+      "payoutUrl": "https://www.opinionoutpost.com/rewards",
+      "focus": "Consumer opinion surveys",
+      "methods": [
+        "PayPal",
+        "Gift cards"
+      ],
+      "minPayout": "$5.00",
+      "nativeCurrency": "USD",
+      "trust": 92,
+      "supply": "high",
+      "avgMinutes": 10,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 5 days"
+    },
+    {
+      "id": "dynata",
+      "name": "Dynata",
+      "short": "DY",
+      "color": "#a78bfa",
+      "url": "https://www.dynata.com",
+      "payoutUrl": "https://plus.dynata.com/",
+      "focus": "Global consumer panels",
+      "methods": [
+        "Partner rewards"
+      ],
+      "minPayout": "Varies",
+      "nativeCurrency": "USD",
+      "trust": 94,
+      "supply": "medium",
+      "avgMinutes": 12,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 4 weeks"
+    },
+    {
+      "id": "mobrog",
+      "name": "Mobrog",
+      "short": "MB",
+      "color": "#fb7185",
+      "url": "https://www.mobrog.com",
+      "payoutUrl": "https://www.mobrog.com/rewards",
+      "focus": "International paid surveys",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "€5.00",
+      "nativeCurrency": "EUR",
+      "trust": 88,
+      "supply": "medium",
+      "avgMinutes": 9,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "1 – 4 weeks"
+    },
+    {
+      "id": "field-agent",
+      "name": "Field Agent",
+      "short": "FA",
+      "color": "#4ade80",
+      "url": "https://www.fieldagent.net",
+      "payoutUrl": "https://app.fieldagent.net/",
+      "focus": "Retail audit & field gigs",
+      "methods": [
+        "PayPal"
+      ],
+      "minPayout": "$10.00",
+      "nativeCurrency": "USD",
+      "trust": 95,
+      "supply": "low",
+      "avgMinutes": 22,
+      "status": "linked",
+      "authState": "unauthenticated",
+      "connected": false,
+      "verified": "2026-12-08",
+      "balance": 0,
+      "pending": 0,
+      "available": 0,
+      "lifetime": 0,
+      "today": 0,
+      "week": 0,
+      "month": 0,
+      "surveysToday": 0,
+      "approvalRate": 0,
+      "lastSync": "2026-12-14T23:50:28.870Z",
+      "payoutWindow": "3 – 7 days"
     }
   ],
   "opportunities": [],
@@ -940,255 +1008,283 @@
     {
       "id": "AG-01",
       "callsign": "ORION",
-      "status": "syncing",
-      "platformId": "prolific",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Austin edge",
       "thread": 1
     },
     {
       "id": "AG-02",
       "callsign": "VEGA",
-      "status": "syncing",
-      "platformId": "cloudresearch",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Dallas edge",
       "thread": 2
     },
     {
       "id": "AG-03",
       "callsign": "LYRA",
-      "status": "syncing",
-      "platformId": "mturk",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Ashburn",
       "thread": 3
     },
     {
       "id": "AG-04",
       "callsign": "ATLAS",
-      "status": "syncing",
-      "platformId": "survey-junkie",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Columbus",
       "thread": 4
     },
     {
       "id": "AG-05",
       "callsign": "NOVA",
-      "status": "syncing",
-      "platformId": "swagbucks",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Des Moines",
       "thread": 1
     },
     {
       "id": "AG-06",
       "callsign": "ECHO",
-      "status": "syncing",
-      "platformId": "inboxdollars",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Phoenix",
       "thread": 2
     },
     {
       "id": "AG-07",
       "callsign": "RIGEL",
-      "status": "syncing",
-      "platformId": "branded",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Austin edge",
       "thread": 3
     },
     {
       "id": "AG-08",
       "callsign": "SIRIUS",
-      "status": "syncing",
-      "platformId": "pinecone",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Dallas edge",
       "thread": 4
     },
     {
       "id": "AG-09",
       "callsign": "CYGNUS",
-      "status": "syncing",
-      "platformId": "usertesting",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Ashburn",
       "thread": 1
     },
     {
       "id": "AG-10",
       "callsign": "HALO",
-      "status": "syncing",
-      "platformId": "userlytics",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Columbus",
       "thread": 2
     },
     {
       "id": "AG-11",
       "callsign": "PERSEUS",
-      "status": "syncing",
-      "platformId": "respondent",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Des Moines",
       "thread": 3
     },
     {
       "id": "AG-12",
       "callsign": "ARCTURUS",
-      "status": "syncing",
-      "platformId": "user-interviews",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Phoenix",
       "thread": 4
     },
     {
       "id": "AG-13",
       "callsign": "DRACO",
-      "status": "syncing",
-      "platformId": "toluna",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Austin edge",
       "thread": 1
     },
     {
       "id": "AG-14",
       "callsign": "AURIGA",
-      "status": "syncing",
-      "platformId": "yougov",
+      "status": "standby",
+      "platformId": null,
       "missionId": null,
       "completedToday": 0,
       "accuracy": 0,
       "latencyMs": 0,
       "uptime": 100,
-      "currentStep": "Armed — awaiting platform credentials",
+      "currentStep": "No authenticated session",
       "region": "Dallas edge",
       "thread": 2
     }
   ],
   "events": [
     {
-      "id": "EV-MXNTMFC7",
-      "ts": "2026-12-14T22:05:04.422Z",
+      "id": "56C1D746-check-0-adapter-registry",
+      "ts": "2026-12-14T23:50:28.870Z",
       "type": "system",
-      "message": "Bot cycle executed — 28 platform rails swept",
+      "message": "Self-check passed · adapter-registry · 28/28 IDs aligned",
+      "platformId": null,
+      "amount": null,
+      "severity": "ok"
+    },
+    {
+      "id": "56C1D746-check-1-attention-matrix",
+      "ts": "2026-12-14T23:50:28.870Z",
+      "type": "system",
+      "message": "Self-check passed · attention-matrix · 12/12 fixtures",
+      "platformId": null,
+      "amount": null,
+      "severity": "ok"
+    },
+    {
+      "id": "56C1D746-check-2-persona-invariants",
+      "ts": "2026-12-14T23:50:28.870Z",
+      "type": "system",
+      "message": "Self-check passed · persona-invariants · age=34/34 income=112000 vehicle=2022",
+      "platformId": null,
+      "amount": null,
+      "severity": "ok"
+    },
+    {
+      "id": "56C1D746-check-3-payout-url-contract",
+      "ts": "2026-12-14T23:50:28.870Z",
+      "type": "system",
+      "message": "Self-check passed · payout-url-contract · 28/28 HTTPS",
+      "platformId": null,
+      "amount": null,
+      "severity": "ok"
+    },
+    {
+      "id": "56C1D746-check-4-sessions",
+      "ts": "2026-12-14T23:50:28.870Z",
+      "type": "system",
+      "message": "Self-check passed · sessions · 0 authenticated · dry-run",
+      "platformId": null,
+      "amount": null,
+      "severity": "ok"
+    },
+    {
+      "id": "56C1D746-session-summary",
+      "ts": "2026-12-14T23:50:28.870Z",
+      "type": "system",
+      "message": "0 authenticated sessions · dry-run · connect storage state to enable completions",
       "platformId": null,
       "amount": null,
       "severity": "info"
     },
     {
-      "id": "EV-MXNTMFC6",
-      "ts": "2026-12-14T22:04:04.422Z",
+      "id": "56C1D746-end",
+      "ts": "2026-12-14T23:50:28.870Z",
       "type": "system",
-      "message": "Agent fleet armed — 14 workers online, 0 idle",
+      "message": "Cycle 56C1D746 complete · 0 surveys this run · 28/28 adapters aligned",
       "platformId": null,
       "amount": null,
       "severity": "ok"
     },
     {
-      "id": "EV-MXNTMFC5",
-      "ts": "2026-12-14T22:03:04.422Z",
+      "id": "56C1D746-start",
+      "ts": "2026-12-14T23:50:28.868Z",
       "type": "system",
-      "message": "Attention guard calibrated — trap detection ready",
+      "message": "Cycle 56C1D746 started · mode=dry · 28 adapters loaded",
       "platformId": null,
       "amount": null,
-      "severity": "ok"
-    },
-    {
-      "id": "EV-MXNTMFC4",
-      "ts": "2026-12-14T22:02:04.422Z",
-      "type": "system",
-      "message": "Consistency mesh verified — profile locked across all rails",
-      "platformId": null,
-      "amount": null,
-      "severity": "ok"
+      "severity": "info"
     }
   ],
   "payouts": [],
   "hourly": [
-    {
-      "label": "17:00",
-      "completed": 0,
-      "earnings": 0,
-      "target": 50,
-      "checks": 0,
-      "passRate": 100
-    },
     {
       "label": "18:00",
       "completed": 0,
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "19:00",
@@ -1196,7 +1292,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "20:00",
@@ -1204,7 +1300,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "21:00",
@@ -1212,7 +1308,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "22:00",
@@ -1220,7 +1316,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "23:00",
@@ -1228,7 +1324,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "00:00",
@@ -1236,7 +1332,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "01:00",
@@ -1244,7 +1340,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "02:00",
@@ -1252,7 +1348,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "03:00",
@@ -1260,7 +1356,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "04:00",
@@ -1268,7 +1364,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "05:00",
@@ -1276,7 +1372,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "06:00",
@@ -1284,7 +1380,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "07:00",
@@ -1292,7 +1388,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "08:00",
@@ -1300,7 +1396,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "09:00",
@@ -1308,7 +1404,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "10:00",
@@ -1316,7 +1412,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "11:00",
@@ -1324,7 +1420,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "12:00",
@@ -1332,7 +1428,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "13:00",
@@ -1340,7 +1436,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "14:00",
@@ -1348,7 +1444,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "15:00",
@@ -1356,7 +1452,7 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "16:00",
@@ -1364,7 +1460,15 @@
       "earnings": 0,
       "target": 50,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
+    },
+    {
+      "label": "17:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 0
     }
   ],
   "daily": [
@@ -1374,7 +1478,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 16",
@@ -1382,7 +1486,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 17",
@@ -1390,7 +1494,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 18",
@@ -1398,7 +1502,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 19",
@@ -1406,7 +1510,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 20",
@@ -1414,7 +1518,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 21",
@@ -1422,7 +1526,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 22",
@@ -1430,7 +1534,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 23",
@@ -1438,7 +1542,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 24",
@@ -1446,7 +1550,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 25",
@@ -1454,7 +1558,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 26",
@@ -1462,7 +1566,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 27",
@@ -1470,7 +1574,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 28",
@@ -1478,7 +1582,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 29",
@@ -1486,7 +1590,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Nov 30",
@@ -1494,7 +1598,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 1",
@@ -1502,7 +1606,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 2",
@@ -1510,7 +1614,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 3",
@@ -1518,7 +1622,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 4",
@@ -1526,7 +1630,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 5",
@@ -1534,7 +1638,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 6",
@@ -1542,7 +1646,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 7",
@@ -1550,7 +1654,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 8",
@@ -1558,7 +1662,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 9",
@@ -1566,7 +1670,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 10",
@@ -1574,7 +1678,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 11",
@@ -1582,7 +1686,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 12",
@@ -1590,7 +1694,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 13",
@@ -1598,7 +1702,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     },
     {
       "label": "Dec 14",
@@ -1606,7 +1710,7 @@
       "earnings": 0,
       "target": 1000,
       "checks": 0,
-      "passRate": 100
+      "passRate": 0
     }
   ],
   "platformShare": [],
