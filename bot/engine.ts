@@ -112,11 +112,24 @@ async function readQuestionGroups(page: Page): Promise<QuestionGroup[]> {
       const name = input.name || `unnamed-${globalIndex}`
       const fieldset = input.closest('fieldset')
       const container = input.closest('[class*="question"], [data-testid*="question"], [class*="Question"]')
+      let ancestorQuestion = ''
+      let fallbackQuestion = ''
+      let ancestor: Element | null = input.parentElement
+      for (let depth = 0; depth < 6 && ancestor; depth++) {
+        const text = (ancestor.textContent || '').replace(/\s+/g, ' ').trim()
+        if (!fallbackQuestion && text.length > 0 && text.length < 1200) fallbackQuestion = text
+        if (text.length > 0 && text.length < 2500 && (text.includes('?') || /select all that apply|choose one|choose all/i.test(text))) {
+          ancestorQuestion = text
+          break
+        }
+        ancestor = ancestor.parentElement
+      }
       const question =
         fieldset?.querySelector('legend')?.textContent?.trim() ||
         container?.querySelector('h1,h2,h3,h4,p,[class*="title"],[class*="prompt"]')?.textContent?.trim() ||
+        ancestorQuestion ||
+        fallbackQuestion ||
         container?.textContent?.trim().slice(0, 240) ||
-        document.querySelector('h1,h2')?.textContent?.trim() ||
         'Survey question'
       const id = input.id
       const label =
@@ -129,7 +142,17 @@ async function readQuestionGroups(page: Page): Promise<QuestionGroup[]> {
       if (!groups.has(key)) groups.set(key, { question, options: [] })
       groups.get(key)!.options.push({ label: label.trim(), globalIndex })
     })
-    return Array.from(groups.values()).filter((group) => group.options.length > 0)
+    return Array.from(groups.values())
+      .filter((group) => group.options.length > 0)
+      .map((group) => {
+        const firstLabel = group.options[0]?.label
+        if (firstLabel) {
+          const index = group.question.indexOf(firstLabel)
+          if (index > 10) group.question = group.question.slice(0, index).trim()
+        }
+        if (group.question.length > 400) group.question = group.question.slice(0, 400)
+        return group
+      })
   })
 }
 
@@ -157,13 +180,26 @@ async function clickOption(page: Page, globalIndex: number) {
 async function clickAdvance(page: Page): Promise<boolean> {
   const controls = page.locator('button:visible, input[type="submit"]:visible, a[role="button"]:visible')
   const count = await controls.count()
+  let blockedPrimary = false
   for (let index = 0; index < count; index++) {
     const control = controls.nth(index)
     const text = ((await control.innerText().catch(() => '')) || (await control.getAttribute('value').catch(() => '')) || '').trim()
-    if (/^(next|continue|submit|finish|done|complete|start|begin|save\s*&?\s*continue)\b/i.test(text)) {
-      await control.click({ timeout: 6000 })
-      return true
+    if (!/^(next|continue|submit|finish|done|complete|save\s*&?\s*continue)\b/i.test(text)) continue
+    if (await control.isDisabled().catch(() => false)) {
+      blockedPrimary = true
+      continue
     }
+    await control.click({ timeout: 6000 })
+    return true
+  }
+  if (blockedPrimary) return false
+  for (let index = 0; index < count; index++) {
+    const control = controls.nth(index)
+    const text = ((await control.innerText().catch(() => '')) || (await control.getAttribute('value').catch(() => '')) || '').trim()
+    if (!/^(start|begin)\b/i.test(text)) continue
+    if (await control.isDisabled().catch(() => false)) continue
+    await control.click({ timeout: 6000 })
+    return true
   }
   return false
 }
@@ -237,9 +273,13 @@ async function completeSurvey(
   let status: 'completed' | 'disqualified' | 'captcha' | 'error' = 'error'
 
   await page.goto(listing.url, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForTimeout(2200)
+  await page.waitForTimeout(1800)
+  for (let wait = 0; wait < 7; wait++) {
+    if ((await readQuestionGroups(page)).length > 0) break
+    await page.waitForTimeout(1000)
+  }
 
-  for (let step = 0; step < 20; step++) {
+  for (let step = 0; step < 30; step++) {
     const text = await bodyText(page)
     const outcome = classifySurveyOutcome(text)
     if (outcome) {

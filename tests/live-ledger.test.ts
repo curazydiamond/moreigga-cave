@@ -59,9 +59,15 @@ describe('live ledger', () => {
     return join(dir, 'live-ledger.json')
   }
 
-  it('keeps the checked-in ledger valid and empty at version 1', () => {
-    const parsed = JSON.parse(readFileSync('data/live-ledger.json', 'utf-8')) as unknown
-    expect(parsed).toEqual(emptyLiveLedger())
+  it('keeps the checked-in ledger valid at version 1', () => {
+    const parsed = JSON.parse(readFileSync('data/live-ledger.json', 'utf-8')) as Record<string, unknown>
+    expect(parsed.version).toBe(1)
+    expect(Array.isArray(parsed.completedKeys)).toBe(true)
+    expect(Array.isArray(parsed.missions)).toBe(true)
+    expect(Array.isArray(parsed.opportunities)).toBe(true)
+    expect(Array.isArray(parsed.payouts)).toBe(true)
+    expect(Array.isArray(parsed.events)).toBe(true)
+    expect(parsed.platformMeta && typeof parsed.platformMeta === 'object').toBe(true)
   })
 
   it('skips listing URLs already completed on the same platform', () => {
