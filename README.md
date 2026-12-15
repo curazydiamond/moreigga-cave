@@ -19,6 +19,8 @@ Give the bot a Playwright storage state for each platform you want to run:
 1. **GitHub Actions secret:** create a repository secret named `MOREIGGA_SESSION_<PLATFORM_ID>`. The ID is upper-cased and every non-alphanumeric character becomes `_`. For example, `survey-junkie` uses `MOREIGGA_SESSION_SURVEY_JUNKIE`, and `user-interviews` uses `MOREIGGA_SESSION_USER_INTERVIEWS`.
 2. **Local file:** write `.sessions/<id>.json`, e.g. `.sessions/prolific.json` for `prolific`. The `.sessions/` directory is gitignored.
 
+The secret value can be plain JSON or a gzip-compressed payload prefixed with `gz:` (useful when localStorage makes the JSON exceed GitHub's 48 KB secret limit). A plain value looks like:
+
 The value must be a JSON storage state such as:
 
 ```json

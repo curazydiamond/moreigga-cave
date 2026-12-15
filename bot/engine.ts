@@ -248,8 +248,8 @@ async function discover(page: Page, adapter: PlatformAdapter): Promise<Listing[]
     }
     const startCount = await page.getByRole('button', { name: /^start survey$/i }).count().catch(() => 0)
     const petCount = await page.locator('input[name="Pets"]').count().catch(() => 0)
-    const preview = (await bodyText(page)).replace(/\s+/g, ' ').slice(0, 180)
-    console.log(`[discover] ${adapter.id} status=${response?.status() ?? 'n/a'} url=${page.url()} start=${startCount} pets=${petCount} body=${preview}`)
+    const bodySize = (await bodyText(page)).length
+    console.log(`[discover] ${adapter.id} status=${response?.status() ?? 'n/a'} url=${page.url()} start=${startCount} pets=${petCount} bodyLength=${bodySize}`)
     return page.evaluate(() => {
       const buttons = Array.from(document.querySelectorAll('button')).filter(
         (button) =>
