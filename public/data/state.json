@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-17T18:45:05.488Z",
+  "generatedAt": "2026-12-17T22:37:36.367Z",
   "system": {
     "status": "operational",
     "version": "CAVE-OS 4.3.0",
     "startedAt": "2026-12-14T00:00:00.000Z",
-    "lastSync": "2026-12-17T18:45:05.488Z",
-    "nextSweep": "2026-12-17T19:15:05.488Z",
+    "lastSync": "2026-12-17T22:37:36.367Z",
+    "nextSweep": "2026-12-17T23:07:36.367Z",
     "region": "us-east-1 · Austin edge",
     "note": "28 adapters linked · 1 authenticated · live",
     "cycle": {
-      "id": "999685DF",
+      "id": "4EB6A434",
       "mode": "live",
-      "startedAt": "2026-12-17T18:44:46.751Z",
-      "finishedAt": "2026-12-17T18:45:05.488Z",
+      "startedAt": "2026-12-17T22:37:16.185Z",
+      "finishedAt": "2026-12-17T22:37:36.367Z",
       "adaptersLoaded": 28,
       "adaptersAligned": 28,
       "authenticated": 1,
@@ -116,7 +116,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "Instant – 3 days"
     },
     {
@@ -146,7 +146,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "2 – 5 days"
     },
     {
@@ -177,7 +177,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 3 days"
     },
     {
@@ -240,7 +240,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "2 – 10 days"
     },
     {
@@ -272,7 +272,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "5 – 10 days"
     },
     {
@@ -304,7 +304,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 3 days"
     },
     {
@@ -335,7 +335,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "2 – 5 days"
     },
     {
@@ -365,7 +365,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "7 days"
     },
     {
@@ -395,7 +395,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "3 – 7 days"
     },
     {
@@ -425,7 +425,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "5 – 10 days"
     },
     {
@@ -456,7 +456,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "3 – 7 days"
     },
     {
@@ -487,7 +487,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "2 – 6 weeks"
     },
     {
@@ -518,7 +518,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "4 – 8 weeks"
     },
     {
@@ -549,7 +549,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 4 weeks"
     },
     {
@@ -580,7 +580,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 3 weeks"
     },
     {
@@ -611,7 +611,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "2 – 10 days"
     },
     {
@@ -643,7 +643,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 5 days"
     },
     {
@@ -675,7 +675,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "Instant – 3 days"
     },
     {
@@ -705,7 +705,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "Instant – 2 days"
     },
     {
@@ -736,7 +736,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "Instant – 2 days"
     },
     {
@@ -767,7 +767,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "Instant – 3 days"
     },
     {
@@ -797,7 +797,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "3 – 10 days"
     },
     {
@@ -828,7 +828,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "7 – 14 days"
     },
     {
@@ -859,7 +859,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 5 days"
     },
     {
@@ -889,7 +889,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 4 weeks"
     },
     {
@@ -919,7 +919,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "1 – 4 weeks"
     },
     {
@@ -949,7 +949,7 @@
       "month": 0,
       "surveysToday": 0,
       "approvalRate": 0,
-      "lastSync": "2026-12-17T18:45:05.488Z",
+      "lastSync": "2026-12-17T22:37:36.367Z",
       "payoutWindow": "3 – 7 days"
     }
   ],
@@ -1155,8 +1155,8 @@
   ],
   "events": [
     {
-      "id": "999685DF-check-0-adapter-registry",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-0-adapter-registry",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · adapter-registry · 28/28 IDs aligned",
       "platformId": null,
@@ -1164,8 +1164,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-check-1-attention-matrix",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-1-attention-matrix",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · attention-matrix · 12/12 fixtures",
       "platformId": null,
@@ -1173,8 +1173,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-check-2-persona-invariants",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-2-persona-invariants",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · persona-invariants · age, income, and vehicle invariants agree",
       "platformId": null,
@@ -1182,8 +1182,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-check-3-payout-url-contract",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-3-payout-url-contract",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · payout-url-contract · 28/28 HTTPS",
       "platformId": null,
@@ -1191,8 +1191,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-check-4-sessions",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-4-sessions",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · sessions · 1 authenticated",
       "platformId": null,
@@ -1200,8 +1200,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-check-5-live-cycle",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-check-5-live-cycle",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "Self-check passed · live-cycle · 0 surveys · 0 discovered · 0 adapter errors",
       "platformId": null,
@@ -1209,8 +1209,8 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-session-summary",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-session-summary",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
       "message": "1 authenticated sessions · live mode",
       "platformId": null,
@@ -1218,19 +1218,19 @@
       "severity": "ok"
     },
     {
-      "id": "999685DF-end",
-      "ts": "2026-12-17T18:45:05.488Z",
+      "id": "4EB6A434-end",
+      "ts": "2026-12-17T22:37:36.367Z",
       "type": "system",
-      "message": "Cycle 999685DF complete · 0 surveys this run · 28/28 adapters aligned",
+      "message": "Cycle 4EB6A434 complete · 0 surveys this run · 28/28 adapters aligned",
       "platformId": null,
       "amount": null,
       "severity": "ok"
     },
     {
-      "id": "999685DF-start",
-      "ts": "2026-12-17T18:44:46.751Z",
+      "id": "4EB6A434-start",
+      "ts": "2026-12-17T22:37:16.185Z",
       "type": "system",
-      "message": "Cycle 999685DF started · mode=live · 28 adapters loaded",
+      "message": "Cycle 4EB6A434 started · mode=live · 28 adapters loaded",
       "platformId": null,
       "amount": null,
       "severity": "info"
@@ -1238,38 +1238,6 @@
   ],
   "payouts": [],
   "hourly": [
-    {
-      "label": "13:00",
-      "completed": 0,
-      "earnings": 0,
-      "target": 50,
-      "checks": 0,
-      "passRate": 0
-    },
-    {
-      "label": "14:00",
-      "completed": 0,
-      "earnings": 0,
-      "target": 50,
-      "checks": 0,
-      "passRate": 0
-    },
-    {
-      "label": "15:00",
-      "completed": 0,
-      "earnings": 0,
-      "target": 50,
-      "checks": 0,
-      "passRate": 0
-    },
-    {
-      "label": "16:00",
-      "completed": 0,
-      "earnings": 0,
-      "target": 50,
-      "checks": 0,
-      "passRate": 0
-    },
     {
       "label": "17:00",
       "completed": 0,
@@ -1424,6 +1392,38 @@
     },
     {
       "label": "12:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 0
+    },
+    {
+      "label": "13:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 0
+    },
+    {
+      "label": "14:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 0
+    },
+    {
+      "label": "15:00",
+      "completed": 0,
+      "earnings": 0,
+      "target": 50,
+      "checks": 0,
+      "passRate": 0
+    },
+    {
+      "label": "16:00",
       "completed": 0,
       "earnings": 0,
       "target": 50,
