@@ -1,9 +1,9 @@
-{"id":"4E913B23-check-0-adapter-registry","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · adapter-registry · 28/28 IDs aligned","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-check-1-attention-matrix","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · attention-matrix · 12/12 fixtures","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-check-2-persona-invariants","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · persona-invariants · age, income, and vehicle invariants agree","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-check-3-payout-url-contract","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · payout-url-contract · 28/28 HTTPS","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-check-4-sessions","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · sessions · 1 authenticated","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-check-5-live-cycle","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Self-check passed · live-cycle · 0 surveys · 0 discovered · 0 adapter errors","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-session-summary","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"1 authenticated sessions · live mode","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-end","ts":"2026-12-23T11:01:19.578Z","type":"system","message":"Cycle 4E913B23 complete · 0 surveys this run · 28/28 adapters aligned","platformId":null,"amount":null,"severity":"ok"}
-{"id":"4E913B23-start","ts":"2026-12-23T11:01:01.041Z","type":"system","message":"Cycle 4E913B23 started · mode=live · 28 adapters loaded","platformId":null,"amount":null,"severity":"info"}
+{"id":"BCD81B29-check-0-adapter-registry","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · adapter-registry · 28/28 IDs aligned","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-check-1-attention-matrix","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · attention-matrix · 12/12 fixtures","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-check-2-persona-invariants","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · persona-invariants · age, income, and vehicle invariants agree","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-check-3-payout-url-contract","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · payout-url-contract · 28/28 HTTPS","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-check-4-sessions","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · sessions · 1 authenticated","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-check-5-live-cycle","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Self-check passed · live-cycle · 0 surveys · 0 discovered · 0 adapter errors","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-session-summary","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"1 authenticated sessions · live mode","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-end","ts":"2026-12-23T18:00:58.596Z","type":"system","message":"Cycle BCD81B29 complete · 0 surveys this run · 28/28 adapters aligned","platformId":null,"amount":null,"severity":"ok"}
+{"id":"BCD81B29-start","ts":"2026-12-23T18:00:40.197Z","type":"system","message":"Cycle BCD81B29 started · mode=live · 28 adapters loaded","platformId":null,"amount":null,"severity":"info"}
